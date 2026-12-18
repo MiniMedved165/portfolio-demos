@@ -15,83 +15,60 @@
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#8A5D3B] selection:text-white">
-  <!-- Editorial Top Navigation -->
-  <header class="sticky top-0 z-40 bg-[#F2EDE4]/90 backdrop-blur-md border-b hairline">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-5">
-        <a href="/portfolio/" class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#6C665E] hover:text-[#191816] transition-colors">← Портфолио</a>
-        <span class="h-3.5 w-[1px] bg-[#191816]/15"></span>
-        <span class="text-sm font-semibold tracking-[0.22em] uppercase">KAMA STUDIO</span>
+  <!-- FULL-BLEED PINTEREST EDITORIAL HERO -->
+  <section class="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#181614] text-[#F5F1EA]">
+    <img src="./img/hero.webp" alt="KAMA STUDIO — частная резиденция из бетона и травертина" class="absolute inset-0 w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#161412]/55 via-[#161412]/15 to-[#161412]/80"></div>
+
+    <!-- Weightless Transparent Header -->
+    <header class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between text-white/90">
+      <div class="flex items-center gap-4">
+        <span class="text-sm font-semibold tracking-[0.26em] uppercase text-white">KAMA</span>
+        <span class="hidden sm:inline text-[11px] text-white/55">Архитектурное бюро</span>
       </div>
-      <nav class="hidden md:flex items-center gap-8 text-[11px] font-mono uppercase tracking-[0.16em] text-[#57524B]">
-        <a href="#projects" class="hover:text-[#191816] transition-colors">Проекты</a>
-        <a href="#wp-studio" class="hover:text-[#191816] transition-colors">WordPress + ACF</a>
-        <a href="#brief" class="hover:text-[#191816] transition-colors">Консультация</a>
+      <nav class="hidden md:flex items-center gap-9 text-xs tracking-wide text-white/80">
+        <a href="#projects" class="hover:text-white transition-colors">Проекты</a>
+        <a href="#wp-studio" class="hover:text-white transition-colors">Управление сайтом</a>
+        <a href="#brief" class="hover:text-white transition-colors">Контакты</a>
       </nav>
-      <button id="toggle-wp-bar" type="button" class="px-4 py-1.5 rounded-full border border-[#191816]/25 hover:bg-[#191816] hover:text-[#F2EDE4] text-[11px] font-mono uppercase tracking-[0.12em] transition-all cursor-pointer">
-        WP Редактор · ACF
-      </button>
+      <div class="flex items-center gap-3">
+        <a href="/portfolio/" class="text-[11px] text-white/60 hover:text-white transition-colors">← Портфолио</a>
+        <a href="#projects" class="px-5 py-2 rounded-full bg-white/15 hover:bg-white hover:text-[#161412] backdrop-blur-md border border-white/25 text-xs font-medium transition-all">
+          Обсудить проект
+        </a>
+      </div>
+    </header>
+
+    <!-- Monumental Subtle Brand Wordmark -->
+    <div class="relative z-10 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-4 select-none pointer-events-none">
+      <div class="font-serif text-[13vw] lg:text-[138px] leading-[0.82] tracking-[-0.02em] text-white/20 uppercase">
+        KAMA STUDIO
+      </div>
     </div>
-  </header>
 
-  <!-- HERO: Swiss Architectural Editorial (100% fits 1280x740 viewport) -->
-  <section class="max-w-[1360px] mx-auto px-6 lg:px-12 pt-8 pb-12 lg:pt-10 lg:pb-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-      <!-- Left Typographic Manifesto -->
-      <div class="lg:col-span-5 flex flex-col justify-between py-2 border-t hairline pt-6">
-        <div class="flex flex-col gap-6">
-          <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.18em] text-[#6C665E]">
-            <span>Москва · Цюрих</span>
-            <span>№ 01 / 2026</span>
-          </div>
-
-          <h1 id="hero-title" class="font-serif text-[52px] sm:text-[64px] lg:text-[68px] leading-[0.94] tracking-[-0.02em] font-medium text-[#191816]">
-            Архитектура <br><em class="italic font-normal text-[#8A5D3B]">тишины</em> и света
-          </h1>
-
-          <p id="hero-sub" class="text-[14px] leading-[1.68] text-[#57524B] max-w-md font-light">
-            Проектируем частные резиденции из монолитного бетона, травертина и копчёного дуба. Сайт работает на кастомной теме WordPress + ACF Pro без тяжёлых конструкторов.
-          </p>
-        </div>
-
-        <div class="pt-8 mt-8 border-t hairline flex flex-col gap-6">
-          <div class="flex flex-wrap items-center gap-4">
-            <a href="#projects" class="px-6 py-3 bg-[#191816] text-[#F2EDE4] hover:bg-[#8A5D3B] text-[11px] font-mono uppercase tracking-[0.16em] transition-colors">
-              Каталог объектов →
-            </a>
-            <button id="open-wp-inline" type="button" class="px-5 py-3 border border-[#191816]/25 hover:border-[#191816] text-[11px] font-mono uppercase tracking-[0.14em] transition-colors cursor-pointer">
-              Изменить контент (WP)
-            </button>
-          </div>
-
-          <div class="grid grid-cols-3 gap-4 pt-2">
-            <div>
-              <div class="font-serif text-3xl leading-none text-[#191816]">42</div>
-              <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#6C665E] mt-1.5">Реализовано</div>
-            </div>
-            <div>
-              <div class="font-serif text-3xl leading-none text-[#191816]">99<span class="text-lg">/100</span></div>
-              <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#6C665E] mt-1.5">PageSpeed WP</div>
-            </div>
-            <div>
-              <div class="font-serif text-3xl leading-none text-[#8A5D3B]">0.2s</div>
-              <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#6C665E] mt-1.5">REST Кэш</div>
-            </div>
-          </div>
-        </div>
+    <!-- Bottom Editorial Story & Single Clear CTA -->
+    <div class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pb-10 lg:pb-14 pt-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      <div class="max-w-xl">
+        <h1 id="hero-title" class="font-serif text-4xl sm:text-6xl lg:text-[64px] leading-[0.98] font-normal text-white">
+          Частные дома и интерьеры под ключ
+        </h1>
+        <p id="hero-sub" class="text-sm sm:text-[15px] text-white/80 leading-relaxed mt-4 max-w-md font-light">
+          Проектируем и строим загородные резиденции из натурального камня, бетона и дерева в Москве и Санкт-Петербурге.
+        </p>
       </div>
 
-      <!-- Right Editorial Full-Height Photograph -->
-      <div class="lg:col-span-7 relative flex flex-col">
-        <div class="relative overflow-hidden bg-[#DDD5C7] aspect-[16/10] lg:aspect-auto lg:h-[560px]">
-          <img src="./img/hero.webp" alt="KAMA STUDIO — минималистичный интерьер резиденции из бетона и травертина" class="w-full h-full object-cover">
-          <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#141311]/90 via-[#141311]/45 to-transparent text-[#F2EDE4] flex items-end justify-between gap-4">
-            <div>
-              <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-[#E6D5BE]">Избранный объект · CPT kama_project</div>
-              <div id="hero-caption" class="font-serif text-2xl sm:text-[26px] leading-tight mt-0.5 whitespace-nowrap">Резиденция «Николина Гора» · 480 м²</div>
-            </div>
-            <span class="hidden sm:inline-block text-[10px] font-mono uppercase tracking-[0.16em] px-3 py-1 border border-white/30 bg-[#141311]/40 backdrop-blur-sm whitespace-nowrap shrink-0">Травертин · Бетон</span>
-          </div>
+      <div class="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-4">
+        <div class="text-left lg:text-right">
+          <div class="text-[11px] uppercase tracking-[0.18em] text-[#E6D5BE]">Реализованный объект</div>
+          <div id="hero-caption" class="font-serif text-2xl text-white mt-0.5">Николина Гора · 480 м²</div>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="#projects" class="px-7 py-3.5 rounded-full bg-[#F5F1EA] text-[#161412] hover:bg-white text-xs font-semibold tracking-wide transition-colors">
+            Смотреть 42 проекта →
+          </a>
+          <button id="toggle-wp-bar" type="button" class="px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-xs font-medium transition-colors cursor-pointer">
+            Редактор сайта
+          </button>
         </div>
       </div>
     </div>
@@ -213,9 +190,9 @@
       renderGrid();
     });
 
-    const scrollEditor = () => document.getElementById("wp-studio").scrollIntoView({ behavior: "smooth" });
-    document.getElementById("toggle-wp-bar").onclick = scrollEditor;
-    document.getElementById("open-wp-inline").onclick = scrollEditor;
+    const scrollEditor = () => document.getElementById("wp-studio")?.scrollIntoView({ behavior: "smooth" });
+    const wpBarBtn = document.getElementById("toggle-wp-bar");
+    if (wpBarBtn) wpBarBtn.onclick = scrollEditor;
 
     document.getElementById("acf-hero-input").oninput = (e) => {
       const val = e.target.value.trim() || "Архитектура тишины и света";
