@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NORDWOOD OPT — Термодревесина B2B · Интеграция 1С:Управление торговлей</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #EAE4DA; color: #1E2621; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <header class="sticky top-0 z-40 bg-[#EAE4DA]/90 backdrop-blur-md border-b border-[#1E2621]/12">
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <a href="/portfolio/" class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#5B645D] hover:text-[#1E2621]">← Портфолио</a>
+        <span class="h-3.5 w-[1px] bg-[#1E2621]/15"></span>
+        <span class="font-extrabold tracking-[0.16em] uppercase text-sm">NORDWOOD <span class="text-[#8E4F27]">OPT</span></span>
+      </div>
+      <div class="hidden md:flex items-center gap-5 text-[11px] font-mono text-[#4B544E]">
+        <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>1С:УТ 11.5 OData Sync</span>
+        <span>Москва · СПб · Екатеринбург</span>
+      </div>
+      <a href="#onec-calc" class="px-4 py-2 rounded-lg bg-[#1E2621] text-[#EAE4DA] hover:bg-[#8E4F27] text-[11px] font-mono uppercase tracking-[0.12em] transition-colors">
+        Счёт по ИНН
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO: Tactile Nordic B2B Brutalism -->
+  <section class="max-w-[1360px] mx-auto px-6 lg:px-12 pt-7 pb-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch min-h-[565px]">
+      <!-- Left Editorial B2B Copy + Live Warehouse Strip -->
+      <div class="lg:col-span-6 bg-[#F4F0E8] border border-[#1E2621]/15 rounded-2xl p-8 lg:p-10 flex flex-col justify-between">
+        <div class="flex flex-col gap-5">
+          <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] text-[#8E4F27]">
+            <span>Прямой обмен с 1С:УТ 11</span>
+            <span>B2B ПОРТАЛ</span>
+          </div>
+          <h1 class="text-4xl sm:text-[48px] font-extrabold tracking-[-0.03em] leading-[1.02] text-[#1E2621]">
+            Фасадная термодревесина оптом со складов РФ
+          </h1>
+          <p class="text-[14px] text-[#525B54] leading-relaxed">
+            Остатки в реальном времени из регистра <span class="font-mono text-xs bg-[#EAE4DA] px-1.5 py-0.5 rounded">ТоварыНаСкладах</span> 1С:УТ, автоматические оптовые колонки цен от 50 и 200 м² и мгновенный резерв с выставлением счёта по ИНН.
+          </p>
+        </div>
+
+        <div class="pt-6 mt-6 border-t border-[#1E2621]/12 flex flex-col gap-4">
+          <div class="grid grid-cols-3 gap-3 font-mono text-xs">
+            <div class="p-3 rounded-xl bg-[#EAE4DA]/80 border border-[#1E2621]/10">
+              <div class="text-[10px] text-[#5B645D]">СКЛАД МСК</div>
+              <div class="text-base font-bold text-[#1E2621] mt-0.5">4 820 м²</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#EAE4DA]/80 border border-[#1E2621]/10">
+              <div class="text-[10px] text-[#5B645D]">СКЛАД СПБ</div>
+              <div class="text-base font-bold text-[#1E2621] mt-0.5">2 190 м²</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#EAE4DA]/80 border border-[#1E2621]/10">
+              <div class="text-[10px] text-[#5B645D]">СКЛАД ЕКБ</div>
+              <div class="text-base font-bold text-[#8E4F27] mt-0.5">1 640 м²</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="#onec-calc" class="px-6 py-3 rounded-xl bg-[#1E2621] hover:bg-[#8E4F27] text-[#F4F0E8] text-xs font-mono uppercase tracking-[0.14em] transition-colors">
+              Рассчитать партию + 1С счёт →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Tactile Wood Macro Photograph -->
+      <div class="lg:col-span-6 relative rounded-2xl overflow-hidden border border-[#1E2621]/15 min-h-[320px]">
+        <img src="./img/hero.webp" alt="NORDWOOD OPT — текстура термоясеня и кедра" class="w-full h-full object-cover">
+        <div class="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-[#141A16]/95 via-[#141A16]/70 to-transparent text-[#F4F0E8]">
+          <div class="flex items-end justify-between gap-4">
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#F0CCA6]">Планкен косой · Термоясень Экстра</div>
+              <div class="text-xl font-bold mt-0.5">20×140 мм · Опт от 3 570 ₽/м²</div>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-400/50 text-emerald-200 text-[10px] font-mono shrink-0">Обновлено 2 мин назад</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1C OData Interactive B2B Calculator + Invoice by INN -->
+  <section id="onec-calc" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-7 bg-[#F4F0E8] border border-[#1E2621]/15 rounded-2xl p-6 sm:p-8 flex flex-col gap-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#1E2621]/12">
+        <div>
+          <span class="text-[10.5px] font-mono uppercase tracking-[0.16em] text-[#8E4F27]">1С:УТ · Прайс-колонки + Резерв на складе</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E2621] mt-0.5">Калькулятор партии и счёт по ИНН</h2>
+        </div>
+        <span id="tier-badge" class="px-3 py-1 rounded-full bg-[#1E2621] text-[#F4F0E8] text-xs font-mono">Колонка: Опт 50+ (−8%)</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+        <div>
+          <label class="block font-mono uppercase text-[10px] text-[#5B645D] mb-1.5">Позиция (Артикул 1С)</label>
+          <select id="nw-sku" class="w-full bg-white border border-[#1E2621]/15 rounded-xl px-3.5 py-2.5 font-medium">
+            <option value="4200|1420|NW-ASH-20">Термоясень планкен 20×140 · 4 200 ₽/м²</option>
+            <option value="3650|980|NW-PIN-20">Термососна фасадная 20×120 · 3 650 ₽/м²</option>
+            <option value="4900|640|NW-CED-24">Канадский кедр сорт А · 4 900 ₽/м²</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-mono uppercase text-[10px] text-[#5B645D] mb-1.5">Склад отгрузки (1С)</label>
+          <select id="nw-wh" class="w-full bg-white border border-[#1E2621]/15 rounded-xl px-3.5 py-2.5 font-medium">
+            <option>Склад Москва-Север (в наличии)</option>
+            <option>Склад Санкт-Петербург (в наличии)</option>
+            <option>Склад Екатеринбург (в наличии)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex justify-between text-xs font-mono mb-1.5">
+          <span class="text-[#5B645D]">Объём партии: <strong id="nw-vol-label" class="text-[#1E2621]">120 м²</strong></span>
+          <span class="text-[#8E4F27]">Скидка от 50 м² (−8%) · от 200 м² (−15%)</span>
+        </div>
+        <input id="nw-vol" type="range" min="15" max="400" step="5" value="120" class="w-full accent-[#8E4F27]">
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white rounded-xl p-4 border border-[#1E2621]/12 font-mono">
+        <div>
+          <div class="text-[10px] text-[#5B645D]">ЦЕНА ЗА м²</div>
+          <div id="nw-unit" class="text-lg font-bold text-[#1E2621] mt-0.5">3 864 ₽</div>
+        </div>
+        <div>
+          <div class="text-[10px] text-[#5B645D]">НДС 20% ВКЛЮЧЁН</div>
+          <div id="nw-nds" class="text-lg font-bold text-[#5B645D] mt-0.5">77 280 ₽</div>
+        </div>
+        <div>
+          <div class="text-[10px] text-[#8E4F27]">ИТОГО ПО СЧЁТУ</div>
+          <div id="nw-total" class="text-lg font-extrabold text-[#8E4F27] mt-0.5">463 680 ₽</div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3">
+        <input id="nw-inn" type="text" value="7708412950" placeholder="ИНН организации (10 или 12 цифр)" class="flex-1 bg-white border border-[#1E2621]/15 rounded-xl px-4 py-3 text-xs font-mono">
+        <button id="nw-invoice-btn" type="button" class="px-6 py-3 rounded-xl bg-[#1E2621] hover:bg-[#8E4F27] text-[#F4F0E8] text-xs font-mono uppercase tracking-[0.12em] cursor-pointer transition-colors">
+          Зарезервировать в 1С и создать счёт →
+        </button>
+      </div>
+      <div id="nw-res" class="hidden p-4 rounded-xl bg-emerald-950 text-emerald-200 font-mono text-xs"></div>
+    </div>
+
+    <div class="lg:col-span-5 bg-[#1B221E] text-[#D8E0DA] rounded-2xl p-6 font-mono text-xs overflow-x-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4 text-[11px]">
+        <span class="text-[#DFB995]">backend/onec_odata_client.py</span>
+        <span class="text-emerald-400">1C:UT 11.5 OData</span>
+      </div>
+<pre class="text-[11px] leading-relaxed text-[#C2CDC5]"><code># 1. Получение остатков из регистра 1С:УТ
+url = f"{self.base_url}/AccumulationRegister_ТоварыНаСкладах/Balance()"
+resp = await client.get(url, params={"$format": "json"})
+
+# 2. Создание документа ЗаказКлиента + резерв
+resp = await client.post(
+  f"{self.base_url}/Document_ЗаказКлиента?$format=json",
+  json={
+    "Статус": "КОтгрузке",
+    "Товары": [{"Количество": qty_sqm, "СтавкаНДС": "НДС20"}]
+  }
+)</code></pre>
+    </div>
+  </section>
+
+  <footer class="border-t border-[#1E2621]/12 py-8">
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs font-mono text-[#5B645D]">
+      <span>© 2026 NORDWOOD OPT · Демонстрация интеграции с 1С:Управление торговлей</span>
+      <a href="/portfolio/" class="text-[#1E2621] underline underline-offset-4">← В портфолио Данила Буторова</a>
+    </div>
+  </footer>
+
+  <script>
+    function recalc() {
+      const [baseStr] = document.getElementById("nw-sku").value.split("|");
+      const base = Number(baseStr);
+      const vol = Number(document.getElementById("nw-vol").value);
+      let mult = 1, label = "Базовая (до 50 м²)";
+      if (vol >= 200) { mult = 0.85; label = "Крупный опт 200+ (−15%)"; }
+      else if (vol >= 50) { mult = 0.92; label = "Опт 50+ (−8%)"; }
+      const unit = Math.round(base * mult);
+      const total = unit * vol;
+      const nds = Math.round(total * 20 / 120);
+      document.getElementById("nw-vol-label").textContent = `${vol} м²`;
+      document.getElementById("tier-badge").textContent = `Колонка: ${label}`;
+      document.getElementById("nw-unit").textContent = `${unit.toLocaleString("ru-RU")} ₽`;
+      document.getElementById("nw-nds").textContent = `${nds.toLocaleString("ru-RU")} ₽`;
+      document.getElementById("nw-total").textContent = `${total.toLocaleString("ru-RU")} ₽`;
+    }
+    document.getElementById("nw-sku").onchange = recalc;
+    document.getElementById("nw-vol").oninput = recalc;
+    document.getElementById("nw-invoice-btn").onclick = () => {
+      const inn = document.getElementById("nw-inn").value.replace(/\D/g, "");
+      const out = document.getElementById("nw-res");
+      if (inn.length !== 10 && inn.length !== 12) {
+        out.textContent = "Ошибка валидации: введите корректный ИНН (10 или 12 цифр).";
+        out.classList.remove("hidden");
+        return;
+      }
+      const num = "УТ-00" + Math.floor(4100 + Math.random() * 800);
+      out.textContent = `✓ Document_ЗаказКлиента №${num} проведён в 1С:УТ · Товар зарезервирован под ИНН ${inn} · Счёт PDF готов к оплате.`;
+      out.classList.remove("hidden");
+    };
+    recalc();
+  </script>
+</body>
+</html>
