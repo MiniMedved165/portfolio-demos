@@ -1,0 +1,78 @@
+{
+  "name": "PULSE EVENTS — Registration -> QR Ticket -> CRM -> Telegram",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Webhook: New Attendee",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "pulse-events/register",
+        "responseMode": "responseNode"
+      }
+    },
+    {
+      "id": "2",
+      "name": "Code: Generate HMAC QR Ticket",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300],
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst body = $input.first().json.body;\nconst ticketId = 'PLS-' + Math.floor(100000 + Math.random() * 900000);\nconst sig = crypto.createHmac('sha256', process.env.TICKET_SECRET || 'pulse_key').update(ticketId + '|' + body.phone).digest('hex').slice(0, 12);\nreturn [{ json: { ...body, ticketId, qrPayload: `${ticketId}:${sig}`, registeredAt: new Date().toISOString() } }];"
+      }
+    },
+    {
+      "id": "3",
+      "name": "Google Sheets: Append Guest",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4,
+      "position": [720, 180],
+      "parameters": {
+        "operation": "append",
+        "documentId": "{{ $env.EVENTS_SHEET_ID }}",
+        "sheetName": "Guests_2026"
+      }
+    },
+    {
+      "id": "4",
+      "name": "Telegram: Send QR Pass",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [720, 420],
+      "parameters": {
+        "chatId": "={{ $json.telegram_chat_id || $env.EVENT_OPS_CHAT }}",
+        "text": "=🎟 Билет {{ $json.ticketId }} подтверждён!\nГость: {{ $json.name }}\nТариф: {{ $json.tier }}\nКод проверки: {{ $json.qrPayload }}"
+      }
+    },
+    {
+      "id": "5",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [980, 300],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, ticketId: $json.ticketId, qrPayload: $json.qrPayload } }}"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook: New Attendee": {
+      "main": [[{ "node": "Code: Generate HMAC QR Ticket", "type": "main", "index": 0 }]]
+    },
+    "Code: Generate HMAC QR Ticket": {
+      "main": [
+        [
+          { "node": "Google Sheets: Append Guest", "type": "main", "index": 0 },
+          { "node": "Telegram: Send QR Pass", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Google Sheets: Append Guest": {
+      "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": true
+}
