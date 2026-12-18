@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STAHLBERG — Инженерная теплотехника · 1С-Битрикс D7 + Битрикс24</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #101113; color: #ECEEF0; }
+    .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <header class="sticky top-0 z-40 bg-[#101113]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <a href="/portfolio/" class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8A8F98] hover:text-white">← Портфолио</a>
+        <span class="h-3.5 w-[1px] bg-white/15"></span>
+        <span class="font-display text-base font-bold tracking-[0.22em] uppercase">STAHL<span class="text-[#C87544]">BERG</span></span>
+      </div>
+      <div class="hidden md:flex items-center gap-7 text-[11px] font-mono uppercase tracking-[0.15em] text-[#8A8F98]">
+        <a href="#smart-filter" class="hover:text-white">Умный фильтр D7</a>
+        <a href="#b24-quote" class="hover:text-white">КП в Битрикс24</a>
+        <span class="text-[#C87544]">DIN EN 442 · 10 лет гарантии</span>
+      </div>
+      <a href="#smart-filter" class="px-4 py-1.5 bg-[#C87544] hover:bg-[#D98452] text-[#101113] font-mono font-semibold text-[11px] uppercase tracking-[0.12em] transition-colors">
+        Подбор модели
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO: German Industrial Precision -->
+  <section class="max-w-[1360px] mx-auto px-6 lg:px-12 pt-8 pb-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 border border-white/10 bg-[#141619] overflow-hidden min-h-[565px]">
+      <!-- Left Engineering Spec Column -->
+      <div class="lg:col-span-5 p-8 lg:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
+        <div class="flex flex-col gap-5">
+          <div class="flex items-center justify-between text-[10.5px] font-mono uppercase tracking-[0.18em] text-[#C87544]">
+            <span>1С-Битрикс D7 · Битрикс24</span>
+            <span>SERIE K-24</span>
+          </div>
+
+          <h1 class="font-display text-[44px] sm:text-[54px] font-bold uppercase leading-[0.95] tracking-[-0.03em] text-white">
+            Архитектурное <span class="text-[#C87544]">тепло</span> из стали и меди
+          </h1>
+
+          <p class="text-[13.5px] text-[#9AA0A8] leading-relaxed font-light">
+            Дизайнерские вертикальные радиаторы и конвекторы с точностью обработки 0.1 мм. Каталог на <strong class="text-white font-medium">1С-Битрикс D7</strong> с фасетным фильтром по мощности и мгновенным КП в <strong class="text-white font-medium">Битрикс24</strong>.
+          </p>
+        </div>
+
+        <div class="pt-6 mt-6 border-t border-white/10 flex flex-col gap-5">
+          <div class="grid grid-cols-3 gap-3 font-mono">
+            <div class="p-3 bg-[#101113] border border-white/10">
+              <div class="text-[10px] text-[#8A8F98]">ДАВЛЕНИЕ</div>
+              <div class="text-base font-bold text-white mt-0.5">16 BAR</div>
+            </div>
+            <div class="p-3 bg-[#101113] border border-white/10">
+              <div class="text-[10px] text-[#8A8F98]">МОЩНОСТЬ</div>
+              <div class="text-base font-bold text-[#C87544] mt-0.5">2.8 кВт</div>
+            </div>
+            <div class="p-3 bg-[#101113] border border-white/10">
+              <div class="text-[10px] text-[#8A8F98]">МОДЕЛЕЙ</div>
+              <div class="text-base font-bold text-white mt-0.5">420+</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="#smart-filter" class="px-6 py-3 bg-[#C87544] hover:bg-[#DB8756] text-[#101113] font-mono font-bold text-[11px] uppercase tracking-[0.14em] transition-colors">
+              Открыть каталог D7 →
+            </a>
+            <a href="#b24-quote" class="px-5 py-3 border border-white/20 hover:border-white text-white font-mono text-[11px] uppercase tracking-[0.14em] transition-colors">
+              Запрос КП дилеру
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Studio Product Hero Render -->
+      <div class="lg:col-span-7 relative min-h-[320px] bg-[#0B0C0E]">
+        <img src="./img/hero.webp" alt="STAHLBERG — дизайнерский радиатор из матовой меди и антрацита" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#101113]/85 via-transparent to-transparent"></div>
+        <!-- Blueprint Dimension Callout -->
+        <div class="absolute top-6 right-6 bg-[#101113]/80 backdrop-blur-md border border-white/15 px-3.5 py-2 font-mono text-[10px] text-[#D1D5DB]">
+          <div>H: 1800 mm · W: 456 mm</div>
+          <div class="text-[#C87544] mt-0.5">FINISH: BRUSHED COPPER + RAL 7016</div>
+        </div>
+        <div class="absolute bottom-6 left-6 right-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-[#C87544]">Флагман каталога · Склад Москва</div>
+            <div class="font-display text-2xl font-bold text-white mt-0.5">STAHLBERG K-24 Vertical Copper</div>
+          </div>
+          <div class="font-mono text-xl font-bold text-white">74 900 ₽</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bitrix D7 Smart Faceted Filter + Bitrix24 Quote -->
+  <section id="smart-filter" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-10 flex flex-col gap-6">
+    <div class="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-white/10">
+      <div>
+        <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[#C87544]">Bitrix\Iblock\Elements\ElementRadiatorsTable (D7 ORM)</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Умный фасетный фильтр моделей</h2>
+      </div>
+      <div class="flex flex-wrap gap-2.5 text-xs font-mono">
+        <select id="bf-finish" class="bg-[#141619] border border-white/15 px-3 py-2 text-white">
+          <option value="all">Отделка: Все</option>
+          <option value="copper">Матовая медь</option>
+          <option value="anthracite">Антрацит RAL 7016</option>
+          <option value="steel">Шлифованная сталь</option>
+        </select>
+        <select id="bf-watt" class="bg-[#141619] border border-white/15 px-3 py-2 text-white">
+          <option value="0">Мощность: Любая</option>
+          <option value="1500">От 1 500 Вт (до 20 м²)</option>
+          <option value="2200">От 2 200 Вт (до 32 м²)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- Bitrix24 Quote & PHP D7 Code -->
+  <section id="b24-quote" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-10 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <div class="lg:col-span-6 bg-[#141619] border border-white/10 p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[#C87544]">Битрикс24 REST · crm.deal.add + productrows</span>
+        <span id="b24-status" class="text-[11px] font-mono text-emerald-400">Webhook готов</span>
+      </div>
+      <div class="grid grid-cols-2 gap-3 text-xs">
+        <input id="q-model" type="text" value="STAHLBERG K-24 Vertical Copper" class="col-span-2 bg-[#101113] border border-white/15 px-3.5 py-2.5 text-white font-mono">
+        <input id="q-qty" type="number" value="4" min="1" class="bg-[#101113] border border-white/15 px-3.5 py-2.5 text-white font-mono">
+        <input id="q-inn" type="text" value="ИНН 7704829104" class="bg-[#101113] border border-white/15 px-3.5 py-2.5 text-white font-mono">
+      </div>
+      <button id="q-send" type="button" class="w-full py-3 bg-[#C87544] hover:bg-[#DB8756] text-[#101113] font-mono font-bold text-xs uppercase tracking-[0.14em] cursor-pointer">
+        Сформировать КП и отправить в Битрикс24 →
+      </button>
+      <div id="b24-log" class="text-xs font-mono text-[#9AA0A8] bg-[#0B0C0E] p-3.5 border border-white/10">
+        [READY] Выберите модель в каталоге выше или нажмите кнопку для симуляции создания сделки в Битрикс24.
+      </div>
+    </div>
+
+    <div class="lg:col-span-6 bg-[#0B0C0E] border border-white/10 p-6 font-mono text-xs overflow-x-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4 text-[11px]">
+        <span class="text-[#C87544]">backend/RadiatorCatalogService.php</span>
+        <span class="text-white/50">1С-Битрикс D7 ORM</span>
+      </div>
+<pre class="text-[11px] leading-relaxed text-[#B2B8C2]"><code>$res = ElementRadiatorsTable::getList([
+  'select' => ['ID', 'NAME', 'POWER' => 'POWER_WATT.VALUE', 'PRICE' => 'BASE_PRICE.VALUE'],
+  'filter' => ['=ACTIVE' => 'Y', '>=POWER_WATT.VALUE' => $minWatt],
+  'cache'  => ['ttl' => 3600, 'cache_joins' => true],
+]);
+
+// Мгновенная передача КП и товарных позиций в Битрикс24
+$http->post($b24Webhook . '/crm.deal.add.json', json_encode($dealPayload));
+$http->post($b24Webhook . '/crm.deal.productrows.set.json', json_encode($rows));</code></pre>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/10 py-8">
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs font-mono text-[#8A8F98]">
+      <span>© 2026 STAHLBERG · Демонстрация 1С-Битрикс D7 + Битрикс24</span>
+      <a href="/portfolio/" class="text-[#C87544] underline underline-offset-4">← В портфолио Данила Буторова</a>
+    </div>
+  </footer>
+
+  <script>
+    const models = [
+      { id: 1, name: "K-24 Vertical Copper", finish: "copper", finishLabel: "Матовая медь", watt: 2450, size: "1800×456 мм", price: 74900, stock: 12 },
+      { id: 2, name: "K-18 Anthracite Twin", finish: "anthracite", finishLabel: "Антрацит RAL 7016", watt: 1850, size: "1800×380 мм", price: 58400, stock: 24 },
+      { id: 3, name: "S-30 Industrial Steel", finish: "steel", finishLabel: "Шлифованная сталь", watt: 2800, size: "2000×520 мм", price: 89200, stock: 7 },
+      { id: 4, name: "K-12 Compact Copper", finish: "copper", finishLabel: "Матовая медь", watt: 1320, size: "1200×456 мм", price: 46500, stock: 18 },
+      { id: 5, name: "A-24 Architectural Low", finish: "anthracite", finishLabel: "Антрацит RAL 7016", watt: 2260, size: "600×1400 мм", price: 67800, stock: 9 },
+      { id: 6, name: "S-22 Brushed Loft", finish: "steel", finishLabel: "Шлифованная сталь", watt: 2210, size: "1800×456 мм", price: 71500, stock: 15 }
+    ];
+
+    function renderCatalog() {
+      const f = document.getElementById("bf-finish").value;
+      const w = Number(document.getElementById("bf-watt").value);
+      const list = models.filter(m => (f === "all" || m.finish === f) && m.watt >= w);
+      document.getElementById("catalog-grid").innerHTML = list.map(m => `
+        <div class="bg-[#141619] border border-white/10 hover:border-[#C87544] p-5 flex flex-col justify-between gap-4 transition-colors">
+          <div>
+            <div class="flex justify-between text-[10px] font-mono text-[#8A8F98]">
+              <span>${m.finishLabel}</span>
+              <span class="text-emerald-400">В наличии: ${m.stock} шт.</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mt-2">STAHLBERG ${m.name}</h3>
+            <div class="text-xs font-mono text-[#9AA0A8] mt-1">${m.watt} Вт · ${m.size} · 16 bar</div>
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-white/10">
+            <span class="font-mono text-base font-bold text-white">${m.price.toLocaleString("ru-RU")} ₽</span>
+            <button data-pick="${m.name}" class="px-3 py-1.5 bg-white/10 hover:bg-[#C87544] hover:text-[#101113] text-[11px] font-mono uppercase cursor-pointer transition-colors">В КП →</button>
+          </div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-pick]").forEach(btn => btn.onclick = () => {
+        document.getElementById("q-model").value = "STAHLBERG " + btn.dataset.pick;
+        document.getElementById("b24-quote").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    document.getElementById("bf-finish").onchange = renderCatalog;
+    document.getElementById("bf-watt").onchange = renderCatalog;
+    document.getElementById("q-send").onclick = () => {
+      const model = document.getElementById("q-model").value;
+      const qty = Number(document.getElementById("q-qty").value) || 1;
+      const inn = document.getElementById("q-inn").value;
+      const dealId = Math.floor(4200 + Math.random() * 800);
+      document.getElementById("b24-status").textContent = `✓ Сделка #${dealId} создана`;
+      document.getElementById("b24-log").textContent = `[200 OK] crm.deal.add -> ID #${dealId} (Воронка C2:NEW)\n[200 OK] crm.deal.productrows.set -> ${model} × ${qty} шт. (${inn})`;
+    };
+
+    renderCatalog();
+  </script>
+</body>
+</html>
