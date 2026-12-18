@@ -13,88 +13,82 @@
   </style>
 </head>
 <body class="min-h-screen antialiased">
-  <header class="sticky top-0 z-40 bg-[#F4F0E9]/90 backdrop-blur-md border-b border-[#141210]/10">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
+  <!-- FULL-BLEED HIGH-FASHION EDITORIAL CAMPAIGN HERO (CELINE / GENTLE MONSTER STYLE) -->
+  <section class="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#E7DED2]">
+    <img src="./img/hero.webp" alt="SOLIS OPTICS — коллекция дизайнерских оправ ручной работы" class="absolute inset-0 w-full h-full object-cover object-left">
+    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#F4EFE6]/30 to-[#F4EFE6]/92"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#1A1612]/30 via-transparent to-transparent"></div>
+
+    <header class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between text-[#141210]">
+      <span class="font-serif text-3xl tracking-[0.32em] uppercase font-semibold text-white drop-shadow-sm">SOLIS</span>
+      <nav class="hidden md:flex items-center gap-9 text-xs tracking-wide text-[#141210]/85">
+        <a href="#solis-config" class="hover:text-[#141210] transition-colors">Оптические оправы</a>
+        <a href="#solis-config" class="hover:text-[#141210] transition-colors">Солнцезащитные</a>
+        <a href="#nextjs-cms" class="hover:text-[#141210] transition-colors">Бутик в Москве</a>
+      </nav>
       <div class="flex items-center gap-4">
-        <a href="/portfolio/" class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#6E675E] hover:text-[#141210]">← Портфолио</a>
-        <span class="h-3.5 w-[1px] bg-[#141210]/15"></span>
-        <span class="font-serif text-2xl tracking-[0.26em] uppercase font-semibold">SOLIS</span>
+        <a href="/portfolio/" class="text-[11px] text-[#141210]/65 hover:text-[#141210] transition-colors">← Портфолио</a>
+        <button id="cart-pill" type="button" class="px-4 py-1.5 rounded-full bg-[#141210] text-[#F4F0E9] text-xs font-medium cursor-pointer">
+          Корзина (<span id="cart-qty">0</span>)
+        </button>
       </div>
-      <div class="hidden md:flex items-center gap-7 text-[11px] font-mono uppercase tracking-[0.16em] text-[#5C564E]">
-        <a href="#lookbook" class="hover:text-[#141210]">Atelier 26</a>
-        <a href="#nextjs-cms" class="hover:text-[#141210]">Next.js 15 + Directus</a>
-        <span>Ацетат Mazzucchelli</span>
+    </header>
+
+    <!-- Right High-Fashion Editorial Copy Over Clean Sunlit Negative Space -->
+    <div class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 my-auto py-12 flex justify-end">
+      <div class="w-full max-w-md flex flex-col items-start gap-5">
+        <span class="text-[11px] uppercase tracking-[0.26em] text-[#7D5B38]">Коллекция 04 · Ручная работа</span>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] leading-[0.96] font-normal text-[#141210]">
+          Оправы и очки ручной работы
+        </h1>
+        <p class="text-sm text-[#3F3A34] leading-relaxed font-light">
+          Итальянский ацетат Mazzucchelli, титановая фурнитура и установка линз по вашему рецепту за 48 часов.
+        </p>
+        <div class="flex items-center gap-4 pt-2">
+          <a href="#solis-config" class="px-8 py-3.5 bg-[#141210] hover:bg-[#7D5B38] text-[#F4F0E9] text-xs font-medium uppercase tracking-[0.16em] transition-colors">
+            Смотреть коллекцию →
+          </a>
+        </div>
       </div>
-      <button id="cart-pill" type="button" class="px-4 py-1.5 rounded-full border border-[#141210]/25 hover:bg-[#141210] hover:text-[#F4F0E9] text-[11px] font-mono uppercase tracking-[0.12em] transition-colors cursor-pointer">
-        Корзина (<span id="cart-qty">0</span>)
-      </button>
     </div>
-  </header>
 
-  <!-- HERO: High-Fashion Split Lookbook -->
-  <section class="max-w-[1360px] mx-auto px-6 lg:px-12 pt-7 pb-10">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch min-h-[570px]">
-      <!-- Left Editorial Still-Life Campaign -->
-      <div class="lg:col-span-7 relative overflow-hidden bg-[#E5DDD1] min-h-[340px]">
-        <img src="./img/hero.webp" alt="SOLIS OPTICS — оправа из черепахового ацетата и матового золота" class="w-full h-full object-cover">
-        <div class="absolute top-6 left-6 px-3 py-1 bg-[#F4F0E9]/90 backdrop-blur-sm text-[10px] font-mono uppercase tracking-[0.18em] text-[#141210]">
-          COLLECTION 04 · HANDCRAFTED IN JAPAN
-        </div>
-        <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between text-white">
-          <div class="bg-[#141210]/70 backdrop-blur-md px-4 py-2.5">
-            <div class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#DFC4A2]">Next.js 15 App Router · ISR 300s</div>
-            <div class="font-serif text-xl mt-0.5">SOLIS №04 · Tortoise &amp; Brushed Gold</div>
-          </div>
+    <div class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pb-8 flex items-center justify-between text-xs text-[#141210]/70">
+      <span class="text-white/90 drop-shadow-sm">Модель на фото: SOLIS №04 · Черепаховый ацетат</span>
+      <span>от 32 900 ₽ · Примерка в бутике и доставка по РФ</span>
+    </div>
+  </section>
+
+  <!-- Interactive Frame & Lens Configurator Below Fold -->
+  <section id="solis-config" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-6">
+      <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8B6842]">Конфигуратор модели · SOLIS №04</span>
+      <h2 class="font-serif text-4xl font-medium text-[#141210] mt-1">Подберите оттенок оправы и линзы</h2>
+      <p class="text-sm text-[#5C564E] mt-3 leading-relaxed">
+        Каталог подключён к Headless CMS Directus с мгновенным ISR-кэшированием Next.js 15 и Server Actions для заказа.
+      </p>
+    </div>
+    <div class="lg:col-span-6 bg-white/80 border border-[#141210]/12 p-6 sm:p-8 flex flex-col gap-5">
+      <div>
+        <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#6E675E] mb-2">Оттенок оправы: <strong id="frame-label" class="text-[#141210]">Янтарный черепаховый</strong></div>
+        <div class="flex gap-2.5">
+          <button data-frame="Янтарный черепаховый|34900" class="sw-btn w-8 h-8 rounded-full bg-[#6E4526] ring-2 ring-offset-2 ring-[#141210] cursor-pointer"></button>
+          <button data-frame="Чёрный обсидиан|32900" class="sw-btn w-8 h-8 rounded-full bg-[#181818] cursor-pointer"></button>
+          <button data-frame="Тёплый хрусталь|36500" class="sw-btn w-8 h-8 rounded-full bg-[#D8CBB8] border border-[#141210]/20 cursor-pointer"></button>
         </div>
       </div>
-
-      <!-- Right Minimalist Product Configurator -->
-      <div class="lg:col-span-5 flex flex-col justify-between py-2 lg:pl-4">
-        <div class="flex flex-col gap-5">
-          <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.18em] text-[#8B6842]">
-            <span>Directus Headless CMS</span>
-            <span>SKU: SL-04-TRT</span>
-          </div>
-
-          <h1 class="font-serif text-[50px] sm:text-[62px] leading-[0.94] font-normal text-[#141210]">
-            Скульптурная <em class="italic text-[#8B6842]">оптика</em> ручной работы
-          </h1>
-
-          <p class="text-[13.5px] text-[#5C564E] leading-relaxed font-light">
-            Витрина флагманского бренда на <strong class="text-[#141210] font-medium">Next.js 15</strong> и <strong class="text-[#141210] font-medium">Headless CMS Directus</strong>: мгновенные переходы без перезагрузки, тегированный ISR-кэш и подбор линз по рецепту.
-          </p>
-
-          <!-- Interactive Frame & Lens Switcher -->
-          <div class="pt-4 border-t border-[#141210]/12 flex flex-col gap-4">
-            <div>
-              <div class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#6E675E] mb-2">Оттенок оправы: <strong id="frame-label" class="text-[#141210]">Янтарный черепаховый</strong></div>
-              <div class="flex gap-2.5">
-                <button data-frame="Янтарный черепаховый|34900" class="sw-btn w-8 h-8 rounded-full bg-[#6E4526] ring-2 ring-offset-2 ring-[#141210] cursor-pointer" title="Янтарный черепаховый"></button>
-                <button data-frame="Чёрный обсидиан|32900" class="sw-btn w-8 h-8 rounded-full bg-[#181818] cursor-pointer" title="Чёрный обсидиан"></button>
-                <button data-frame="Тёплый хрусталь|36500" class="sw-btn w-8 h-8 rounded-full bg-[#D8CBB8] border border-[#141210]/20 cursor-pointer" title="Тёплый хрусталь"></button>
-              </div>
-            </div>
-
-            <div>
-              <div class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#6E675E] mb-2">Тип линз</div>
-              <div class="grid grid-cols-3 gap-2 text-[11px] font-mono">
-                <button data-lens="Optical CR-39|0" class="ln-btn py-2 border border-[#141210] bg-[#141210] text-[#F4F0E9] cursor-pointer">CR-39</button>
-                <button data-lens="Polarized UV400|4500" class="ln-btn py-2 border border-[#141210]/20 hover:border-[#141210] cursor-pointer">UV400 +4.5k</button>
-                <button data-lens="Photochromic|8900" class="ln-btn py-2 border border-[#141210]/20 hover:border-[#141210] cursor-pointer">Хамелеон +8.9k</button>
-              </div>
-            </div>
-          </div>
+      <div>
+        <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#6E675E] mb-2">Тип линз</div>
+        <div class="grid grid-cols-3 gap-2 text-[11px] font-mono">
+          <button data-lens="Optical CR-39|0" class="ln-btn py-2 border border-[#141210] bg-[#141210] text-[#F4F0E9] cursor-pointer">CR-39</button>
+          <button data-lens="Polarized UV400|4500" class="ln-btn py-2 border border-[#141210]/20 hover:border-[#141210] cursor-pointer">UV400 +4.5k</button>
+          <button data-lens="Photochromic|8900" class="ln-btn py-2 border border-[#141210]/20 hover:border-[#141210] cursor-pointer">Хамелеон +8.9k</button>
         </div>
-
-        <div class="pt-6 mt-6 border-t border-[#141210]/12 flex items-center justify-between gap-4">
-          <div>
-            <div class="text-[10px] font-mono uppercase text-[#6E675E]">Итоговая стоимость</div>
-            <div id="solis-price" class="font-serif text-3xl font-semibold text-[#141210]">34 900 ₽</div>
-          </div>
-          <button id="add-bag-btn" type="button" class="px-7 py-3.5 bg-[#141210] hover:bg-[#8B6842] text-[#F4F0E9] text-[11px] font-mono uppercase tracking-[0.16em] transition-colors cursor-pointer">
-            Добавить в заказ →
-          </button>
-        </div>
+      </div>
+      <div class="pt-4 border-t border-[#141210]/12 flex items-center justify-between gap-4">
+        <div id="solis-price" class="font-serif text-3xl font-semibold text-[#141210]">34 900 ₽</div>
+        <button id="add-bag-btn" type="button" class="px-7 py-3 bg-[#141210] hover:bg-[#8B6842] text-[#F4F0E9] text-xs font-mono uppercase tracking-[0.14em] transition-colors cursor-pointer">
+          Добавить в заказ →
+        </button>
       </div>
     </div>
   </section>
