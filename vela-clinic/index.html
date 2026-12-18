@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VELA CLINIC — Эстетическая стоматология · Интеграция AmoCRM API v4</title>
+  <title>VELA CLINIC — Эстетическая стоматология в Москве</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
@@ -23,7 +23,7 @@
       <nav class="hidden md:flex items-center gap-9 text-xs text-white/90">
         <a href="#booking-form" class="hover:text-white transition-colors">Виниры и эстетика</a>
         <a href="#booking-form" class="hover:text-white transition-colors">Имплантация</a>
-        <a href="#amocrm-live" class="hover:text-white transition-colors">Врачи клиники</a>
+        <a href="#clinic-team" class="hover:text-white transition-colors">Врачи клиники</a>
       </nav>
       <div class="flex items-center gap-4">
         <a href="/portfolio/" class="text-[11px] text-white/65 hover:text-white transition-colors">← Портфолио</a>
@@ -58,14 +58,14 @@
     </div>
   </section>
 
-  <!-- Online Appointment Form (Connects directly to AmoCRM v4 below) -->
-  <section id="booking-form" class="max-w-[1340px] mx-auto px-6 lg:px-12 pt-14 pb-4">
+  <!-- Online Appointment Form -->
+  <section id="booking-form" class="max-w-[1340px] mx-auto px-6 lg:px-12 pt-16 pb-8">
     <div class="bg-[#172E26] text-[#F8F6F1] rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-5">
-        <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#C49B6C]">Онлайн-запись · AmoCRM v4</span>
+        <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#C49B6C]">Запись на приём</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-medium mt-2">Составить план лечения</h2>
         <p class="text-xs sm:text-sm text-[#C8D5CF] mt-3 leading-relaxed font-light">
-          Оставьте контакты — заявка мгновенно проверяет дубли в AmoCRM, создаёт сделку с выбранным врачом и ставит задачу координатору.
+          Выберите направление и врача — координатор клиники свяжется с вами в течение 15 минут и подберёт удобное время.
         </p>
       </div>
       <form id="clinic-form" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -83,109 +83,55 @@
         <input id="f-name" type="text" value="Екатерина Орлова" placeholder="Ваше имя" class="bg-[#1E3B31] border border-white/15 rounded-xl px-3.5 py-3 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#C49B6C]">
         <input id="f-phone" type="tel" value="+7 (926) 412-88-10" placeholder="+7 (999) ..." class="bg-[#1E3B31] border border-white/15 rounded-xl px-3.5 py-3 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#C49B6C]">
         <button type="submit" class="sm:col-span-2 py-3.5 rounded-xl bg-[#C49B6C] hover:bg-[#D5AE80] text-[#162822] font-semibold text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer">
-          Записаться и создать сделку в AmoCRM →
+          Записаться на консультацию →
         </button>
+        <div id="clinic-confirm" class="hidden sm:col-span-2 text-xs text-[#DFC19D] pt-1"></div>
       </form>
     </div>
   </section>
 
-  <!-- Live AmoCRM v4 Pipeline Visualizer -->
-  <section id="amocrm-live" class="max-w-[1340px] mx-auto px-6 lg:px-12 py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-    <div class="lg:col-span-7 bg-white rounded-2xl border border-[#162822]/10 p-6 shadow-sm flex flex-col gap-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#162822]/10">
-        <div>
-          <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#8E6F4E]">AmoCRM API v4 · Воронка #7814200</span>
-          <h2 class="font-serif text-3xl font-semibold text-[#162822]">Журнал сделок и антидубль контактов</h2>
-        </div>
-        <span id="amo-counter" class="text-xs font-mono px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Сделок: 3</span>
-      </div>
-      <div id="amo-deals" class="flex flex-col gap-3"></div>
+  <!-- Clinic Doctors & Services -->
+  <section id="clinic-team" class="max-w-[1340px] mx-auto px-6 lg:px-12 py-12">
+    <div class="mb-8">
+      <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E6F4E]">Команда врачей</span>
+      <h2 class="font-serif text-4xl font-medium text-[#162822] mt-1">Ведущие специалисты клиники</h2>
     </div>
-
-    <div class="lg:col-span-5 bg-[#12201B] text-[#DCE5E1] rounded-2xl p-6 font-mono text-xs overflow-x-auto">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4 text-[11px]">
-        <span class="text-[#DFC19D]">backend/AmoCrmClient.php</span>
-        <span class="text-emerald-400">OAuth2 · Anti-Duplicate</span>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 border border-[#162822]/10">
+        <div class="text-xs font-mono text-[#8E6F4E]">Стаж 14 лет · Ортопед</div>
+        <h3 class="font-serif text-2xl font-semibold text-[#162822] mt-2">Анна Соколова</h3>
+        <p class="text-xs text-[#4C5E57] mt-2 leading-relaxed">Эстетическая реабилитация, керамические виниры E-max, цифровое моделирование улыбки.</p>
       </div>
-<pre class="text-[11px] leading-relaxed text-[#C4D3CD]"><code>// 1. Нормализация телефона и поиск дубля
-$phone = self::normalizePhone($lead['phone']);
-$contactId = $this->findContactIdByPhone($phone);
-
-// 2. Создание сделки в воронке + теги UTM
-$deal = $this->request('POST', '/api/v4/leads', [[
-  'name'        => "Запись: {$service}",
-  'price'       => $budget,
-  'pipeline_id' => 7814200,
-  '_embedded'   => ['contacts' => [['id' => $contactId]]]
-]]);
-
-// 3. Автозадача координатору на 15 минут
-$this->request('POST', '/api/v4/tasks', [[
-  'entity_id'     => $leadId,
-  'complete_till' => time() + 900,
-  'text'          => "Перезвонить пациенту {$phone}"
-]]);</code></pre>
+      <div class="bg-white rounded-2xl p-6 border border-[#162822]/10">
+        <div class="text-xs font-mono text-[#8E6F4E]">Стаж 16 лет · Хирург-имплантолог</div>
+        <h3 class="font-serif text-2xl font-semibold text-[#162822] mt-2">Михаил Громов</h3>
+        <p class="text-xs text-[#4C5E57] mt-2 leading-relaxed">Одномоментная имплантация Straumann и Nobel Biocare по навигационным шаблонам.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-[#162822]/10">
+        <div class="text-xs font-mono text-[#8E6F4E]">Стаж 11 лет · Ортодонт</div>
+        <h3 class="font-serif text-2xl font-semibold text-[#162822] mt-2">Елена Сафонова</h3>
+        <p class="text-xs text-[#4C5E57] mt-2 leading-relaxed">Исправление прикуса на прозрачных элайнерах с прогнозированием результата в 3D.</p>
+      </div>
     </div>
   </section>
 
-  <footer class="border-t border-[#162822]/10 py-8 mt-6">
-    <div class="max-w-[1340px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs font-mono text-[#5B6D66]">
-      <span>© 2026 VELA CLINIC · Демонстрация интеграции AmoCRM API v4</span>
-      <a href="/portfolio/" class="text-[#162822] underline underline-offset-4">← В портфолио Данила Буторова</a>
+  <footer class="border-t border-[#162822]/10 py-8 mt-4">
+    <div class="max-w-[1340px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs text-[#5B6D66]">
+      <span>© 2026 VELA CLINIC · Москва, ул. Малая Пироговская, 18</span>
+      <a href="/portfolio/" class="text-[#162822] underline underline-offset-4">← В портфолио</a>
     </div>
   </footer>
 
   <script>
-    const deals = [
-      { id: 88241, name: "Анна Крылова", phone: "+79162041190", service: "Виниры E-max", doctor: "Д-р А. Соколова", price: 180000, dup: false, task: "Позвонить до 15:15" },
-      { id: 88239, name: "Дмитрий Савин", phone: "+79035119044", service: "Имплантация Straumann", doctor: "Д-р М. Громов", price: 95000, dup: true, task: "Повторный пациент · контакт объединён" },
-      { id: 88234, name: "Ольга Белова", phone: "+79258004122", service: "Диагностика КТ + план", doctor: "Дежурный координатор", price: 6500, dup: false, task: "Назначен слот на завтра 11:00" }
-    ];
-
-    function renderDeals() {
-      document.getElementById("amo-counter").textContent = `Сделок: ${deals.length}`;
-      document.getElementById("amo-deals").innerHTML = deals.slice(0, 5).map(d => `
-        <div class="p-4 rounded-xl bg-[#F8F6F1] border border-[#162822]/10 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-mono text-[11px] font-bold text-[#8E6F4E]">#${d.id}</span>
-              <span class="text-sm font-semibold text-[#162822]">${d.name}</span>
-              <span class="text-[11px] font-mono text-[#5B6D66]">${d.phone}</span>
-            </div>
-            <div class="text-xs text-[#4C5E57] mt-1">${d.service} · ${d.doctor}</div>
-            <div class="text-[11px] font-mono text-emerald-700 mt-1">✓ Автозадача: ${d.task}</div>
-          </div>
-          <div class="text-right">
-            <div class="font-mono font-bold text-sm text-[#162822]">${d.price.toLocaleString("ru-RU")} ₽</div>
-            <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-mono ${d.dup ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}">${d.dup ? "Антидубль: привязан" : "Новый контакт"}</span>
-          </div>
-        </div>
-      `).join("");
-    }
-
     document.getElementById("clinic-form").onsubmit = (e) => {
       e.preventDefault();
-      const [service, priceStr] = document.getElementById("f-service").value.split("|");
+      const [service] = document.getElementById("f-service").value.split("|");
       const doctor = document.getElementById("f-doctor").value;
-      const name = document.getElementById("f-name").value.trim() || "Пациент с сайта";
-      const phoneRaw = document.getElementById("f-phone").value.replace(/\D/g, "");
-      const phone = "+" + (phoneRaw.length === 11 && phoneRaw.startsWith("8") ? "7" + phoneRaw.slice(1) : phoneRaw || "79264128810");
-      const dup = deals.some(x => x.phone === phone);
-      deals.unshift({
-        id: deals[0].id + 1,
-        name,
-        phone,
-        service,
-        doctor,
-        price: Number(priceStr),
-        dup,
-        task: "Перезвонить в течение 15 мин (POST /api/v4/tasks)"
-      });
-      renderDeals();
-      document.getElementById("amocrm-live").scrollIntoView({ behavior: "smooth" });
+      const name = document.getElementById("f-name").value.trim() || "Пациент";
+      const out = document.getElementById("clinic-confirm");
+      out.textContent = `✓ ${name}, ваша заявка на «${service}» (${doctor}) принята. Координатор перезвонит в течение 15 минут.`;
+      out.classList.remove("hidden");
     };
-
-    renderDeals();
   </script>
 </body>
 </html>
