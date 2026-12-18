@@ -13,86 +13,75 @@
   </style>
 </head>
 <body class="min-h-screen antialiased">
-  <header class="sticky top-0 z-40 bg-[#FAF8F5]/90 backdrop-blur-md border-b border-[#161514]/10">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
+  <!-- FULL-BLEED SUNLIT LOFT HERO (EDGE TO EDGE, ZERO BOX BORDERS, ZERO TECH SLOP) -->
+  <section class="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#181614]">
+    <img src="./img/hero.webp" alt="ATELIER SPACE — солнечный лофт с арочными окнами и циклорамой" class="absolute inset-0 w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-b from-[#161412]/50 via-[#161412]/15 to-[#161412]/80"></div>
+
+    <header class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between text-white">
+      <span class="font-display text-lg font-extrabold tracking-[0.18em] uppercase">ATELIER</span>
+      <nav class="hidden md:flex items-center gap-9 text-xs text-white/85">
+        <a href="#booking-engine" class="hover:text-white transition-colors">Залы и цены</a>
+        <a href="#booking-engine" class="hover:text-white transition-colors">Оборудование</a>
+        <a href="#booking-engine" class="hover:text-white transition-colors">Правила студии</a>
+      </nav>
       <div class="flex items-center gap-4">
-        <a href="/portfolio/" class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#6B6760] hover:text-[#161514]">← Портфолио</a>
-        <span class="h-3.5 w-[1px] bg-[#161514]/15"></span>
-        <span class="font-display text-base font-extrabold tracking-[0.14em] uppercase">ATELIER <span class="text-[#B8683E]">SPACE</span></span>
+        <a href="/portfolio/" class="text-[11px] text-white/60 hover:text-white transition-colors">← Портфолио</a>
+        <a href="#booking-engine" class="px-5 py-2 rounded-full bg-white text-[#161514] hover:bg-[#F2ECE3] text-xs font-semibold transition-colors">
+          Мои брони
+        </a>
       </div>
-      <div class="hidden md:flex items-center gap-6 text-xs text-[#59554F]">
-        <a href="#booking-engine" class="hover:text-[#161514]">Календарь залов</a>
-        <span class="font-mono text-[11px] text-[#B8683E]">Django 5 · PostgreSQL · Smart Lock PIN</span>
-      </div>
-      <a href="#booking-engine" class="px-4 py-2 rounded-full bg-[#161514] text-[#FAF8F5] hover:bg-[#B8683E] text-xs font-medium transition-colors">
-        Личный кабинет
-      </a>
-    </div>
-  </header>
+    </header>
 
-  <!-- HERO: Cinematic Sunlit Gallery Loft + Floating Booking Console -->
-  <section class="max-w-[1360px] mx-auto px-6 lg:px-12 pt-6 pb-10">
-    <div class="relative rounded-[28px] overflow-hidden min-h-[580px] flex flex-col justify-between p-7 sm:p-11 shadow-[0_28px_70px_-34px_rgba(22,21,20,0.3)]">
-      <img src="./img/hero.webp" alt="ATELIER SPACE — солнечный лофт с арочными окнами и циклорамой" class="absolute inset-0 w-full h-full object-cover">
-      <div class="absolute inset-0 bg-gradient-to-t from-[#141311]/85 via-[#141311]/30 to-[#141311]/35"></div>
-
-      <!-- Top Pills -->
-      <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
-        <span class="px-3.5 py-1.5 rounded-full bg-[#FAF8F5]/90 backdrop-blur-md text-[11px] font-mono uppercase tracking-[0.14em] text-[#161514]">
-          ✦ 4 зала с циклорамой · Доступ 24/7 по PIN
-        </span>
-        <span class="px-3.5 py-1.5 rounded-full bg-[#161514]/70 backdrop-blur-md text-[11px] font-mono text-[#E7D8C8] border border-white/15">
-          Django ORM · select_for_update()
-        </span>
-      </div>
-
-      <!-- Center Headline + Floating Glass Search Bar -->
-      <div class="relative z-10 flex flex-col gap-6 mt-auto pt-24">
+    <!-- Bottom Clean Editorial Copy + Sleek Floating Booking Pill -->
+    <div class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pb-10 lg:pb-12 pt-20 flex flex-col gap-7 mt-auto">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div class="max-w-2xl">
-          <h1 class="font-display text-4xl sm:text-6xl font-extrabold text-white leading-[0.98] tracking-[-0.02em]">
-            Свет, объём и мгновенная бронь без звонков
+          <span class="inline-block text-[11px] uppercase tracking-[0.22em] text-white/75 mb-3">Москва · 4 зала с циклорамой · 24/7</span>
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-[66px] font-bold text-white leading-[0.96] tracking-[-0.02em]">
+            Фотостудия с естественным светом
           </h1>
-          <p class="text-sm text-[#E9E4DC] mt-3 max-w-xl font-light">
-            Веб-платформа аренды фотостудий на Django + PostgreSQL: проверка слотов без накладок, добавление киношного света и автоматическая выдача одноразового PIN-кода от умного замка.
-          </p>
         </div>
+        <p class="text-sm text-white/80 max-w-sm leading-relaxed font-light lg:text-right">
+          Просторные залы с 5-метровыми арочными окнами, циклорамой и светом Aputure. Бронирование онлайн и круглосуточный вход по коду.
+        </p>
+      </div>
 
-        <!-- Floating Booking Bar -->
-        <div class="bg-[#FAF8F5]/95 backdrop-blur-xl rounded-2xl p-3.5 border border-white/60 shadow-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center text-xs">
-          <div class="px-2">
-            <label class="block text-[10px] font-mono uppercase text-[#6B6760]">Зал</label>
-            <select id="h-hall" class="w-full bg-transparent font-semibold text-[#161514] focus:outline-none mt-0.5">
-              <option value="Loft A · Циклорама|2800">Loft A · Циклорама (2 800 ₽/ч)</option>
-              <option value="Hall B · Арочные окна|3400">Hall B · Арочные окна (3 400 ₽/ч)</option>
-              <option value="Dark C · Кинозал|3100">Dark C · Кинозал (3 100 ₽/ч)</option>
-            </select>
-          </div>
-          <div class="px-2 sm:border-l border-[#161514]/12">
-            <label class="block text-[10px] font-mono uppercase text-[#6B6760]">Слот времени</label>
-            <select id="h-slot" class="w-full bg-transparent font-semibold text-[#161514] focus:outline-none mt-0.5">
-              <option value="10:00">10:00 (утренний свет)</option>
-              <option value="13:00">13:00 (золотой час)</option>
-              <option value="17:00">17:00 (вечерний)</option>
-            </select>
-          </div>
-          <div class="px-2 lg:border-l border-[#161514]/12">
-            <label class="block text-[10px] font-mono uppercase text-[#6B6760]">Часов</label>
-            <select id="h-hours" class="w-full bg-transparent font-semibold text-[#161514] focus:outline-none mt-0.5">
-              <option value="2">2 часа</option>
-              <option value="3" selected>3 часа</option>
-              <option value="5">5 часов</option>
-            </select>
-          </div>
-          <div class="px-2 lg:border-l border-[#161514]/12">
-            <label class="block text-[10px] font-mono uppercase text-[#6B6760]">Свет Aputure 600D</label>
-            <label class="inline-flex items-center gap-1.5 font-semibold text-[#161514] mt-0.5 cursor-pointer">
-              <input id="h-light" type="checkbox" checked class="accent-[#B8683E]"> +1 500 ₽
-            </label>
-          </div>
-          <button id="h-book-btn" type="button" class="w-full py-3.5 px-4 rounded-xl bg-[#161514] hover:bg-[#B8683E] text-white font-semibold uppercase tracking-[0.1em] transition-colors cursor-pointer">
-            Бронь · <span id="h-price">9 900 ₽</span>
-          </button>
+      <!-- Compact Glass Booking Strip -->
+      <div class="bg-[#FAF8F5]/95 backdrop-blur-xl rounded-2xl p-3 border border-white/60 shadow-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center text-xs">
+        <div class="px-2.5">
+          <label class="block text-[10px] uppercase tracking-wider text-[#6B6760]">Зал</label>
+          <select id="h-hall" class="w-full bg-transparent font-semibold text-[#161514] focus:outline-none mt-0.5">
+            <option value="Loft A · Циклорама|2800">Loft A · Циклорама (2 800 ₽/ч)</option>
+            <option value="Hall B · Арочные окна|3400">Hall B · Арочные окна (3 400 ₽/ч)</option>
+            <option value="Dark C · Кинозал|3100">Dark C · Кинозал (3 100 ₽/ч)</option>
+          </select>
         </div>
+        <div class="px-2.5 sm:border-l border-[#161514]/12">
+          <label class="block text-[10px] uppercase tracking-wider text-[#6B6760]">Время</label>
+          <select id="h-slot" class="w-full bg-transparent font-semibold text-[#161514] focus:outline-none mt-0.5">
+            <option value="10:00">10:00 — утро</option>
+            <option value="13:00">13:00 — прямой свет</option>
+            <option value="17:00">17:00 — вечер</option>
+          </select>
+        </div>
+        <div class="px-2.5 lg:border-l border-[#161514]/12">
+          <label class="block text-[10px] uppercase tracking-wider text-[#6B6760]">Длительность</label>
+          <select id="h-hours" class="w-full bg-transparent font-semibold text-[#161514] focus:outline-none mt-0.5">
+            <option value="2">2 часа</option>
+            <option value="3" selected>3 часа</option>
+            <option value="5">5 часов</option>
+          </select>
+        </div>
+        <div class="px-2.5 lg:border-l border-[#161514]/12">
+          <label class="block text-[10px] uppercase tracking-wider text-[#6B6760]">Свет Aputure 600D</label>
+          <label class="inline-flex items-center gap-1.5 font-semibold text-[#161514] mt-0.5 cursor-pointer">
+            <input id="h-light" type="checkbox" checked class="accent-[#B8683E]"> Добавить (+1 500 ₽)
+          </label>
+        </div>
+        <button id="h-book-btn" type="button" class="w-full py-3.5 px-4 rounded-xl bg-[#161514] hover:bg-[#B8683E] text-white font-semibold tracking-wide transition-colors cursor-pointer">
+          Забронировать · <span id="h-price">9 900 ₽</span>
+        </button>
       </div>
     </div>
   </section>
