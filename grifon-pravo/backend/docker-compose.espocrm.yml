@@ -1,0 +1,102 @@
+# ГРИФОН · ПРАВО — Локальный контур Self-Hosted EspoCRM в ЦОД РФ (152-ФЗ)
+# Изолированная внутренняя сеть без публикации БД во внешний периметр.
+
+services:
+  espocrm-db:
+    image: mariadb:11.4
+    container_name: grifon-espocrm-db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${ESPO_DB_ROOT_PASSWORD:?Set ESPO_DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: espocrm_grifon
+      MARIADB_USER: espocrm
+      MARIADB_PASSWORD: ${ESPO_DB_PASSWORD:?Set ESPO_DB_PASSWORD}
+      TZ: Europe/Moscow
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --max-allowed-packet=64M
+      - --innodb-buffer-pool-size=512M
+    volumes:
+      - espocrm_db_data:/var/lib/mysql
+    networks:
+      - grifon_internal
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+
+  espocrm:
+    image: espocrm/espocrm:8.4
+    container_name: grifon-espocrm-app
+    restart: unless-stopped
+    depends_on:
+      espocrm-db:
+        condition: service_healthy
+    environment:
+      ESPOCRM_DATABASE_PLATFORM: Mysql
+      ESPOCRM_DATABASE_HOST: espocrm-db
+      ESPOCRM_DATABASE_NAME: espocrm_grifon
+      ESPOCRM_DATABASE_USER: espocrm
+      ESPOCRM_DATABASE_PASSWORD: ${ESPO_DB_PASSWORD}
+      ESPOCRM_ADMIN_USERNAME: ${ESPO_ADMIN_USER:-grifon_admin}
+      ESPOCRM_ADMIN_PASSWORD: ${ESPO_ADMIN_PASSWORD:?Set ESPO_ADMIN_PASSWORD}
+      ESPOCRM_SITE_URL: ${ESPO_SITE_URL:-https://crm.grifon-pravo.ru}
+      ESPOCRM_LANGUAGE: ru_RU
+      ESPOCRM_TIME_ZONE: Europe/Moscow
+      TZ: Europe/Moscow
+    volumes:
+      - espocrm_app_data:/var/www/html
+    ports:
+      - "127.0.0.1:8088:80"
+    networks:
+      - grifon_internal
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+
+  espocrm-daemon:
+    image: espocrm/espocrm:8.4
+    container_name: grifon-espocrm-daemon
+    restart: unless-stopped
+    entrypoint: docker-daemon.sh
+    depends_on:
+      - espocrm
+    environment:
+      TZ: Europe/Moscow
+    volumes:
+      - espocrm_app_data:/var/www/html
+    networks:
+      - grifon_internal
+
+  grifon-intake-api:
+    image: php:8.3-fpm-alpine
+    container_name: grifon-intake-api
+    restart: unless-stopped
+    depends_on:
+      - espocrm
+    environment:
+      ESPO_BASE_URL: http://espocrm
+      ESPO_API_KEY: ${ESPO_API_KEY:?Set ESPO_API_KEY}
+      ESPO_SECRET_KEY: ${ESPO_SECRET_KEY:?Set ESPO_SECRET_KEY}
+      GRIFON_AUDIT_SALT: ${GRIFON_AUDIT_SALT:?Set GRIFON_AUDIT_SALT}
+      GRIFON_ALLOWED_ORIGIN: https://grifon-pravo.ru
+      TZ: Europe/Moscow
+    volumes:
+      - ./:/var/www/grifon-api:ro
+      - grifon_audit_logs:/var/log/grifon
+    networks:
+      - grifon_internal
+
+volumes:
+  espocrm_db_data:
+  espocrm_app_data:
+  grifon_audit_logs:
+
+networks:
+  grifon_internal:
+    driver: bridge
+    internal: true
