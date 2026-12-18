@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ATELIER SPACE — Бронирование фотостудий и лофтов · Django 5 + PostgreSQL</title>
+  <title>ATELIER — Фотостудия с естественным светом и онлайн-бронированием</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
@@ -21,9 +21,9 @@
     <header class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between text-white">
       <span class="font-display text-lg font-extrabold tracking-[0.18em] uppercase">ATELIER</span>
       <nav class="hidden md:flex items-center gap-9 text-xs text-white/85">
-        <a href="#booking-engine" class="hover:text-white transition-colors">Залы и цены</a>
-        <a href="#booking-engine" class="hover:text-white transition-colors">Оборудование</a>
-        <a href="#booking-engine" class="hover:text-white transition-colors">Правила студии</a>
+        <a href="#booking-engine" class="hover:text-white transition-colors">Залы и брони</a>
+        <a href="#studio-included" class="hover:text-white transition-colors">Оборудование</a>
+        <a href="#studio-included" class="hover:text-white transition-colors">Правила студии</a>
       </nav>
       <div class="flex items-center gap-4">
         <a href="/portfolio/" class="text-[11px] text-white/60 hover:text-white transition-colors">← Портфолио</a>
@@ -86,42 +86,47 @@
     </div>
   </section>
 
-  <!-- Django Atomic Booking Dashboard & Code -->
-  <section id="booking-engine" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-    <div class="lg:col-span-7 bg-white rounded-2xl border border-[#161514]/10 p-6 shadow-sm flex flex-col gap-4">
-      <div class="flex items-center justify-between border-b border-[#161514]/10 pb-3">
+  <!-- Ваши брони и условия аренды -->
+  <section id="booking-engine" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-7 bg-white rounded-2xl border border-[#161514]/10 p-6 sm:p-8 shadow-sm flex flex-col gap-5">
+      <div class="flex items-center justify-between border-b border-[#161514]/10 pb-4">
         <div>
-          <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#B8683E]">PostgreSQL · Защита от двойного бронирования</span>
-          <h2 class="font-display text-2xl font-bold text-[#161514]">Активные брони и PIN-коды доступа</h2>
+          <span class="text-[11px] uppercase tracking-[0.16em] text-[#B8683E]">Круглосуточный доступ</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#161514] mt-1">Ваши брони и PIN-коды входа</h2>
         </div>
-        <span id="bk-alert" class="hidden text-xs font-mono px-2.5 py-1 rounded-full bg-rose-100 text-rose-700">Слот уже занят!</span>
+        <span id="bk-alert" class="hidden text-xs font-medium px-3 py-1 rounded-full bg-rose-100 text-rose-700">Это время уже занято</span>
       </div>
       <div id="bk-list" class="space-y-3 text-xs"></div>
     </div>
 
-    <div class="lg:col-span-5 bg-[#161514] text-[#EAE5DD] rounded-2xl p-6 font-mono text-xs overflow-x-auto">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4 text-[11px]">
-        <span class="text-[#E09B72]">backend/booking_service.py</span>
-        <span class="text-emerald-400">Django 5 · Atomic Lock</span>
+    <div id="studio-included" class="lg:col-span-5 bg-[#161514] text-[#EAE5DD] rounded-2xl p-6 sm:p-8 flex flex-col gap-5">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.16em] text-[#E09B72]">Включено в стоимость</span>
+        <h3 class="font-display text-2xl font-bold text-white mt-1">Что входит в аренду зала</h3>
       </div>
-<pre class="text-[11px] leading-relaxed text-[#CFC8BE]"><code>@transaction.atomic
-def create_safe_booking(*, hall_id, start_at, hours):
-    # Пессимистическая блокировка строки зала в PostgreSQL
-    hall = StudioHall.objects.select_for_update().get(pk=hall_id)
-
-    if StudioBooking.objects.filter(
-        hall=hall, start_at__lt=end_at, end_at__gt=start_at
-    ).exists():
-        raise ValidationError("Выбранный слот уже занят.")
-
-    pin = f"{secrets.randbelow(900000) + 100000}"
-    return StudioBooking.objects.create(hall=hall, access_pin=pin)</code></pre>
+      <ul class="space-y-3.5 text-sm text-[#CFC8BE] leading-relaxed">
+        <li class="flex items-start gap-3">
+          <span class="text-[#E09B72] font-mono mt-0.5">01</span>
+          <span>Угловая белая циклорама 6×5 м, блэкаут-шторы на всех окнах и мобильные флаги.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="text-[#E09B72] font-mono mt-0.5">02</span>
+          <span>Две импульсные стойки Profoto D2, отпариватель, рейл и просторная гримёрная зона.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="text-[#E09B72] font-mono mt-0.5">03</span>
+          <span>Автоматический PIN-код приходит в SMS и Telegram за час до съёмки — вход без администратора 24/7.</span>
+        </li>
+      </ul>
+      <div class="pt-4 border-t border-white/10 text-xs text-[#9C958B]">
+        Москва, ул. Большая Новодмитровская, 36 · Бесплатная парковка для съёмочной группы
+      </div>
     </div>
   </section>
 
   <footer class="border-t border-[#161514]/10 py-8">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs font-mono text-[#6B6760]">
-      <span>© 2026 ATELIER SPACE · Демонстрация веб-платформы на Django + PostgreSQL</span>
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs text-[#6B6760]">
+      <span>© 2026 ATELIER · Фотостудия естественного света в Москве</span>
       <a href="/portfolio/" class="text-[#161514] underline underline-offset-4">← В портфолио Данила Буторова</a>
     </div>
   </footer>
