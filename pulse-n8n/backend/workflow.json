@@ -1,78 +1,200 @@
 {
-  "name": "PULSE EVENTS — Registration -> QR Ticket -> CRM -> Telegram",
+  "name": "PULSE EVENTS — Registration -> Validation -> HMAC QR -> Sheets -> AmoCRM -> Telegram",
   "nodes": [
     {
-      "id": "1",
-      "name": "Webhook: New Attendee",
+      "id": "node-webhook-register",
+      "name": "Webhook: New Event Registration",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [220, 300],
+      "position": [180, 320],
+      "webhookId": "pulse-events-register-v3",
       "parameters": {
         "httpMethod": "POST",
         "path": "pulse-events/register",
-        "responseMode": "responseNode"
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://danil-butorov.ru,http://127.0.0.1:8000"
+        }
       }
     },
     {
-      "id": "2",
-      "name": "Code: Generate HMAC QR Ticket",
+      "id": "node-validate-guest",
+      "name": "Code: Validate & Normalize Guest",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
-      "position": [460, 300],
+      "position": [430, 320],
       "parameters": {
-        "jsCode": "const crypto = require('crypto');\nconst body = $input.first().json.body;\nconst ticketId = 'PLS-' + Math.floor(100000 + Math.random() * 900000);\nconst sig = crypto.createHmac('sha256', process.env.TICKET_SECRET || 'pulse_key').update(ticketId + '|' + body.phone).digest('hex').slice(0, 12);\nreturn [{ json: { ...body, ticketId, qrPayload: `${ticketId}:${sig}`, registeredAt: new Date().toISOString() } }];"
+        "jsCode": "const raw = $input.first().json.body || $input.first().json || {};\nconst name = String(raw.name || '').trim();\nconst rawPhone = String(raw.phone || '').replace(/[^\\d+]/g, '');\nconst format = String(raw.format || 'Бизнес-форум').trim();\nconst tier = String(raw.tier || 'Business · 18 000 ₽').trim();\nconst comment = String(raw.comment || '').trim().slice(0, 500);\n\nif (name.length < 2) {\n  throw new Error('VALIDATION_ERROR: Имя участника должно содержать минимум 2 символа');\n}\n\nlet digits = rawPhone.replace(/\\D/g, '');\nif (digits.length === 11 && digits.startsWith('8')) {\n  digits = '7' + digits.slice(1);\n}\nif (digits.length < 10 || digits.length > 15) {\n  throw new Error('VALIDATION_ERROR: Некорректный номер телефона');\n}\nconst phone = '+' + digits;\n\nconst allowedFormats = ['Бизнес-форум', 'Гала-ужин', 'Корпоратив'];\nconst safeFormat = allowedFormats.includes(format) ? format : 'Бизнес-форум';\n\nconst priceMap = {\n  'VIP': 35000,\n  'Business': 18000,\n  'Standard': 9500,\n  'Online': 4500\n};\nconst tierKey = Object.keys(priceMap).find((k) => tier.toLowerCase().includes(k.toLowerCase())) || 'Business';\nconst amountRub = priceMap[tierKey];\n\nreturn [{\n  json: {\n    name,\n    phone,\n    format: safeFormat,\n    tier,\n    tierKey,\n    amountRub,\n    comment,\n    telegram_chat_id: raw.telegram_chat_id || null,\n    utm_source: raw.utm_source || 'direct',\n    validatedAt: new Date().toISOString()\n  }\n}];"
       }
     },
     {
-      "id": "3",
-      "name": "Google Sheets: Append Guest",
+      "id": "node-hmac-qr",
+      "name": "Code: Generate HMAC-SHA256 QR Pass",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [680, 320],
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst guest = $input.first().json;\nconst secret = process.env.PULSE_TICKET_SECRET || 'pulse_events_hmac_secret_2026';\nconst issuedAt = Math.floor(Date.now() / 1000);\nconst randomPart = crypto.randomInt(100000, 999999);\nconst ticketId = `PLS-${randomPart}`;\n\nconst canonical = `${ticketId}|${guest.phone}|${guest.format}|${guest.tierKey}|${issuedAt}`;\nconst signature = crypto\n  .createHmac('sha256', secret)\n  .update(canonical)\n  .digest('hex')\n  .slice(0, 16)\n  .toUpperCase();\n\nconst qrPayload = `PULSE|${ticketId}|${issuedAt}|${signature}`;\nconst qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=12&data=${encodeURIComponent(qrPayload)}`;\n\nreturn [{\n  json: {\n    ...guest,\n    ticketId,\n    issuedAt,\n    signature,\n    qrPayload,\n    qrImageUrl,\n    status: 'confirmed',\n    registeredAt: new Date().toISOString()\n  }\n}];"
+      }
+    },
+    {
+      "id": "node-google-sheets",
+      "name": "Google Sheets: Append Guest Registry",
       "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4,
-      "position": [720, 180],
+      "typeVersion": 4.5,
+      "position": [960, 140],
       "parameters": {
         "operation": "append",
-        "documentId": "{{ $env.EVENTS_SHEET_ID }}",
-        "sheetName": "Guests_2026"
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.PULSE_EVENTS_SHEET_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Guests_2026",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ticket_id": "={{ $json.ticketId }}",
+            "registered_at": "={{ $json.registeredAt }}",
+            "guest_name": "={{ $json.name }}",
+            "phone": "={{ $json.phone }}",
+            "event_format": "={{ $json.format }}",
+            "tier": "={{ $json.tier }}",
+            "amount_rub": "={{ $json.amountRub }}",
+            "hmac_signature": "={{ $json.signature }}",
+            "qr_payload": "={{ $json.qrPayload }}",
+            "status": "={{ $json.status }}",
+            "utm_source": "={{ $json.utm_source }}"
+          }
+        },
+        "options": {
+          "cellFormat": "USER_ENTERED"
+        }
       }
     },
     {
-      "id": "4",
+      "id": "node-amocrm-lead",
+      "name": "HTTP Request: AmoCRM Create Lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 320],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://{{ $env.AMOCRM_SUBDOMAIN }}.amocrm.ru/api/v4/leads/complex",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify([{\n  name: `PULSE EVENTS · ${$json.format} · ${$json.ticketId}`,\n  price: $json.amountRub,\n  pipeline_id: Number($env.AMOCRM_PIPELINE_ID || 8124502),\n  status_id: Number($env.AMOCRM_STATUS_ID || 66412010),\n  _embedded: {\n    contacts: [{\n      name: $json.name,\n      custom_fields_values: [{\n        field_code: 'PHONE',\n        values: [{ value: $json.phone, enum_code: 'WORK' }]\n      }]\n    }],\n    tags: [{ name: 'PULSE_EVENTS' }, { name: $json.format }, { name: $json.tierKey }]\n  }\n}]) }}",
+        "options": {
+          "timeout": 10000
+        }
+      }
+    },
+    {
+      "id": "node-telegram-pass",
       "name": "Telegram: Send QR Pass",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
-      "position": [720, 420],
+      "position": [960, 500],
       "parameters": {
-        "chatId": "={{ $json.telegram_chat_id || $env.EVENT_OPS_CHAT }}",
-        "text": "=🎟 Билет {{ $json.ticketId }} подтверждён!\nГость: {{ $json.name }}\nТариф: {{ $json.tier }}\nКод проверки: {{ $json.qrPayload }}"
+        "resource": "message",
+        "operation": "sendPhoto",
+        "chatId": "={{ $json.telegram_chat_id || $env.PULSE_EVENT_OPS_CHAT }}",
+        "file": "={{ $json.qrImageUrl }}",
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "caption": "=🎟 <b>Именной QR-пропуск PULSE EVENTS</b>\n\nКод билета: <code>{{ $json.ticketId }}</code>\nГость: <b>{{ $json.name }}</b>\nТелефон: {{ $json.phone }}\nФормат: {{ $json.format }}\nТариф: {{ $json.tier }}\nСтатус: ✅ Подтверждён\n\nПокажите QR-код на стойке быстрого входа."
+        }
       }
     },
     {
-      "id": "5",
+      "id": "node-respond-webhook",
       "name": "Respond to Webhook",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
-      "position": [980, 300],
+      "position": [1260, 320],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { ok: true, ticketId: $json.ticketId, qrPayload: $json.qrPayload } }}"
+        "responseCode": 200,
+        "responseBody": "={{ {\n  ok: true,\n  ticketId: $('Code: Generate HMAC-SHA256 QR Pass').first().json.ticketId,\n  name: $('Code: Generate HMAC-SHA256 QR Pass').first().json.name,\n  format: $('Code: Generate HMAC-SHA256 QR Pass').first().json.format,\n  tier: $('Code: Generate HMAC-SHA256 QR Pass').first().json.tier,\n  qrPayload: $('Code: Generate HMAC-SHA256 QR Pass').first().json.qrPayload,\n  qrImageUrl: $('Code: Generate HMAC-SHA256 QR Pass').first().json.qrImageUrl,\n  status: 'confirmed'\n} }}"
       }
     }
   ],
   "connections": {
-    "Webhook: New Attendee": {
-      "main": [[{ "node": "Code: Generate HMAC QR Ticket", "type": "main", "index": 0 }]]
-    },
-    "Code: Generate HMAC QR Ticket": {
+    "Webhook: New Event Registration": {
       "main": [
         [
-          { "node": "Google Sheets: Append Guest", "type": "main", "index": 0 },
-          { "node": "Telegram: Send QR Pass", "type": "main", "index": 0 }
+          {
+            "node": "Code: Validate & Normalize Guest",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
-    "Google Sheets: Append Guest": {
-      "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]]
+    "Code: Validate & Normalize Guest": {
+      "main": [
+        [
+          {
+            "node": "Code: Generate HMAC-SHA256 QR Pass",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code: Generate HMAC-SHA256 QR Pass": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets: Append Guest Registry",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request: AmoCRM Create Lead",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Telegram: Send QR Pass",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets: Append Guest Registry": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
-  "active": true
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "active": true,
+  "versionId": "pulse-events-n8n-v3"
 }
