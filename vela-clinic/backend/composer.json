@@ -1,0 +1,24 @@
+{
+  "name": "vela-clinic/amocrm-integration",
+  "description": "VELA CLINIC — Производственный PHP 8.3 модуль интеграции онлайн-записи с AmoCRM API v4 (OAuth2, антидубль контактов, автозадачи координатору, обработка вебхуков)",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": "^8.3",
+    "ext-curl": "*",
+    "ext-json": "*",
+    "ext-mbstring": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "VelaClinic\\AmoCrm\\": "."
+    }
+  },
+  "config": {
+    "sort-packages": true,
+    "optimize-autoloader": true
+  },
+  "scripts": {
+    "lint": "php -l TokenStorage.php && php -l AmoCrmClient.php && php -l LeadProcessor.php && php -l webhook.php"
+  }
+}
