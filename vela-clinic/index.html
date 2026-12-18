@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELA CLINIC — Эстетическая стоматология · Интеграция AmoCRM API v4</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Manrope', system-ui, sans-serif; background: #F8F6F1; color: #162822; }
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Minimalist Clinic Header -->
+  <header class="sticky top-0 z-40 bg-[#F8F6F1]/90 backdrop-blur-md border-b border-[#162822]/10">
+    <div class="max-w-[1340px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <a href="/portfolio/" class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#5B6D66] hover:text-[#162822]">← Портфолио</a>
+        <span class="h-3.5 w-[1px] bg-[#162822]/15"></span>
+        <span class="font-serif text-xl tracking-[0.14em] uppercase font-semibold text-[#162822]">VELA <span class="font-normal text-[#8E6F4E]">CLINIC</span></span>
+      </div>
+      <div class="hidden md:flex items-center gap-7 text-xs text-[#4C5E57]">
+        <a href="#plan" class="hover:text-[#162822]">План лечения</a>
+        <a href="#amocrm-live" class="hover:text-[#162822]">Воронка AmoCRM v4</a>
+        <span class="font-mono text-[11px] text-[#162822]">+7 (495) 842-10-20</span>
+      </div>
+      <a href="#amocrm-live" class="px-4 py-2 rounded-full bg-[#172E26] text-[#F8F6F1] hover:bg-[#224438] text-[11px] font-medium tracking-wide transition-colors">
+        Запись в 1 клик
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO: Soft Luxury Medical (fills 1280x740 harmoniously) -->
+  <section class="max-w-[1340px] mx-auto px-6 lg:px-12 pt-7 pb-10">
+    <div class="relative rounded-[28px] overflow-hidden bg-[#172E26] min-h-[580px] grid grid-cols-1 lg:grid-cols-12 shadow-[0_28px_70px_-34px_rgba(22,40,34,0.35)]">
+      <!-- Left Architectural Calm Photo -->
+      <div class="lg:col-span-7 relative min-h-[300px] lg:min-h-[580px]">
+        <img src="./img/hero.webp" alt="VELA CLINIC — интерьер премиальной стоматологической клиники" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#172E26]/10 via-transparent to-[#172E26]/40 lg:to-[#172E26]/20"></div>
+        <div class="absolute top-6 left-6 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F8F6F1]/90 backdrop-blur-md text-[11px] font-mono text-[#172E26]">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+          <span>Швейцарский протокол · Хамовники</span>
+        </div>
+        <div class="absolute bottom-6 left-6 right-6 sm:right-auto max-w-md rounded-2xl bg-[#F8F6F1] backdrop-blur-md p-4 border border-white/80 shadow-xl text-[#162822] flex items-center justify-between gap-4" style="background: rgba(248, 246, 241, 0.94);">
+          <div>
+            <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#8E6F4E]">AmoCRM API v4 · Live Sync</div>
+            <div class="text-sm font-semibold mt-0.5">Сделка и задача координатору за 0.4 сек</div>
+          </div>
+          <span class="font-serif text-2xl font-semibold text-[#172E26] shrink-0">4.98 ★</span>
+        </div>
+      </div>
+
+      <!-- Right Deep Pine Panel with Quick Plan Form -->
+      <div class="lg:col-span-5 bg-[#172E26] text-[#F8F6F1] p-7 sm:p-10 flex flex-col justify-between gap-6">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#C49B6C]">Эстетическая стоматология</span>
+          <h1 class="font-serif text-4xl sm:text-[46px] leading-[1.02] font-medium mt-3">
+            Безупречная улыбка <em class="italic text-[#DFC19D]">без боли</em> и спешки
+          </h1>
+          <p class="text-[13px] text-[#C8D5CF] leading-relaxed mt-3 font-light">
+            Цифровое 3D-сканирование, виниры E-max и имплантация под микроскопом. Выберите направление — заявка сразу попадёт в AmoCRM с проверкой дублей.
+          </p>
+        </div>
+
+        <form id="clinic-form" class="flex flex-col gap-3.5 pt-2 border-t border-white/10">
+          <div class="grid grid-cols-2 gap-2.5">
+            <select id="f-service" class="bg-[#1E3B31] border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#C49B6C]">
+              <option value="Виниры E-max|180000">Виниры E-max · 180 тыс.</option>
+              <option value="Имплантация Straumann|95000">Имплантация · 95 тыс.</option>
+              <option value="Элайнеры 3D|220000">Элайнеры 3D · 220 тыс.</option>
+              <option value="Диагностика КТ + план|6500">Диагностика · 6 500 ₽</option>
+            </select>
+            <select id="f-doctor" class="bg-[#1E3B31] border border-white/15 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#C49B6C]">
+              <option>Д-р А. Соколова</option>
+              <option>Д-р М. Громов</option>
+              <option>Дежурный координатор</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="f-name" type="text" value="Екатерина Орлова" placeholder="Ваше имя" class="bg-[#1E3B31] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#C49B6C]">
+            <input id="f-phone" type="tel" value="+7 (926) 412-88-10" placeholder="+7 (999) ..." class="bg-[#1E3B31] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#C49B6C]">
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#C49B6C] hover:bg-[#D5AE80] text-[#162822] font-semibold text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer">
+            Создать запись и сделку в AmoCRM →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live AmoCRM v4 Pipeline Visualizer -->
+  <section id="amocrm-live" class="max-w-[1340px] mx-auto px-6 lg:px-12 py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <div class="lg:col-span-7 bg-white rounded-2xl border border-[#162822]/10 p-6 shadow-sm flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#162822]/10">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#8E6F4E]">AmoCRM API v4 · Воронка #7814200</span>
+          <h2 class="font-serif text-3xl font-semibold text-[#162822]">Журнал сделок и антидубль контактов</h2>
+        </div>
+        <span id="amo-counter" class="text-xs font-mono px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">Сделок: 3</span>
+      </div>
+      <div id="amo-deals" class="flex flex-col gap-3"></div>
+    </div>
+
+    <div class="lg:col-span-5 bg-[#12201B] text-[#DCE5E1] rounded-2xl p-6 font-mono text-xs overflow-x-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4 text-[11px]">
+        <span class="text-[#DFC19D]">backend/AmoCrmClient.php</span>
+        <span class="text-emerald-400">OAuth2 · Anti-Duplicate</span>
+      </div>
+<pre class="text-[11px] leading-relaxed text-[#C4D3CD]"><code>// 1. Нормализация телефона и поиск дубля
+$phone = self::normalizePhone($lead['phone']);
+$contactId = $this->findContactIdByPhone($phone);
+
+// 2. Создание сделки в воронке + теги UTM
+$deal = $this->request('POST', '/api/v4/leads', [[
+  'name'        => "Запись: {$service}",
+  'price'       => $budget,
+  'pipeline_id' => 7814200,
+  '_embedded'   => ['contacts' => [['id' => $contactId]]]
+]]);
+
+// 3. Автозадача координатору на 15 минут
+$this->request('POST', '/api/v4/tasks', [[
+  'entity_id'     => $leadId,
+  'complete_till' => time() + 900,
+  'text'          => "Перезвонить пациенту {$phone}"
+]]);</code></pre>
+    </div>
+  </section>
+
+  <footer class="border-t border-[#162822]/10 py-8 mt-6">
+    <div class="max-w-[1340px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs font-mono text-[#5B6D66]">
+      <span>© 2026 VELA CLINIC · Демонстрация интеграции AmoCRM API v4</span>
+      <a href="/portfolio/" class="text-[#162822] underline underline-offset-4">← В портфолио Данила Буторова</a>
+    </div>
+  </footer>
+
+  <script>
+    const deals = [
+      { id: 88241, name: "Анна Крылова", phone: "+79162041190", service: "Виниры E-max", doctor: "Д-р А. Соколова", price: 180000, dup: false, task: "Позвонить до 15:15" },
+      { id: 88239, name: "Дмитрий Савин", phone: "+79035119044", service: "Имплантация Straumann", doctor: "Д-р М. Громов", price: 95000, dup: true, task: "Повторный пациент · контакт объединён" },
+      { id: 88234, name: "Ольга Белова", phone: "+79258004122", service: "Диагностика КТ + план", doctor: "Дежурный координатор", price: 6500, dup: false, task: "Назначен слот на завтра 11:00" }
+    ];
+
+    function renderDeals() {
+      document.getElementById("amo-counter").textContent = `Сделок: ${deals.length}`;
+      document.getElementById("amo-deals").innerHTML = deals.slice(0, 5).map(d => `
+        <div class="p-4 rounded-xl bg-[#F8F6F1] border border-[#162822]/10 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[11px] font-bold text-[#8E6F4E]">#${d.id}</span>
+              <span class="text-sm font-semibold text-[#162822]">${d.name}</span>
+              <span class="text-[11px] font-mono text-[#5B6D66]">${d.phone}</span>
+            </div>
+            <div class="text-xs text-[#4C5E57] mt-1">${d.service} · ${d.doctor}</div>
+            <div class="text-[11px] font-mono text-emerald-700 mt-1">✓ Автозадача: ${d.task}</div>
+          </div>
+          <div class="text-right">
+            <div class="font-mono font-bold text-sm text-[#162822]">${d.price.toLocaleString("ru-RU")} ₽</div>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-mono ${d.dup ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}">${d.dup ? "Антидубль: привязан" : "Новый контакт"}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("clinic-form").onsubmit = (e) => {
+      e.preventDefault();
+      const [service, priceStr] = document.getElementById("f-service").value.split("|");
+      const doctor = document.getElementById("f-doctor").value;
+      const name = document.getElementById("f-name").value.trim() || "Пациент с сайта";
+      const phoneRaw = document.getElementById("f-phone").value.replace(/\D/g, "");
+      const phone = "+" + (phoneRaw.length === 11 && phoneRaw.startsWith("8") ? "7" + phoneRaw.slice(1) : phoneRaw || "79264128810");
+      const dup = deals.some(x => x.phone === phone);
+      deals.unshift({
+        id: deals[0].id + 1,
+        name,
+        phone,
+        service,
+        doctor,
+        price: Number(priceStr),
+        dup,
+        task: "Перезвонить в течение 15 мин (POST /api/v4/tasks)"
+      });
+      renderDeals();
+      document.getElementById("amocrm-live").scrollIntoView({ behavior: "smooth" });
+    };
+
+    renderDeals();
+  </script>
+</body>
+</html>
