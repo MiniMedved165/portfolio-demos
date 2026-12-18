@@ -1,99 +1,174 @@
 /**
- * SOLIS OPTICS — Next.js 15 App Router + Directus Headless CMS (ISR, Type-Safe Catalog, Server Action Cart)
+ * SOLIS OPTICS — Next.js 15 App Router + Directus SDK Headless CMS слой каталога
+ * Поддерживает тегированное ISR-кэширование, фильтрацию по коллекциям и поиск.
  */
 
-import { revalidateTag } from "next/cache";
+import { createDirectus, readItems, rest, staticToken } from "@directus/sdk";
+import type {
+  CollectionCard,
+  CollectionSlug,
+  CustomerReview,
+  EyewearProduct,
+  LensOption,
+} from "./types";
 
-export interface EyewearVariant {
-  id: string;
-  frameColor: string;
-  swatchHex: string;
-  lensType: "Optical CR-39" | "Polarized UV400" | "Photochromic";
-  sku: string;
-  stock: number;
-  priceRub: number;
+interface SolisDirectusSchema {
+  eyewear_products: EyewearProduct[];
+  eyewear_collections: CollectionCard[];
+  customer_reviews: CustomerReview[];
 }
 
-export interface EyewearProduct {
-  id: string;
-  slug: string;
-  name: string;
-  collection: "Atelier 26" | "Architectural" | "Sun Edition";
-  material: string;
-  bridgeMm: number;
-  templeMm: number;
-  heroImage: string;
-  variants: EyewearVariant[];
-}
+const DIRECTUS_URL = process.env.DIRECTUS_URL ?? "https://cms.solis-optics.ru";
+const DIRECTUS_TOKEN = process.env.DIRECTUS_PUBLIC_TOKEN ?? "";
 
-const CMS_URL = process.env.DIRECTUS_URL ?? "https://cms.solis-optics.ru";
-const CMS_TOKEN = process.env.DIRECTUS_PUBLIC_TOKEN ?? "";
+export const CACHE_TAGS = {
+  catalog: "solis-catalog",
+  collections: "solis-collections",
+  reviews: "solis-reviews",
+  product: (slug: string) => `solis-product:${slug}`,
+} as const;
 
-/**
- * Загрузка каталога из Headless CMS Directus с тегированным ISR-кэшем Next.js 15
- */
-export async function getSolisCatalog(collection?: string): Promise<EyewearProduct[]> {
-  const filterQuery = collection && collection !== "all"
-    ? `&filter[collection][_eq]=${encodeURIComponent(collection)}`
-    : "";
+export const LENS_OPTIONS: readonly LensOption[] = [
+  {
+    code: "optical-cr39",
+    label: "Оптические CR-39 с антибликом",
+    shortLabel: "CR-39",
+    description: "Базовые тонкие линзы с олеофобным и антибликовым покрытием",
+    extraPriceRub: 0,
+  },
+  {
+    code: "blue-block",
+    label: "Защита от синего света",
+    shortLabel: "Blue Block",
+    description: "Снижают нагрузку на глаза при длительной работе за экраном",
+    extraPriceRub: 3200,
+  },
+  {
+    code: "polarized-uv400",
+    label: "Поляризация UV400",
+    shortLabel: "UV400",
+    description: "100% защита от ультрафиолета и бликов для города и вождения",
+    extraPriceRub: 4500,
+  },
+  {
+    code: "photochromic",
+    label: "Фотохромные «Хамелеон»",
+    shortLabel: "Хамелеон",
+    description: "Прозрачные в помещении и плавно затемняются на солнце",
+    extraPriceRub: 8900,
+  },
+] as const;
 
-  const res = await fetch(
-    `${CMS_URL}/items/eyewear_products?fields=*,variants.*&sort=sort_order${filterQuery}`,
-    {
-      headers: CMS_TOKEN ? { Authorization: `Bearer ${CMS_TOKEN}` } : {},
-      next: { revalidate: 300, tags: ["solis-catalog"] },
-    }
+function createSolisDirectusClient(tags: string[], revalidate = 300) {
+  const client = createDirectus<SolisDirectusSchema>(DIRECTUS_URL).with(
+    rest({
+      onRequest: (options) => ({
+        ...options,
+        next: { revalidate, tags },
+      }),
+    })
   );
 
-  if (!res.ok) {
-    throw new Error(`Directus CMS error: HTTP ${res.status}`);
-  }
-
-  const json = (await res.json()) as { data: EyewearProduct[] };
-  return json.data ?? [];
+  return DIRECTUS_TOKEN ? client.with(staticToken(DIRECTUS_TOKEN)) : client;
 }
 
 /**
- * Webhook-эндпоинт мгновенной инвалидации ISR-кэша при публикации новой коллекции в CMS
+ * Загружает каталог оправ из Directus с фильтрацией по коллекции и поисковому запросу
  */
-export async function handleCmsRevalidateWebhook(secretHeader: string | null): Promise<{ revalidated: boolean }> {
-  if (!secretHeader || secretHeader !== process.env.CMS_REVALIDATE_SECRET) {
-    throw new Error("Unauthorized webhook signature");
+export async function getSolisCatalog(params?: {
+  collection?: CollectionSlug | "all";
+  search?: string;
+}): Promise<EyewearProduct[]> {
+  const client = createSolisDirectusClient([CACHE_TAGS.catalog], 300);
+
+  const filter: Record<string, unknown> = {
+    status: { _eq: "published" },
+  };
+
+  if (params?.collection && params.collection !== "all") {
+    filter.collection = { _eq: params.collection };
   }
-  revalidateTag("solis-catalog");
-  return { revalidated: true };
+
+  const query = params?.search?.trim();
+
+  const items = await client.request(
+    readItems("eyewear_products", {
+      fields: ["*", { variants: ["*"] }] as never,
+      filter: filter as never,
+      sort: ["sortOrder"] as never,
+      ...(query ? { search: query } : {}),
+    })
+  );
+
+  return (items as unknown as EyewearProduct[]) ?? [];
 }
 
 /**
- * Server Action: бронирование примерки в бутике или оформление онлайн-заказа
+ * Загружает одну модель оправы по slug для страницы товара или конфигуратора
  */
-export async function submitBoutiqueFitting(formData: {
-  customerName: string;
-  phone: string;
-  sku: string;
-  prescriptionIncluded: boolean;
-}) {
-  "use server";
+export async function getSolisProductBySlug(
+  slug: string
+): Promise<EyewearProduct | null> {
+  const cleanSlug = slug.trim().toLowerCase();
+  if (!cleanSlug) return null;
 
-  const cleanPhone = formData.phone.replace(/\D/g, "");
-  if (cleanPhone.length < 10 || cleanPhone.length > 15) {
-    return { ok: false, error: "Укажите корректный номер телефона." };
-  }
+  const client = createSolisDirectusClient(
+    [CACHE_TAGS.catalog, CACHE_TAGS.product(cleanSlug)],
+    300
+  );
 
-  const res = await fetch(`${CMS_URL}/items/fitting_requests`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      ...(CMS_TOKEN ? { Authorization: `Bearer ${CMS_TOKEN}` } : {}),
-    },
-    body: JSON.stringify({
-      customer_name: formData.customerName.trim().slice(0, 80),
-      phone: `+${cleanPhone}`,
-      sku: formData.sku,
-      prescription_included: formData.prescriptionIncluded,
-      status: "new",
-    }),
-  });
+  const items = await client.request(
+    readItems("eyewear_products", {
+      fields: ["*", { variants: ["*"] }] as never,
+      filter: {
+        slug: { _eq: cleanSlug },
+        status: { _eq: "published" },
+      } as never,
+      limit: 1,
+    })
+  );
 
-  return { ok: res.ok };
+  const list = items as unknown as EyewearProduct[];
+  return list[0] ?? null;
+}
+
+/**
+ * Загружает 4 основные коллекции главной страницы
+ */
+export async function getSolisCollections(): Promise<CollectionCard[]> {
+  const client = createSolisDirectusClient([CACHE_TAGS.collections], 600);
+  const items = await client.request(
+    readItems("eyewear_collections", {
+      fields: ["*"] as never,
+      sort: ["sort_order"] as never,
+    })
+  );
+  return (items as unknown as CollectionCard[]) ?? [];
+}
+
+/**
+ * Загружает опубликованные отзывы клиентов из Directus
+ */
+export async function getSolisReviews(limit = 6): Promise<CustomerReview[]> {
+  const client = createSolisDirectusClient([CACHE_TAGS.reviews], 600);
+  const items = await client.request(
+    readItems("customer_reviews", {
+      fields: ["*"] as never,
+      filter: { status: { _eq: "published" } } as never,
+      sort: ["-publishedAt"] as never,
+      limit,
+    })
+  );
+  return (items as unknown as CustomerReview[]) ?? [];
+}
+
+/**
+ * Расчёт итоговой цены конфигурации (оправа + выбранный тип линз)
+ */
+export function calculateConfiguredPrice(
+  basePriceRub: number,
+  lensCode: LensOption["code"]
+): number {
+  const lens = LENS_OPTIONS.find((item) => item.code === lensCode);
+  return Math.max(0, basePriceRub + (lens?.extraPriceRub ?? 0));
 }
