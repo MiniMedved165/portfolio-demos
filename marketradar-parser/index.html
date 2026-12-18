@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketRadar — Мониторинг цен и остатков WB и Ozon</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #090D16; color: #E2E8F0; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-[#0E1422] px-4 sm:px-8 py-3 flex items-center justify-between border-b border-white/10">
+    <div class="flex items-center gap-3">
+      <a href="/portfolio/" class="text-xs font-mono text-indigo-400 hover:text-white transition-colors">← В портфолио</a>
+      <span class="text-white/20">|</span>
+      <span class="text-sm font-bold tracking-tight">MARKETRADAR <span class="text-indigo-400 font-mono text-xs">WB &amp; OZON PARSER</span></span>
+    </div>
+    <button id="btn-scan" type="button" class="px-3.5 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-semibold cursor-pointer transition-colors">↻ Запустить сканирование</button>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-8 py-7 flex flex-col gap-6 flex-1">
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-[#111827] border border-white/10 rounded-2xl p-4">
+        <div class="text-[11px] font-mono text-slate-400 uppercase">Проверено SKU</div>
+        <div id="kpi-sku" class="text-2xl font-extrabold text-white mt-1">45 280</div>
+        <div class="text-[11px] text-emerald-400 font-mono mt-1">99.4% без капч</div>
+      </div>
+      <div class="bg-[#111827] border border-white/10 rounded-2xl p-4">
+        <div class="text-[11px] font-mono text-slate-400 uppercase">Алерты демпинга</div>
+        <div id="kpi-dump" class="text-2xl font-extrabold text-rose-400 mt-1">14</div>
+        <div class="text-[11px] text-slate-400 font-mono mt-1">Отправлено в Telegram</div>
+      </div>
+      <div class="bg-[#111827] border border-white/10 rounded-2xl p-4">
+        <div class="text-[11px] font-mono text-slate-400 uppercase">Скорость цикла</div>
+        <div class="text-2xl font-extrabold text-indigo-400 mt-1">12 мин</div>
+        <div class="text-[11px] text-slate-400 font-mono mt-1">18 мобильных прокси</div>
+      </div>
+      <div class="bg-[#111827] border border-white/10 rounded-2xl p-4">
+        <div class="text-[11px] font-mono text-slate-400 uppercase">Автовыгрузка</div>
+        <div class="text-2xl font-extrabold text-emerald-400 mt-1">Sheets + DB</div>
+        <div class="text-[11px] text-slate-400 font-mono mt-1">Cron каждые 2 часа</div>
+      </div>
+    </div>
+
+    <!-- Filters + Table -->
+    <section class="bg-[#111827] border border-white/10 rounded-2xl overflow-hidden">
+      <div class="p-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex gap-2 flex-wrap" id="status-filters">
+          <button data-st="all" class="st-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-indigo-500 text-white cursor-pointer">Все товары</button>
+          <button data-st="dump" class="st-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">Демпинг</button>
+          <button data-st="ok" class="st-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">В рынке</button>
+          <button data-st="out" class="st-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">Нет остатков</button>
+        </div>
+        <button id="btn-export" type="button" class="px-3 py-1.5 rounded-lg border border-indigo-400/40 text-indigo-300 hover:bg-indigo-500/20 text-xs font-mono cursor-pointer">Экспорт CSV ↓</button>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-[#0C121E] text-slate-400 font-mono uppercase text-[10px]">
+            <tr>
+              <th class="px-4 py-3">Артикул / Товар</th>
+              <th class="px-4 py-3">Площадка</th>
+              <th class="px-4 py-3">Наша цена</th>
+              <th class="px-4 py-3">Конкурент</th>
+              <th class="px-4 py-3">Остаток</th>
+              <th class="px-4 py-3">Статус</th>
+            </tr>
+          </thead>
+          <tbody id="sku-tbody" class="divide-y divide-white/5"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Live Parser Console -->
+    <section class="bg-[#0B0F1A] border border-white/10 rounded-2xl p-4 font-mono text-xs">
+      <div class="text-indigo-400 mb-2 flex justify-between"><span>▶ worker-pool.py (Asyncio + Playwright)</span><span id="scan-state" class="text-emerald-400">● IDLE · READY</span></div>
+      <div id="console-log" class="space-y-1 text-slate-400 max-h-28 overflow-y-auto">
+        <div>[08:00:11] Загружено 18 прокси-каналов (RU Mobile)</div>
+        <div>[08:11:42] Обнаружено 14 снижений цены конкурентов ниже РРЦ</div>
+        <div>[08:12:04] Экспорт завершён → PostgreSQL + Google Sheets ✓</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const items = [
+      { sku: "WB-1849201", name: "Увлажнитель воздуха Smart Mist Pro", mp: "Wildberries", my: 4290, comp: 3890, stock: 142, st: "dump" },
+      { sku: "OZ-992140", name: "Беспроводной пылесос Aero V12", mp: "Ozon", my: 14900, comp: 15200, stock: 38, st: "ok" },
+      { sku: "WB-7731022", name: "Кофеварка рожковая Barista Mini", mp: "Wildberries", my: 9800, comp: 9100, stock: 19, st: "dump" },
+      { sku: "OZ-441028", name: "Электрогриль Steel Pro 2000W", mp: "Ozon", my: 7490, comp: 7490, stock: 0, st: "out" },
+      { sku: "WB-552019", name: "Аэрогриль AirChef 5.5L", mp: "Wildberries", my: 6990, comp: 7250, stock: 84, st: "ok" },
+      { sku: "OZ-330192", name: "Блендер стационарный PowerMix", mp: "Ozon", my: 5190, comp: 4650, stock: 51, st: "dump" }
+    ];
+    let activeSt = "all";
+
+    function renderTable() {
+      const list = activeSt === "all" ? items : items.filter(i => i.st === activeSt);
+      document.getElementById("sku-tbody").innerHTML = list.map(i => {
+        const badge = i.st === "dump"
+          ? `<span class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 font-mono">Демпинг −${Math.round((1 - i.comp / i.my) * 100)}%</span>`
+          : i.st === "out"
+          ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-mono">Нет остатков</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono">В рынке ✓</span>`;
+        return `<tr class="hover:bg-white/[0.02]">
+          <td class="px-4 py-3"><div class="font-semibold text-white">${i.name}</div><div class="text-[10px] font-mono text-slate-400">${i.sku}</div></td>
+          <td class="px-4 py-3 font-mono text-slate-300">${i.mp}</td>
+          <td class="px-4 py-3 font-mono font-bold text-white">${i.my.toLocaleString("ru-RU")} ₽</td>
+          <td class="px-4 py-3 font-mono ${i.comp < i.my ? "text-rose-400 font-bold" : "text-emerald-400"}">${i.comp.toLocaleString("ru-RU")} ₽</td>
+          <td class="px-4 py-3 font-mono text-slate-300">${i.stock} шт.</td>
+          <td class="px-4 py-3">${badge}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    document.querySelectorAll(".st-btn").forEach(btn => btn.onclick = () => {
+      activeSt = btn.dataset.st;
+      document.querySelectorAll(".st-btn").forEach(b => b.className = "st-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer");
+      btn.className = "st-btn px-3 py-1.5 rounded-lg text-xs font-mono bg-indigo-500 text-white cursor-pointer";
+      renderTable();
+    });
+
+    document.getElementById("btn-scan").onclick = () => {
+      const stateEl = document.getElementById("scan-state");
+      const logEl = document.getElementById("console-log");
+      stateEl.textContent = "● SCANNING...";
+      stateEl.className = "text-amber-400";
+      const line = document.createElement("div");
+      line.className = "text-indigo-300";
+      line.textContent = `[${new Date().toTimeString().slice(0,8)}] Запуск внепланового прохода: 45 280 SKU...`;
+      logEl.prepend(line);
+      setTimeout(() => {
+        items[0].comp = 3790;
+        renderTable();
+        const done = document.createElement("div");
+        done.className = "text-emerald-400";
+        done.textContent = `[${new Date().toTimeString().slice(0,8)}] Готово! Обновлены цены и остатки, алерт отправлен в Telegram ✓`;
+        logEl.prepend(done);
+        stateEl.textContent = "● IDLE · READY";
+        stateEl.className = "text-emerald-400";
+      }, 600);
+    };
+
+    document.getElementById("btn-export").onclick = () => {
+      const csv = "SKU;Товар;Площадка;Наша цена;Конкурент;Остаток\n" + items.map(i => `${i.sku};${i.name};${i.mp};${i.my};${i.comp};${i.stock}`).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "marketradar-export.csv";
+      a.click();
+    };
+
+    renderTable();
+  </script>
+</body>
+</html>
