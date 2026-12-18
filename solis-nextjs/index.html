@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SOLIS OPTICS — Нишевая оптика · Next.js 15 + Headless CMS Directus</title>
+  <title>SOLIS — Дизайнерская оптика и оправы ручной работы</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
@@ -24,7 +24,7 @@
       <nav class="hidden md:flex items-center gap-9 text-xs tracking-wide text-[#141210]/85">
         <a href="#solis-config" class="hover:text-[#141210] transition-colors">Оптические оправы</a>
         <a href="#solis-config" class="hover:text-[#141210] transition-colors">Солнцезащитные</a>
-        <a href="#nextjs-cms" class="hover:text-[#141210] transition-colors">Бутик в Москве</a>
+        <a href="#boutique-order" class="hover:text-[#141210] transition-colors">Бутик в Москве</a>
       </nav>
       <div class="flex items-center gap-4">
         <a href="/portfolio/" class="text-[11px] text-[#141210]/65 hover:text-[#141210] transition-colors">← Портфолио</a>
@@ -61,10 +61,10 @@
   <!-- Interactive Frame & Lens Configurator Below Fold -->
   <section id="solis-config" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
     <div class="lg:col-span-6">
-      <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8B6842]">Конфигуратор модели · SOLIS №04</span>
+      <span class="text-[11px] uppercase tracking-[0.18em] text-[#8B6842]">Индивидуальная сборка · SOLIS №04</span>
       <h2 class="font-serif text-4xl font-medium text-[#141210] mt-1">Подберите оттенок оправы и линзы</h2>
       <p class="text-sm text-[#5C564E] mt-3 leading-relaxed">
-        Каталог подключён к Headless CMS Directus с мгновенным ISR-кэшированием Next.js 15 и Server Actions для заказа.
+        Каждую оправу полируем вручную из итальянского ацетата Mazzucchelli и устанавливаем оптические, поляризационные или фотохромные линзы по вашему рецепту.
       </p>
     </div>
     <div class="lg:col-span-6 bg-white/80 border border-[#141210]/12 p-6 sm:p-8 flex flex-col gap-5">
@@ -93,43 +93,44 @@
     </div>
   </section>
 
-  <!-- Next.js 15 App Router + Directus Architecture -->
-  <section id="nextjs-cms" class="border-t border-[#141210]/10 bg-[#ECE6DC]/60 py-12">
+  <!-- Корзина и запись на примерку в бутике -->
+  <section id="boutique-order" class="border-t border-[#141210]/10 bg-[#ECE6DC]/60 py-14">
     <div class="max-w-[1360px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-5 bg-[#F4F0E9] border border-[#141210]/12 p-6 flex flex-col gap-4">
+      <div class="lg:col-span-6 bg-[#F4F0E9] border border-[#141210]/12 p-6 sm:p-8 flex flex-col gap-4">
         <div class="flex items-center justify-between border-b border-[#141210]/10 pb-3">
-          <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[#8B6842]">✦ Состояние корзины &amp; Server Action</span>
-          <span class="text-[10px] font-mono text-emerald-700">ISR Cache: HIT</span>
+          <span class="text-[11px] uppercase tracking-[0.16em] text-[#8B6842]">Ваш заказ</span>
+          <span class="text-[11px] text-[#6E675E]">Доставка с примеркой по РФ</span>
         </div>
-        <div id="bag-items" class="space-y-2.5 text-xs text-[#5C564E]">
-          <div>Добавьте модель на первом экране, чтобы проверить Server Action оформления примерки/заказа.</div>
+        <div id="bag-items" class="space-y-2.5 text-sm text-[#5C564E]">
+          <div>Выберите оттенок оправы и линзы выше — выбранные модели появятся здесь для оформления доставки или примерки.</div>
         </div>
       </div>
 
-      <div class="lg:col-span-7 bg-[#141210] text-[#E6DFD5] p-6 font-mono text-xs overflow-x-auto">
-        <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4 text-[11px]">
-          <span class="text-[#DFC4A2]">backend/cms-catalog.ts · Next.js 15 + Directus</span>
-          <span class="text-white/50">TypeScript · ISR Tags</span>
+      <div class="lg:col-span-6 bg-[#141210] text-[#E6DFD5] p-6 sm:p-8 flex flex-col gap-5">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.16em] text-[#DFC4A2]">Флагманский бутик</span>
+          <h3 class="font-serif text-3xl font-normal text-white mt-1">Примерка и диагностика зрения</h3>
         </div>
-<pre class="text-[11px] leading-relaxed text-[#CFC6BA]"><code>export async function getSolisCatalog(collection?: string): Promise&lt;EyewearProduct[]&gt; {
-  const res = await fetch(`${CMS_URL}/items/eyewear_products?fields=*,variants.*`, {
-    next: { revalidate: 300, tags: ["solis-catalog"] },
-  });
-  return (await res.json()).data ?? [];
-}
-
-// Webhook мгновенного сброса кэша при правке в Headless CMS Directus
-export async function handleCmsRevalidateWebhook(secret: string | null) {
-  if (secret !== process.env.CMS_REVALIDATE_SECRET) throw new Error("Unauthorized");
-  revalidateTag("solis-catalog");
-}</code></pre>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-[#CFC6BA] leading-relaxed">
+          <div class="p-4 border border-white/10">
+            <div class="text-[#DFC4A2] uppercase tracking-wider mb-1">Адрес в Москве</div>
+            <div>Малая Бронная, 24 · Ежедневно 11:00 – 21:00</div>
+          </div>
+          <div class="p-4 border border-white/10">
+            <div class="text-[#DFC4A2] uppercase tracking-wider mb-1">Выездная примерка</div>
+            <div>Привезём до 4 оправ в удобное время в пределах МКАД</div>
+          </div>
+        </div>
+        <div class="text-xs text-[#A39A8E]">
+          Бесплатная проверка зрения оптометристом и ультразвуковая чистка оправ для всех клиентов SOLIS.
+        </div>
       </div>
     </div>
   </section>
 
   <footer class="border-t border-[#141210]/10 py-8">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs font-mono text-[#6E675E]">
-      <span>© 2026 SOLIS OPTICS · Демонстрация Next.js 15 + Headless CMS Directus</span>
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs text-[#6E675E]">
+      <span>© 2026 SOLIS · Дизайнерская оптика ручной работы</span>
       <a href="/portfolio/" class="text-[#141210] underline underline-offset-4">← В портфолио Данила Буторова</a>
     </div>
   </footer>
@@ -169,7 +170,10 @@ export async function handleCmsRevalidateWebhook(secret: string | null) {
           <div class="font-mono font-bold text-[#141210]">${i.price.toLocaleString("ru-RU")} ₽</div>
         </div>
       `).join("");
-      document.getElementById("nextjs-cms").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("boutique-order").scrollIntoView({ behavior: "smooth" });
+    };
+    document.getElementById("cart-pill").onclick = () => {
+      document.getElementById("boutique-order").scrollIntoView({ behavior: "smooth" });
     };
   </script>
 </body>
