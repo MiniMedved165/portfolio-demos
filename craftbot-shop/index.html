@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CraftBot Shop — Telegram-бот магазин с автовыдачей и рефералкой</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #0E1621; color: #F1F5F9; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-[#17212B] px-4 sm:px-8 py-3 flex items-center justify-between border-b border-white/10">
+    <div class="flex items-center gap-3">
+      <a href="/portfolio/" class="text-xs font-mono text-[#2AABEE] hover:text-white transition-colors">← В портфолио</a>
+      <span class="text-white/20">|</span>
+      <span class="text-sm font-bold tracking-tight">CRAFTBOT SHOP <span class="text-[#2AABEE] font-mono text-xs">AIOGRAM 3 · AUTO-DELIVERY</span></span>
+    </div>
+    <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">Бонус: <strong id="ref-bal">500 ₽</strong></span>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-8 py-7 grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-start">
+    <!-- Left: Catalog & Referral Dashboard -->
+    <div class="lg:col-span-7 flex flex-col gap-5">
+      <div>
+        <span class="text-[11px] font-mono uppercase tracking-widest text-[#2AABEE]">Автономный магазин в Telegram</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Каталог цифровых товаров + мгновенная выдача</h1>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="products-grid"></div>
+
+      <div class="bg-[#17212B] border border-white/10 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono uppercase text-amber-400">✦ Реферальная программа (+10%)</div>
+          <div class="text-sm text-slate-300 mt-1">Приглашайте друзей по ссылке и оплачивайте до 50% заказа бонусами.</div>
+          <div class="text-xs font-mono text-[#2AABEE] mt-1.5">https://t.me/craftstore_tg_bot?start=ref_4821</div>
+        </div>
+        <button id="btn-invite" type="button" class="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-400/40 text-xs font-semibold cursor-pointer transition-colors">+ Симулировать реферала</button>
+      </div>
+    </div>
+
+    <!-- Right: Telegram Bot Window -->
+    <aside class="lg:col-span-5 bg-[#17212B] border border-white/10 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+      <div class="px-4 py-3 bg-[#1F2C3A] border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-[#2AABEE] text-white font-bold text-xs flex items-center justify-center">CB</div>
+          <div>
+            <div class="text-xs font-bold text-white">@craftstore_tg_bot</div>
+            <div class="text-[10px] text-[#64B5F6] font-mono">бот · онлайн 24/7</div>
+          </div>
+        </div>
+        <span class="text-[10px] font-mono text-slate-400">ЮKassa / СБП</span>
+      </div>
+
+      <div id="tg-feed" class="p-4 space-y-3 min-h-[300px] max-h-[380px] overflow-y-auto text-xs">
+        <div class="bg-[#182533] border border-white/5 rounded-2xl rounded-tl-sm p-3.5 text-slate-200 leading-relaxed">
+          👋 Добро пожаловать в <strong>CraftBot Shop</strong>!<br>Выберите цифровой товар слева — я моментально выставлю счёт по СБП и выдам лицензионный ключ сразу после оплаты.
+        </div>
+      </div>
+
+      <div class="p-4 bg-[#121C26] border-t border-white/10 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-400">К оплате (с бонусами):</span>
+          <span id="cart-total" class="font-mono font-bold text-white text-sm">0 ₽</span>
+        </div>
+        <button id="btn-pay" type="button" class="w-full py-2.5 rounded-xl bg-[#2AABEE] hover:bg-[#1E96D6] text-white font-bold text-xs uppercase tracking-wider cursor-pointer transition-colors">
+          Оплатить и получить ключ →
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const products = [
+      { id: 1, title: "AI Prompt Pack Pro", cat: "База знаний · Notion", price: 2900, key: "AI-PRO-9942-X8K" },
+      { id: 2, title: "UI Kit «Monograph»", cat: "Figma + Tailwind", price: 4900, key: "FIG-MONO-7721-Q2" },
+      { id: 3, title: "Курс: Python & Aiogram 3", cat: "Видеокурс + код", price: 6900, key: "PY-AIO3-5501-Z9" },
+      { id: 4, title: "Доступ в закрытый клуб", cat: "Подписка 3 мес.", price: 3500, key: "CLUB-3M-8810-V4" }
+    ];
+    let selected = products[1];
+    let refBal = 500;
+
+    function pushMsg(html, isUser = false) {
+      const feed = document.getElementById("tg-feed");
+      const d = document.createElement("div");
+      d.className = isUser
+        ? "ml-auto max-w-[82%] bg-[#2B5278] text-white rounded-2xl rounded-tr-sm p-3"
+        : "max-w-[90%] bg-[#182533] border border-white/5 rounded-2xl rounded-tl-sm p-3.5 text-slate-200 leading-relaxed";
+      d.innerHTML = html;
+      feed.appendChild(d);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function render() {
+      document.getElementById("ref-bal").textContent = refBal + " ₽";
+      const payable = Math.max(0, selected.price - Math.min(refBal, Math.round(selected.price * 0.5)));
+      document.getElementById("cart-total").textContent = payable.toLocaleString("ru-RU") + " ₽";
+
+      document.getElementById("products-grid").innerHTML = products.map(p => `
+        <div data-pid="${p.id}" class="p-4 rounded-2xl border transition-all cursor-pointer ${selected.id === p.id ? "bg-[#1C2A38] border-[#2AABEE]" : "bg-[#17212B] border-white/10 hover:border-white/25"}">
+          <div class="text-[10px] font-mono uppercase text-[#2AABEE]">${p.cat}</div>
+          <div class="text-sm font-bold text-white mt-1">${p.title}</div>
+          <div class="flex items-center justify-between mt-3 pt-3 border-t border-white/10">
+            <span class="font-mono font-bold text-amber-300">${p.price.toLocaleString("ru-RU")} ₽</span>
+            <span class="text-[11px] font-mono ${selected.id === p.id ? "text-[#2AABEE]" : "text-slate-400"}">${selected.id === p.id ? "Выбран ✓" : "Выбрать"}</span>
+          </div>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-pid]").forEach(el => el.onclick = () => {
+        selected = products.find(p => p.id === Number(el.dataset.pid));
+        pushMsg(`Выбрал товар: <strong>${selected.title}</strong>`, true);
+        pushMsg(`📦 Товар <strong>${selected.title}</strong> (${selected.price.toLocaleString("ru-RU")} ₽) добавлен.<br>Спишем бонусы (${Math.min(refBal, Math.round(selected.price * 0.5))} ₽) при оплате.`);
+        render();
+      });
+    }
+
+    document.getElementById("btn-pay").onclick = () => {
+      const usedBonus = Math.min(refBal, Math.round(selected.price * 0.5));
+      const paid = selected.price - usedBonus;
+      refBal -= usedBonus;
+      pushMsg(`✅ <strong>Заказ #${Math.floor(4000 + Math.random() * 900)} оплачен (${paid.toLocaleString("ru-RU")} ₽)!</strong><br><br>🔑 Ваш ключ доступа:<br><code class="px-2 py-1 rounded bg-[#0E1621] text-amber-300 font-mono inline-block mt-1">${selected.key}</code><br><span class="text-[10px] text-emerald-400 block mt-1.5">Чек 54-ФЗ отправлен · Доступ активен</span>`);
+      render();
+    };
+
+    document.getElementById("btn-invite").onclick = () => {
+      refBal += 350;
+      pushMsg(`🎉 По вашей ссылке пришёл новый покупатель! Начислено <strong>+350 ₽</strong> реферального бонуса.`);
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
