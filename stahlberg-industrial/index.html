@@ -1,174 +1,1193 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>STAHLBERG — Инженерная теплотехника · 1С-Битрикс D7 + Битрикс24</title>
+  <title>STAHLBERG — Инженерная теплотехника и дизайнерские радиаторы</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background: #101113; color: #ECEEF0; }
-    .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    :root {
+      --bg-base: #090B0E;
+      --bg-surface: #111419;
+      --bg-elevated: #161A22;
+      --accent: #F96316;
+      --accent-hover: #FF782C;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #090B0E;
+      color: #F3F5F8;
+    }
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .glow-orange-btn {
+      box-shadow: 0 0 28px rgba(249, 99, 22, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .glow-orange-btn:hover {
+      box-shadow: 0 0 38px rgba(249, 99, 22, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    .glow-banner {
+      background:
+        radial-gradient(circle at 12% 50%, rgba(249, 99, 22, 0.16) 0%, rgba(249, 99, 22, 0.03) 34%, rgba(17, 20, 25, 0.96) 65%),
+        #111419;
+    }
+    .icon-thermal-glow {
+      filter: drop-shadow(0 0 12px rgba(249, 99, 22, 0.55));
+    }
+    .hero-left-fade {
+      background: linear-gradient(90deg, #090B0E 0%, #090B0E 34%, rgba(9, 11, 14, 0.78) 48%, rgba(9, 11, 14, 0.16) 64%, rgba(9, 11, 14, 0.0) 100%);
+    }
+    .hero-edge-fade {
+      background: linear-gradient(180deg, rgba(9, 11, 14, 0.72) 0%, rgba(9, 11, 14, 0) 20%, rgba(9, 11, 14, 0) 76%, #090B0E 100%);
+    }
+    select option {
+      background-color: #111419;
+      color: #F3F5F8;
+    }
   </style>
 </head>
-<body class="min-h-screen antialiased">
-  <!-- FULL-BLEED GERMAN ARCHITECTURAL LOFT HERO -->
-  <section class="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#0E0F11]">
-    <img src="./img/hero.webp" alt="STAHLBERG — дизайнерский радиатор из меди и стали в бетонном лофте" class="absolute inset-0 w-full h-full object-cover object-center">
-    <div class="absolute inset-0 bg-gradient-to-r from-[#0E0F11]/90 via-[#0E0F11]/45 to-transparent"></div>
-    <div class="absolute inset-0 bg-gradient-to-b from-[#0E0F11]/60 via-transparent to-[#0E0F11]/85"></div>
+<body class="min-h-screen antialiased selection:bg-[#F96316]/30 selection:text-white overflow-x-hidden">
 
-    <header class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between text-white">
-      <span class="font-display text-lg font-bold tracking-[0.26em] uppercase">STAHL<span class="text-[#C87544]">BERG</span></span>
-      <nav class="hidden md:flex items-center gap-9 text-xs text-white/75">
-        <a href="#smart-filter" class="hover:text-white transition-colors">Каталог моделей</a>
-        <a href="#b24-quote" class="hover:text-white transition-colors">Архитекторам</a>
-        <a href="#b24-quote" class="hover:text-white transition-colors">Шоурум в Москве</a>
+  <!-- HERO SECTION -->
+  <section class="relative min-h-[760px] lg:h-[800px] flex flex-col justify-between overflow-hidden bg-[#090B0E]">
+    <!-- Full-bleed Studio Radiator Photo -->
+    <img
+      src="./img/hero.webp"
+      alt="STAHLBERG — вертикальный дизайнерский радиатор из графитовой стали и меди с тёплым тепловым контуром"
+      class="absolute inset-0 w-full h-full object-cover object-right select-none"
+    >
+    <div class="absolute inset-0 hero-left-fade pointer-events-none"></div>
+    <div class="absolute inset-0 hero-edge-fade pointer-events-none"></div>
+
+    <!-- Subtle Vertical Brand Detail on Far Right -->
+    <div class="hidden xl:flex flex-col items-center gap-4 absolute right-8 top-1/2 -translate-y-1/2 z-20 pointer-events-none select-none">
+      <div class="flex flex-col items-center gap-1 text-[10px] tracking-[0.28em] uppercase text-white/30 font-medium">
+        <span>ТЕПЛО</span>
+        <span>ФОРМА</span>
+        <span>РЕСУРС</span>
+      </div>
+      <div class="w-px h-16 bg-gradient-to-b from-white/25 to-transparent"></div>
+      <span class="text-[10px] tracking-[0.18em] text-white/35">EN 442</span>
+      <span class="w-2.5 h-2.5 rounded-full border border-[#F96316]/70 flex items-center justify-center">
+        <span class="w-1 h-1 rounded-full bg-[#F96316]"></span>
+      </span>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-30 max-w-[1280px] w-full mx-auto px-6 lg:px-10 pt-6 pb-4 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-lg bg-[#F96316]/15 border border-[#F96316]/40 flex items-center justify-center text-[#F96316] group-hover:bg-[#F96316]/25 transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 4v16M9.5 4v16M14.5 4v16M19 4v16M3 8h18M3 16h18"/>
+          </svg>
+        </span>
+        <div class="flex flex-col leading-none">
+          <span class="text-base sm:text-lg font-bold tracking-[0.2em] text-white">STAHL<span class="text-[#F96316]">BERG</span></span>
+          <span class="text-[9px] tracking-[0.22em] text-white/45 uppercase mt-1">Инженерная теплотехника</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] text-white/65">
+        <a href="#solutions" class="hover:text-white transition-colors">Решения</a>
+        <a href="#catalog-builder" class="hover:text-white transition-colors">Каталог</a>
+        <a href="#projects" class="hover:text-white transition-colors">Объекты</a>
+        <a href="#process" class="hover:text-white transition-colors">Этапы работы</a>
+        <a href="#quote-form" class="hover:text-white transition-colors">Дилерам</a>
       </nav>
-      <div class="flex items-center gap-4">
-        <a href="/portfolio/" class="text-[11px] text-white/55 hover:text-white transition-colors">← Портфолио</a>
-        <a href="#smart-filter" class="px-5 py-2 bg-[#C87544] hover:bg-[#DC8654] text-[#0E0F11] text-xs font-semibold tracking-wide transition-colors">
-          Выбрать модель
+
+      <div class="flex items-center gap-3 sm:gap-5">
+        <a href="/portfolio/" class="text-xs text-white/55 hover:text-white transition-colors whitespace-nowrap">
+          ← Портфолио
+        </a>
+        <a href="#quote-form" class="px-5 py-2.5 rounded-full border border-[#F96316]/65 bg-[#F96316]/10 hover:bg-[#F96316] text-[#FF8C4C] hover:text-[#090B0E] text-xs font-medium tracking-wide transition-all whitespace-nowrap">
+          Запросить КП
         </a>
       </div>
     </header>
 
-    <!-- Left Architectural Product Hero -->
-    <div class="relative z-10 max-w-[1400px] w-full mx-auto px-6 lg:px-12 my-auto py-10">
-      <div class="max-w-xl flex flex-col items-start gap-5">
-        <span class="text-[11px] uppercase tracking-[0.24em] text-[#D88B5D]">Немецкая инженерия · Серия K-24</span>
-        <h1 class="font-display text-5xl sm:text-6xl lg:text-[72px] font-bold leading-[0.94] tracking-[-0.03em] text-white">
-          Дизайнерские радиаторы из стали и меди
+    <!-- Main Hero Left Content -->
+    <div class="relative z-20 max-w-[1280px] w-full mx-auto px-6 lg:px-10 my-auto py-8">
+      <div class="max-w-[590px] flex flex-col items-start">
+        <div class="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-white/55 mb-5">
+          <span>Частные дома</span>
+          <span class="text-[#F96316]">/</span>
+          <span>Коммерция</span>
+          <span class="text-[#F96316]">/</span>
+          <span>Архитектура</span>
+        </div>
+
+        <h1 class="font-serif-display text-[44px] sm:text-[56px] lg:text-[64px] font-medium leading-[1.06] tracking-[-0.015em] text-white">
+          Тепло, которое<br>
+          <span class="text-[#F96316]">работает</span><br>
+          десятилетиями
         </h1>
-        <p class="text-sm sm:text-[15px] text-white/75 leading-relaxed max-w-md font-light">
-          Более 420 моделей вертикальных и напольных радиаторов с окраской по палитре RAL и гарантией 10 лет. В наличии на складе в Москве.
+
+        <p class="mt-6 text-[14px] sm:text-[15px] text-white/65 leading-relaxed max-w-[460px] font-light">
+          Инженерные системы отопления и дизайнерские радиаторы из стали и меди. Безупречная гидравлика, точная окраска по палитре RAL и наличие на складе в Москве.
         </p>
-        <div class="flex flex-wrap items-center gap-3.5 pt-2">
-          <a href="#smart-filter" class="px-7 py-3.5 bg-white hover:bg-[#C87544] text-[#0E0F11] text-xs font-semibold uppercase tracking-[0.12em] transition-colors">
-            Смотреть каталог →
+
+        <!-- Primary CTA + Phone -->
+        <div class="mt-8 flex flex-wrap items-center gap-5">
+          <a href="#catalog-builder" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#F96316] hover:bg-[#FF782C] text-[#090B0E] text-sm font-semibold transition-all glow-orange-btn">
+            <span>Рассчитать проект</span>
+            <span aria-hidden="true">→</span>
           </a>
-          <a href="#b24-quote" class="px-6 py-3.5 border border-white/25 hover:border-white text-white text-xs uppercase tracking-[0.12em] transition-colors">
-            Получить КП
+
+          <a href="tel:+74958401624" class="inline-flex items-center gap-2.5 text-sm text-white/85 hover:text-[#F96316] transition-colors group">
+            <span class="w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] flex items-center justify-center text-[#F96316] group-hover:border-[#F96316]/60 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </span>
+            <span class="border-b border-white/25 group-hover:border-[#F96316] pb-0.5 font-medium">+7 (495) 840-16-24</span>
           </a>
+        </div>
+
+        <!-- Certificates & Trust Strip -->
+        <div class="mt-10 pt-6 border-t border-white/10 w-full flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-white/65">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#F96316] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l3 5 5.5.8-4 3.9.9 5.5L12 14.6 6.6 17.2l.9-5.5-4-3.9L9 7l3-5z"/>
+            </svg>
+            <span>ГОСТ / EN 442</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#F96316] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+            <span>Гарантия 15 лет</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#F96316] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 12l4-3M12 7v1"/>
+            </svg>
+            <span>Давление 16 атм</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#F96316] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="1" y="3" width="15" height="13" rx="1"/>
+              <path d="M16 8h4l3 3v5h-7V8z"/>
+              <circle cx="5.5" cy="18.5" r="2.5"/>
+              <circle cx="18.5" cy="18.5" r="2.5"/>
+            </svg>
+            <span>Доставка по РФ</span>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Subtle Bottom Product Spec Line -->
-    <div class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pb-9 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-xs text-white/75">
-      <div class="flex items-center gap-8">
-        <span>Рабочее давление <strong class="text-white ml-1">16 бар</strong></span>
-        <span>Отделка <strong class="text-[#D88B5D] ml-1">Матовая медь / RAL</strong></span>
-      </div>
-      <div class="text-white font-medium">K-24 Vertical Copper · от 46 500 ₽</div>
-    </div>
+    <div class="h-4"></div>
   </section>
 
-  <!-- Models Catalog & Filter -->
-  <section id="smart-filter" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-14 flex flex-col gap-6">
-    <div class="flex flex-wrap items-end justify-between gap-4 pb-4 border-b border-white/10">
+  <!-- SOLUTIONS SECTION (6 MINIMALIST ORANGE SVG DIRECTIONS) -->
+  <section id="solutions" class="max-w-[1280px] mx-auto px-6 lg:px-10 py-16 lg:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12">
       <div>
-        <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[#C87544]">Склад в Москве · Гарантия 10 лет</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Подбор модели радиатора</h2>
+        <span class="text-[11px] uppercase tracking-[0.22em] text-white/45">Наши направления</span>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-white mt-2">
+          Комплексные решения по теплотехнике
+        </h2>
       </div>
-      <div class="flex flex-wrap gap-2.5 text-xs font-mono">
-        <select id="bf-finish" class="bg-[#141619] border border-white/15 px-3 py-2 text-white">
-          <option value="all">Отделка: Все</option>
-          <option value="copper">Матовая медь</option>
-          <option value="anthracite">Антрацит RAL 7016</option>
-          <option value="steel">Шлифованная сталь</option>
-        </select>
-        <select id="bf-watt" class="bg-[#141619] border border-white/15 px-3 py-2 text-white">
-          <option value="0">Мощность: Любая</option>
-          <option value="1500">От 1 500 Вт (до 20 м²)</option>
-          <option value="2200">От 2 200 Вт (до 32 м²)</option>
-        </select>
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 max-w-md">
+        <p class="text-xs text-white/55 leading-relaxed">
+          От подбора дизайнерских приборов в квартиру до проектирования и монтажа промышленных котельных.
+        </p>
+        <a href="#catalog-builder" class="text-xs font-medium text-[#F96316] hover:text-[#FF8542] whitespace-nowrap transition-colors">
+          Весь каталог →
+        </a>
       </div>
     </div>
 
-    <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+      <a href="#catalog-builder" data-solution-filter="residential" class="group flex flex-col items-center text-center p-5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-[#F96316]/45 transition-all">
+        <div class="w-12 h-12 flex items-center justify-center text-[#F96316] mb-3.5 group-hover:scale-110 transition-transform">
+          <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.5L12 3l9 7.5"/>
+            <path d="M5 9.5V20h14V9.5"/>
+            <path d="M9.5 20v-6h5v6"/>
+          </svg>
+        </div>
+        <span class="text-[13px] font-medium text-white/90 group-hover:text-white leading-snug">Частные дома</span>
+      </a>
+
+      <a href="#catalog-builder" data-solution-filter="commercial" class="group flex flex-col items-center text-center p-5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-[#F96316]/45 transition-all">
+        <div class="w-12 h-12 flex items-center justify-center text-[#F96316] mb-3.5 group-hover:scale-110 transition-transform">
+          <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="1"/>
+            <path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/>
+          </svg>
+        </div>
+        <span class="text-[13px] font-medium text-white/90 group-hover:text-white leading-snug">Коммерческие объекты</span>
+      </a>
+
+      <a href="#catalog-builder" data-solution-filter="industrial" class="group flex flex-col items-center text-center p-5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-[#F96316]/45 transition-all">
+        <div class="w-12 h-12 flex items-center justify-center text-[#F96316] mb-3.5 group-hover:scale-110 transition-transform">
+          <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 20h20"/>
+            <path d="M4 20V10l6 4V10l6 4V6l4 2v12"/>
+            <path d="M8 20v-3M12 20v-3M16 20v-3"/>
+          </svg>
+        </div>
+        <span class="text-[13px] font-medium text-white/90 group-hover:text-white leading-snug">Промышленные залы</span>
+      </a>
+
+      <a href="#catalog-builder" data-solution-filter="designer" class="group flex flex-col items-center text-center p-5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-[#F96316]/45 transition-all">
+        <div class="w-12 h-12 flex items-center justify-center text-[#F96316] mb-3.5 group-hover:scale-110 transition-transform">
+          <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="4" width="3" height="16" rx="1.5"/>
+            <rect x="10.5" y="4" width="3" height="16" rx="1.5"/>
+            <rect x="17" y="4" width="3" height="16" rx="1.5"/>
+            <path d="M2 8h2M2 16h2M20 8h2M20 16h2"/>
+          </svg>
+        </div>
+        <span class="text-[13px] font-medium text-white/90 group-hover:text-white leading-snug">Дизайн-радиаторы</span>
+      </a>
+
+      <a href="#quote-form" class="group flex flex-col items-center text-center p-5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-[#F96316]/45 transition-all">
+        <div class="w-12 h-12 flex items-center justify-center text-[#F96316] mb-3.5 group-hover:scale-110 transition-transform">
+          <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="3" width="14" height="18" rx="2"/>
+            <circle cx="12" cy="10" r="3"/>
+            <path d="M12 10l1.8-1.4M8 17h8"/>
+          </svg>
+        </div>
+        <span class="text-[13px] font-medium text-white/90 group-hover:text-white leading-snug">Котельные под ключ</span>
+      </a>
+
+      <a href="#quote-form" class="group flex flex-col items-center text-center p-5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-[#F96316]/45 transition-all">
+        <div class="w-12 h-12 flex items-center justify-center text-[#F96316] mb-3.5 group-hover:scale-110 transition-transform">
+          <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <span class="text-[13px] font-medium text-white/90 group-hover:text-white leading-snug">Сервис и расчёт</span>
+      </a>
+    </div>
   </section>
 
-  <!-- Commercial Offer Request -->
-  <section id="b24-quote" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-12">
-    <div class="bg-[#141619] border border-white/10 p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-5">
-        <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[#C87544]">Архитекторам и дилерам</span>
-        <h2 class="font-display text-3xl font-bold text-white mt-2">Запросить коммерческое предложение</h2>
-        <p class="text-xs sm:text-sm text-[#9AA0A8] mt-3 leading-relaxed">
-          Подготовим тепловой расчёт по вашему проекту, спецификацию с окраской RAL и дилерские условия в течение часа.
+  <!-- URGENT 2-HOUR THERMAL CALCULATION BANNER -->
+  <section class="max-w-[1280px] mx-auto px-6 lg:px-10 pb-16">
+    <div class="glow-banner rounded-2xl border border-white/10 p-7 sm:p-9 lg:px-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-7 relative overflow-hidden">
+      <div class="flex items-start sm:items-center gap-6">
+        <div class="w-16 h-16 rounded-2xl bg-[#F96316]/15 border border-[#F96316]/35 flex items-center justify-center text-[#F96316] shrink-0 icon-thermal-glow">
+          <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v2M4.93 4.93l1.41 1.41M19.07 4.93l-1.41 1.41M2 12h2M20 12h2"/>
+            <path d="M12 7a5 5 0 0 0-5 5v4h10v-4a5 5 0 0 0-5-5z"/>
+            <path d="M6 19h12"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#F96316] font-medium">Инженерный отдел · Без выходных</span>
+          <h3 class="font-serif-display text-2xl sm:text-3xl font-medium text-white mt-1">
+            Срочный тепловой расчёт за 2 часа
+          </h3>
+          <p class="text-xs sm:text-sm text-white/60 mt-1.5 max-w-xl">
+            Рассчитаем теплопотери по планам помещений, подберём радиаторы с запасом мощности и вышлем готовую смету с окраской по RAL.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-start lg:items-end gap-2.5 w-full lg:w-auto shrink-0">
+        <button id="btn-urgent-calc" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#F96316] hover:bg-[#FF782C] text-[#090B0E] text-sm font-semibold transition-all glow-orange-btn cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>Заказать расчёт за 2 часа</span>
+        </button>
+        <div class="flex flex-wrap items-center gap-3 text-[11px] text-white/45">
+          <span>Расчёт по EN 442</span>
+          <span>·</span>
+          <span>Подбор по RAL</span>
+          <span>·</span>
+          <span>Бесплатно</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE RADIATOR CATALOG & THERMAL SPECIFICATION BUILDER -->
+  <section id="catalog-builder" class="max-w-[1280px] mx-auto px-6 lg:px-10 py-14 border-t border-white/[0.08]">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.22em] text-[#F96316]">Складская программа · Москва</span>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-white mt-2">
+          Подбор радиаторов и расчёт спецификации
+        </h2>
+      </div>
+
+      <!-- Quick Room Heat Calculator Bar -->
+      <div class="flex flex-wrap items-center gap-3 bg-[#111419] border border-white/10 rounded-xl px-4 py-3 text-xs">
+        <span class="text-white/55">Быстрый расчёт комнаты:</span>
+        <label class="flex items-center gap-1.5 text-white/80">
+          <span>Площадь</span>
+          <input id="calc-area" type="number" min="8" max="200" value="24" class="w-16 bg-[#090B0E] border border-white/15 rounded-lg px-2 py-1.5 text-white text-center focus:outline-none focus:border-[#F96316]">
+          <span class="text-white/50">м²</span>
+        </label>
+        <label class="flex items-center gap-1.5 text-white/80">
+          <span>Потолок</span>
+          <select id="calc-height" class="bg-[#090B0E] border border-white/15 rounded-lg px-2 py-1.5 text-white focus:outline-none focus:border-[#F96316]">
+            <option value="2.7">2.7 м</option>
+            <option value="3.0" selected>3.0 м</option>
+            <option value="3.5">3.5 м</option>
+            <option value="4.2">4.2 м</option>
+          </select>
+        </label>
+        <div class="pl-2 border-l border-white/10 flex items-center gap-2">
+          <span class="text-white/50">Нужно:</span>
+          <strong id="calc-watt-out" class="text-[#F96316] font-semibold">2 700 Вт</strong>
+          <button id="btn-apply-watt" type="button" class="px-2.5 py-1 rounded-md bg-[#F96316]/15 hover:bg-[#F96316] text-[#FF8C4C] hover:text-[#090B0E] font-medium transition-colors cursor-pointer">
+            Подобрать
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="bg-[#111419] border border-white/10 rounded-2xl p-4 sm:p-5 mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-end">
+      <div>
+        <label for="f-power" class="block text-[11px] uppercase tracking-[0.14em] text-white/45 mb-1.5">Мощность, Вт</label>
+        <select id="f-power" class="w-full bg-[#090B0E] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F96316]">
+          <option value="0">Любая мощность</option>
+          <option value="1200">От 1 200 Вт (от 14 м²)</option>
+          <option value="1800">От 1 800 Вт (от 20 м²)</option>
+          <option value="2400">От 2 400 Вт (от 28 м²)</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="f-material" class="block text-[11px] uppercase tracking-[0.14em] text-white/45 mb-1.5">Материал</label>
+        <select id="f-material" class="w-full bg-[#090B0E] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F96316]">
+          <option value="all">Все материалы</option>
+          <option value="steel">Трубчатая сталь</option>
+          <option value="copper">Матовая медь</option>
+          <option value="bimetal">Усиленный биметалл</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="f-ral" class="block text-[11px] uppercase tracking-[0.14em] text-white/45 mb-1.5">Цвет RAL / Отделка</label>
+        <select id="f-ral" class="w-full bg-[#090B0E] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F96316]">
+          <option value="all">Все оттенки RAL</option>
+          <option value="RAL 7016">Антрацит RAL 7016</option>
+          <option value="RAL 9005">Чёрный муар RAL 9005</option>
+          <option value="Copper Matte">Матовая медь</option>
+          <option value="Brushed Steel">Шлифованная сталь</option>
+          <option value="RAL 9016">Белый шёлк RAL 9016</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="f-height" class="block text-[11px] uppercase tracking-[0.14em] text-white/45 mb-1.5">Высота корпуса</label>
+        <select id="f-height" class="w-full bg-[#090B0E] border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#F96316]">
+          <option value="0">Любая высота</option>
+          <option value="600">600 мм (низкие)</option>
+          <option value="1200">1 200 мм (средние)</option>
+          <option value="1800">1 800 мм (вертикальные)</option>
+          <option value="2000">2 000 мм (лофт)</option>
+        </select>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <span id="catalog-count" class="text-xs text-white/55">Найдено: 8</span>
+        <button id="btn-reset-filters" type="button" class="px-3.5 py-2.5 rounded-xl border border-white/15 hover:border-[#F96316]/60 text-xs text-white/75 hover:text-white transition-colors cursor-pointer">
+          Сбросить
+        </button>
+      </div>
+    </div>
+
+    <!-- Catalog Grid + Live Specification Sidebar -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div id="catalog-grid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+      <!-- Sticky Specification Summary -->
+      <aside class="lg:col-span-4 bg-[#111419] border border-white/10 rounded-2xl p-6 lg:sticky lg:top-6">
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-[#F96316]">Мгновенный расчёт</span>
+            <h3 class="font-serif-display text-xl font-medium text-white mt-0.5">Ваша спецификация</h3>
+          </div>
+          <span id="spec-badge" class="px-2.5 py-1 rounded-full bg-[#F96316]/15 text-[#F96316] text-xs font-semibold">0 шт.</span>
+        </div>
+
+        <div id="spec-items" class="py-4 flex flex-col gap-3 max-h-[300px] overflow-y-auto"></div>
+
+        <div class="pt-4 border-t border-white/10 flex flex-col gap-2 text-xs">
+          <div class="flex justify-between text-white/60">
+            <span>Суммарная теплоотдача</span>
+            <strong id="spec-total-watt" class="text-white font-medium">0 Вт</strong>
+          </div>
+          <div class="flex justify-between text-white/60">
+            <span>Расчётная площадь обогрева</span>
+            <strong id="spec-total-area" class="text-white font-medium">до 0 м²</strong>
+          </div>
+          <div class="flex justify-between text-white/60">
+            <span>Объёмная скидка дилера</span>
+            <strong id="spec-discount" class="text-emerald-400 font-medium">0%</strong>
+          </div>
+          <div class="flex justify-between items-baseline pt-2.5 mt-1 border-t border-white/10">
+            <span class="text-sm text-white/80">Итого с НДС 20%</span>
+            <span id="spec-total-price" class="font-serif-display text-2xl font-semibold text-white">0 ₽</span>
+          </div>
+          <p class="text-[11px] text-white/40 mt-0.5">
+            Скидка 5% от 5 шт., 10% от 10 шт., 15% от 20 шт.
+          </p>
+        </div>
+
+        <button id="btn-spec-to-quote" type="button" class="mt-5 w-full py-3.5 rounded-full bg-[#F96316] hover:bg-[#FF782C] text-[#090B0E] text-xs font-semibold uppercase tracking-[0.1em] transition-all glow-orange-btn cursor-pointer">
+          Оформить КП по ИНН →
+        </button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- REALIZED PROJECTS (4 ATMOSPHERIC DARK PHOTO CARDS IN A ROW) -->
+  <section id="projects" class="max-w-[1280px] mx-auto px-6 lg:px-10 py-16 lg:py-20 border-t border-white/[0.08]">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.22em] text-white/45">Портфолио объектов</span>
+        <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-white mt-2">
+          Реализованные объекты
+        </h2>
+      </div>
+      <a href="#quote-form" class="text-xs font-medium text-[#F96316] hover:text-[#FF8542] transition-colors">
+        Запросить каталог объектов PDF →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article class="group rounded-2xl overflow-hidden bg-[#111419] border border-white/10 hover:border-[#F96316]/50 transition-all flex flex-col">
+        <div class="relative aspect-[4/2.7] overflow-hidden bg-[#0E1116]">
+          <img
+            src="./img/proj-1.webp"
+            alt="Архитектурный лофт с высокими графитовыми радиаторами STAHLBERG"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          >
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#090B0E]/80 border border-white/10 text-[10px] text-white/85 backdrop-blur-sm">
+            Москва · Хамовники
+          </span>
+        </div>
+        <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+          <h3 class="text-sm font-semibold text-white group-hover:text-[#F96316] transition-colors">Архитектурный лофт, 240 м²</h3>
+          <p class="text-xs text-white/55 leading-relaxed">14 вертикальных радиаторов K-24 в отделке антрацит RAL 7016 с нижним подключением.</p>
+        </div>
+      </article>
+
+      <article class="group rounded-2xl overflow-hidden bg-[#111419] border border-white/10 hover:border-[#F96316]/50 transition-all flex flex-col">
+        <div class="relative aspect-[4/2.7] overflow-hidden bg-[#0E1116]">
+          <img
+            src="./img/proj-2.webp"
+            alt="Инженерная котельная премиум-класса с медной обвязкой и коллекторами"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          >
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#090B0E]/80 border border-white/10 text-[10px] text-white/85 backdrop-blur-sm">
+            Новая Рига · 180 кВт
+          </span>
+        </div>
+        <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+          <h3 class="text-sm font-semibold text-white group-hover:text-[#F96316] transition-colors">Инженерная котельная резиденции</h3>
+          <p class="text-xs text-white/55 leading-relaxed">Каскадная система, медная обвязка, 6 контуров отопления и погодозависимая автоматика.</p>
+        </div>
+      </article>
+
+      <article class="group rounded-2xl overflow-hidden bg-[#111419] border border-white/10 hover:border-[#F96316]/50 transition-all flex flex-col">
+        <div class="relative aspect-[4/2.7] overflow-hidden bg-[#0E1116]">
+          <img
+            src="./img/proj-3.webp"
+            alt="Современный загородный дом с тёплым вечерним светом и панорамным остеклением"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          >
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#090B0E]/80 border border-white/10 text-[10px] text-white/85 backdrop-blur-sm">
+            Барвиха · 480 м²
+          </span>
+        </div>
+        <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+          <h3 class="text-sm font-semibold text-white group-hover:text-[#F96316] transition-colors">Загородный дом с панорамным фасадом</h3>
+          <p class="text-xs text-white/55 leading-relaxed">Низкие стальные радиаторы 600 мм и напольные конвекторы с бесшумной конвекцией.</p>
+        </div>
+      </article>
+
+      <article class="group rounded-2xl overflow-hidden bg-[#111419] border border-white/10 hover:border-[#F96316]/50 transition-all flex flex-col">
+        <div class="relative aspect-[4/2.7] overflow-hidden bg-[#0E1116]">
+          <img
+            src="./img/proj-4.webp"
+            alt="Крупный план дизайнерского терморегулятора и коллекторного узла в тёмном интерьере"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          >
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#090B0E]/80 border border-white/10 text-[10px] text-white/85 backdrop-blur-sm">
+            Москва-Сити · Апартаменты
+          </span>
+        </div>
+        <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+          <h3 class="text-sm font-semibold text-white group-hover:text-[#F96316] transition-colors">Прецизионная автоматика климата</h3>
+          <p class="text-xs text-white/55 leading-relaxed">Покомнатное терморегулирование с точностью ±0.2 °C и матовой чёрной арматурой.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK (4 STEPS 01..04 WITH ORANGE ICONS) -->
+  <section id="process" class="max-w-[1280px] mx-auto px-6 lg:px-10 py-16 border-t border-white/[0.08]">
+    <div class="mb-12">
+      <span class="text-[11px] uppercase tracking-[0.22em] text-white/45">Прозрачный процесс</span>
+      <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-white mt-2">
+        Как мы работаем
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-4">
+          <span class="text-3xl font-light text-white/25 tracking-tight">01</span>
+          <span class="text-[#F96316]">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              <path d="M8 10h.01M12 10h.01M16 10h.01"/>
+            </svg>
+          </span>
+        </div>
+        <h3 class="text-base font-semibold text-white mt-1">Заявка и планы</h3>
+        <p class="text-xs text-white/55 leading-relaxed">
+          Изучаем архитектурный проект или поэтажный план, уточняем тип системы отопления и желаемые оттенки RAL.
         </p>
       </div>
-      <div class="lg:col-span-7 flex flex-col gap-3.5 text-xs">
-        <input id="q-model" type="text" value="STAHLBERG K-24 Vertical Copper" class="bg-[#101113] border border-white/15 px-3.5 py-3 text-white">
-        <div class="grid grid-cols-2 gap-3">
-          <input id="q-qty" type="number" value="4" min="1" placeholder="Количество, шт." class="bg-[#101113] border border-white/15 px-3.5 py-3 text-white font-mono">
-          <input id="q-inn" type="text" value="ИНН 7704829104" placeholder="ИНН или телефон" class="bg-[#101113] border border-white/15 px-3.5 py-3 text-white font-mono">
+
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-4">
+          <span class="text-3xl font-light text-white/25 tracking-tight">02</span>
+          <span class="text-[#F96316]">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="8" y1="13" x2="16" y2="13"/>
+              <line x1="8" y1="17" x2="13" y2="17"/>
+            </svg>
+          </span>
         </div>
-        <button id="q-send" type="button" class="w-full py-3.5 bg-[#C87544] hover:bg-[#DB8756] text-[#101113] font-semibold text-xs uppercase tracking-[0.14em] cursor-pointer">
-          Получить КП и спецификацию →
-        </button>
-        <div id="b24-log" class="hidden text-xs text-emerald-400 pt-1"></div>
+        <h3 class="text-base font-semibold text-white mt-1">Тепловой расчёт</h3>
+        <p class="text-xs text-white/55 leading-relaxed">
+          Выполняем точный расчёт теплопотерь по стандарту EN 442 и готовим детализированное коммерческое предложение.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-4">
+          <span class="text-3xl font-light text-white/25 tracking-tight">03</span>
+          <span class="text-[#F96316]">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </span>
+        </div>
+        <h3 class="text-base font-semibold text-white mt-1">Комплектация и монтаж</h3>
+        <p class="text-xs text-white/55 leading-relaxed">
+          Отгружаем оборудование со склада в Москве, комплектуем запорной арматурой и выполняем профессиональный монтаж.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-4">
+          <span class="text-3xl font-light text-white/25 tracking-tight">04</span>
+          <span class="text-[#F96316]">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+          </span>
+        </div>
+        <h3 class="text-base font-semibold text-white mt-1">Опрессовка и гарантия</h3>
+        <p class="text-xs text-white/55 leading-relaxed">
+          Проводим испытания под давлением 16 атм, выдаём паспорт изделия и обеспечиваем сервисную гарантию 15 лет.
+        </p>
       </div>
     </div>
   </section>
 
-  <footer class="border-t border-white/10 py-8">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs text-[#8A8F98]">
-      <span>© 2026 STAHLBERG · Шоурум инженерной теплотехники · Москва</span>
-      <a href="/portfolio/" class="text-[#C87544] underline underline-offset-4">← В портфолио</a>
+  <!-- QUOTE & DEALER INN REQUEST FORM -->
+  <section id="quote-form" class="max-w-[1280px] mx-auto px-6 lg:px-10 py-16">
+    <div class="bg-[#111419] border border-white/10 rounded-3xl p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.22em] text-[#F96316]">Дилерам, архитекторам и заказчикам</span>
+          <h2 class="font-serif-display text-3xl sm:text-4xl font-medium text-white mt-2">
+            Запросить коммерческое предложение
+          </h2>
+          <p class="text-sm text-white/60 mt-3 leading-relaxed">
+            Укажите ИНН для выставления счёта с дилерской скидкой или отправьте запрос на срочный инженерный расчёт. Ответим с готовой спецификацией.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#090B0E] border border-white/10 flex flex-col gap-2 text-xs">
+          <span class="text-[10px] uppercase tracking-[0.18em] text-white/45">Прикреплённая спецификация</span>
+          <div id="form-spec-summary" class="text-white/90 font-medium leading-relaxed">
+            STAHLBERG K-24 Vertical Copper × 2 шт.
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-white/10 text-white/60">
+            <span>Ориентировочная сумма</span>
+            <strong id="form-spec-total" class="text-[#F96316] text-sm font-semibold">149 800 ₽</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 pt-2 text-xs text-white/60">
+          <div>
+            <div class="text-white font-medium mb-1">Шоурум в Москве</div>
+            <div>Нижняя Сыромятническая, 10, стр. 3 (Artplay)</div>
+          </div>
+          <div>
+            <div class="text-white font-medium mb-1">Инженерная линия</div>
+            <div>+7 (495) 840-16-24</div>
+            <div class="text-white/45 mt-0.5">Ежедневно 09:00–21:00</div>
+          </div>
+        </div>
+      </div>
+
+      <form id="dealer-quote-form" class="lg:col-span-7 flex flex-col gap-4">
+        <!-- Request Mode Switch -->
+        <div class="inline-flex p-1 rounded-full bg-[#090B0E] border border-white/10 self-start">
+          <button type="button" data-mode="dealer" class="mode-tab px-4 py-2 rounded-full text-xs font-medium bg-[#F96316] text-[#090B0E] transition-all cursor-pointer">
+            Дилерское КП по ИНН
+          </button>
+          <button type="button" data-mode="urgent" class="mode-tab px-4 py-2 rounded-full text-xs font-medium text-white/65 hover:text-white transition-all cursor-pointer">
+            Срочный расчёт за 2 часа
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="q-name" class="block text-[11px] uppercase tracking-[0.14em] text-white/50 mb-1.5">Ваше имя</label>
+            <input id="q-name" type="text" required placeholder="Алексей Соколов" value="Алексей Соколов" class="w-full bg-[#090B0E] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#F96316]">
+          </div>
+          <div>
+            <label for="q-phone" class="block text-[11px] uppercase tracking-[0.14em] text-white/50 mb-1.5">Телефон</label>
+            <input id="q-phone" type="tel" required placeholder="+7 (999) 123-45-67" value="+7 (495) 741-22-90" class="w-full bg-[#090B0E] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#F96316]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="q-inn" class="block text-[11px] uppercase tracking-[0.14em] text-white/50">ИНН организации</label>
+              <span id="inn-status" class="text-[11px] text-emerald-400 whitespace-nowrap shrink-0">ИНН проверен</span>
+            </div>
+            <input id="q-inn" type="text" maxlength="12" placeholder="7707083893" value="7707083893" class="w-full bg-[#090B0E] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#F96316]">
+          </div>
+          <div>
+            <label for="q-ral" class="block text-[11px] uppercase tracking-[0.14em] text-white/50 mb-1.5">Желаемая отделка / RAL</label>
+            <select id="q-ral" class="w-full bg-[#090B0E] border border-white/15 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#F96316]">
+              <option value="Антрацит RAL 7016">Антрацит RAL 7016</option>
+              <option value="Матовая медь" selected>Матовая медь</option>
+              <option value="Чёрный муар RAL 9005">Чёрный муар RAL 9005</option>
+              <option value="Шлифованная сталь">Шлифованная сталь</option>
+              <option value="Белый шёлк RAL 9016">Белый шёлк RAL 9016</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="q-comment" class="block text-[11px] uppercase tracking-[0.14em] text-white/50 mb-1.5">Параметры объекта или комментарий</label>
+          <textarea id="q-comment" rows="2" placeholder="Например: загородный дом 220 м², нижнее подключение, нужна доставка в МО" class="w-full bg-[#090B0E] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#F96316] resize-none"></textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+          <button id="q-submit" type="submit" class="px-8 py-3.5 rounded-full bg-[#F96316] hover:bg-[#FF782C] text-[#090B0E] text-sm font-semibold transition-all glow-orange-btn cursor-pointer">
+            Получить КП и спецификацию →
+          </button>
+          <span class="text-[11px] text-white/40 max-w-[230px]">
+            Нажимая кнопку, вы соглашаетесь на обработку контактных данных.
+          </span>
+        </div>
+
+        <div id="quote-confirmation" class="hidden mt-2 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 leading-relaxed"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#07090C]">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-10 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs text-white/50">
+      <div class="flex items-center gap-3">
+        <span class="font-bold tracking-[0.2em] text-white text-sm">STAHL<span class="text-[#F96316]">BERG</span></span>
+        <span class="text-white/25">|</span>
+        <span>© 2026 Инженерная теплотехника · Москва</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6">
+        <a href="#solutions" class="hover:text-white transition-colors">Решения</a>
+        <a href="#catalog-builder" class="hover:text-white transition-colors">Каталог</a>
+        <a href="#projects" class="hover:text-white transition-colors">Объекты</a>
+        <a href="#process" class="hover:text-white transition-colors">Этапы</a>
+        <a href="/portfolio/" class="text-[#F96316] hover:text-[#FF8542] font-medium transition-colors">← Вернуться в портфолио</a>
+      </div>
     </div>
   </footer>
 
   <script>
-    const models = [
-      { id: 1, name: "K-24 Vertical Copper", finish: "copper", finishLabel: "Матовая медь", watt: 2450, size: "1800×456 мм", price: 74900, stock: 12 },
-      { id: 2, name: "K-18 Anthracite Twin", finish: "anthracite", finishLabel: "Антрацит RAL 7016", watt: 1850, size: "1800×380 мм", price: 58400, stock: 24 },
-      { id: 3, name: "S-30 Industrial Steel", finish: "steel", finishLabel: "Шлифованная сталь", watt: 2800, size: "2000×520 мм", price: 89200, stock: 7 },
-      { id: 4, name: "K-12 Compact Copper", finish: "copper", finishLabel: "Матовая медь", watt: 1320, size: "1200×456 мм", price: 46500, stock: 18 },
-      { id: 5, name: "A-24 Architectural Low", finish: "anthracite", finishLabel: "Антрацит RAL 7016", watt: 2260, size: "600×1400 мм", price: 67800, stock: 9 },
-      { id: 6, name: "S-22 Brushed Loft", finish: "steel", finishLabel: "Шлифованная сталь", watt: 2210, size: "1800×456 мм", price: 71500, stock: 15 }
+    const RADIATORS = [
+      {
+        id: "k24-copper",
+        name: "K-24 Vertical Copper",
+        series: "Серия Architectural",
+        material: "copper",
+        materialLabel: "Матовая медь",
+        ral: "Copper Matte",
+        ralLabel: "Матовая медь",
+        swatch: "#C66B3D",
+        watt: 2450,
+        area: 28,
+        height: 1800,
+        size: "1800 × 456 мм",
+        pressure: 16,
+        price: 74900,
+        stock: 14
+      },
+      {
+        id: "k18-anthracite",
+        name: "K-18 Anthracite Twin",
+        series: "Серия Architectural",
+        material: "steel",
+        materialLabel: "Трубчатая сталь",
+        ral: "RAL 7016",
+        ralLabel: "Антрацит RAL 7016",
+        swatch: "#383E46",
+        watt: 1850,
+        area: 21,
+        height: 1800,
+        size: "1800 × 380 мм",
+        pressure: 16,
+        price: 58400,
+        stock: 26
+      },
+      {
+        id: "s30-industrial",
+        name: "S-30 Loft Tower",
+        series: "Серия Industrial",
+        material: "steel",
+        materialLabel: "Трубчатая сталь",
+        ral: "Brushed Steel",
+        ralLabel: "Шлифованная сталь",
+        swatch: "#8E969E",
+        watt: 2860,
+        area: 33,
+        height: 2000,
+        size: "2000 × 520 мм",
+        pressure: 16,
+        price: 89200,
+        stock: 9
+      },
+      {
+        id: "m26-obsidian",
+        name: "M-26 Obsidian Flat",
+        series: "Серия Minimal",
+        material: "bimetal",
+        materialLabel: "Усиленный биметалл",
+        ral: "RAL 9005",
+        ralLabel: "Чёрный муар RAL 9005",
+        swatch: "#17191C",
+        watt: 2540,
+        area: 29,
+        height: 1800,
+        size: "1800 × 490 мм",
+        pressure: 20,
+        price: 69500,
+        stock: 19
+      },
+      {
+        id: "a22-low",
+        name: "A-22 Panorama Low",
+        series: "Под панорамные окна",
+        material: "steel",
+        materialLabel: "Трубчатая сталь",
+        ral: "RAL 7016",
+        ralLabel: "Антрацит RAL 7016",
+        swatch: "#383E46",
+        watt: 2240,
+        area: 25,
+        height: 600,
+        size: "600 × 1400 мм",
+        pressure: 16,
+        price: 64800,
+        stock: 12
+      },
+      {
+        id: "k12-compact",
+        name: "K-12 Compact Copper",
+        series: "Серия Architectural",
+        material: "copper",
+        materialLabel: "Матовая медь",
+        ral: "Copper Matte",
+        ralLabel: "Матовая медь",
+        swatch: "#C66B3D",
+        watt: 1360,
+        area: 15,
+        height: 1200,
+        size: "1200 × 456 мм",
+        pressure: 16,
+        price: 46500,
+        stock: 21
+      },
+      {
+        id: "b19-silk",
+        name: "B-19 Nordic Silk",
+        series: "Серия Minimal",
+        material: "bimetal",
+        materialLabel: "Усиленный биметалл",
+        ral: "RAL 9016",
+        ralLabel: "Белый шёлк RAL 9016",
+        swatch: "#EAECEF",
+        watt: 1920,
+        area: 22,
+        height: 1200,
+        size: "1200 × 540 мм",
+        pressure: 20,
+        price: 53900,
+        stock: 31
+      },
+      {
+        id: "s24-noir",
+        name: "S-24 Noir Monolith",
+        series: "Серия Industrial",
+        material: "steel",
+        materialLabel: "Трубчатая сталь",
+        ral: "RAL 9005",
+        ralLabel: "Чёрный муар RAL 9005",
+        swatch: "#17191C",
+        watt: 2480,
+        area: 28,
+        height: 2000,
+        size: "2000 × 456 мм",
+        pressure: 16,
+        price: 78600,
+        stock: 11
+      }
     ];
 
+    const specMap = new Map([
+      ["k24-copper", 2]
+    ]);
+    let requestMode = "dealer";
+
+    const fPower = document.getElementById("f-power");
+    const fMaterial = document.getElementById("f-material");
+    const fRal = document.getElementById("f-ral");
+    const fHeight = document.getElementById("f-height");
+    const catalogGrid = document.getElementById("catalog-grid");
+    const catalogCount = document.getElementById("catalog-count");
+    const specItemsEl = document.getElementById("spec-items");
+    const specBadge = document.getElementById("spec-badge");
+    const specTotalWatt = document.getElementById("spec-total-watt");
+    const specTotalArea = document.getElementById("spec-total-area");
+    const specDiscount = document.getElementById("spec-discount");
+    const specTotalPrice = document.getElementById("spec-total-price");
+    const formSpecSummary = document.getElementById("form-spec-summary");
+    const formSpecTotal = document.getElementById("form-spec-total");
+
+    function formatRub(val) {
+      return Math.round(val).toLocaleString("ru-RU") + " ₽";
+    }
+
+    function getDealerDiscount(totalQty) {
+      if (totalQty >= 20) return 15;
+      if (totalQty >= 10) return 10;
+      if (totalQty >= 5) return 5;
+      return 0;
+    }
+
     function renderCatalog() {
-      const f = document.getElementById("bf-finish").value;
-      const w = Number(document.getElementById("bf-watt").value);
-      const list = models.filter(m => (f === "all" || m.finish === f) && m.watt >= w);
-      document.getElementById("catalog-grid").innerHTML = list.map(m => `
-        <div class="bg-[#141619] border border-white/10 hover:border-[#C87544] p-5 flex flex-col justify-between gap-4 transition-colors">
-          <div>
-            <div class="flex justify-between text-[10px] font-mono text-[#8A8F98]">
-              <span>${m.finishLabel}</span>
-              <span class="text-emerald-400">В наличии: ${m.stock} шт.</span>
-            </div>
-            <h3 class="font-display text-xl font-bold text-white mt-2">STAHLBERG ${m.name}</h3>
-            <div class="text-xs font-mono text-[#9AA0A8] mt-1">${m.watt} Вт · ${m.size} · 16 бар</div>
+      const minW = Number(fPower.value);
+      const mat = fMaterial.value;
+      const ral = fRal.value;
+      const h = Number(fHeight.value);
+
+      const list = RADIATORS.filter(item =>
+        item.watt >= minW &&
+        (mat === "all" || item.material === mat) &&
+        (ral === "all" || item.ral === ral) &&
+        (h === 0 || item.height === h)
+      );
+
+      catalogCount.textContent = `Найдено: ${list.length}`;
+
+      if (!list.length) {
+        catalogGrid.innerHTML = `
+          <div class="sm:col-span-2 p-8 rounded-2xl bg-[#111419] border border-white/10 text-center">
+            <p class="text-sm text-white/75">По выбранным параметрам модели не найдены.</p>
+            <button id="empty-reset" type="button" class="mt-4 px-5 py-2 rounded-full bg-[#F96316] text-[#090B0E] text-xs font-semibold cursor-pointer">
+              Показать все модели
+            </button>
           </div>
-          <div class="flex items-center justify-between pt-3 border-t border-white/10">
-            <span class="font-mono text-base font-bold text-white">${m.price.toLocaleString("ru-RU")} ₽</span>
-            <button data-pick="${m.name}" class="px-3 py-1.5 bg-white/10 hover:bg-[#C87544] hover:text-[#101113] text-[11px] font-mono uppercase cursor-pointer transition-colors">В КП →</button>
+        `;
+        document.getElementById("empty-reset").onclick = resetFilters;
+        return;
+      }
+
+      catalogGrid.innerHTML = list.map(item => {
+        const qty = specMap.get(item.id) || 0;
+        const activeBorder = qty > 0 ? "border-[#F96316]/65" : "border-white/10 hover:border-[#F96316]/45";
+        return `
+          <article class="bg-[#111419] border ${activeBorder} rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="inline-flex items-center gap-1.5 text-white/60">
+                  <span class="w-2.5 h-2.5 rounded-full border border-white/30 shrink-0" style="background:${item.swatch}"></span>
+                  <span>${item.ralLabel}</span>
+                </span>
+                <span class="text-emerald-400/90">В наличии: ${item.stock}</span>
+              </div>
+
+              <h3 class="font-serif-display text-xl font-medium text-white mt-2.5">
+                STAHLBERG ${item.name}
+              </h3>
+              <p class="text-xs text-white/45 mt-0.5">${item.materialLabel} · ${item.series}</p>
+
+              <div class="mt-4 grid grid-cols-3 gap-2 pt-3 border-t border-white/[0.08] text-[11px]">
+                <div>
+                  <div class="text-white/40">Мощность</div>
+                  <div class="text-white font-medium mt-0.5">${item.watt.toLocaleString("ru-RU")} Вт</div>
+                </div>
+                <div>
+                  <div class="text-white/40">Габариты</div>
+                  <div class="text-white font-medium mt-0.5">${item.size}</div>
+                </div>
+                <div>
+                  <div class="text-white/40">Площадь</div>
+                  <div class="text-white font-medium mt-0.5">до ${item.area} м²</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/10">
+              <div>
+                <div class="text-base font-semibold text-white">${formatRub(item.price)}</div>
+                <div class="text-[10px] text-white/40">Рабочее давление ${item.pressure} атм</div>
+              </div>
+
+              ${qty > 0 ? `
+                <div class="inline-flex items-center gap-2 bg-[#090B0E] border border-[#F96316]/50 rounded-full px-2 py-1">
+                  <button type="button" data-dec="${item.id}" class="w-6 h-6 rounded-full hover:bg-white/10 text-white text-xs cursor-pointer">−</button>
+                  <span class="text-xs font-semibold text-[#F96316] min-w-[18px] text-center">${qty}</span>
+                  <button type="button" data-inc="${item.id}" class="w-6 h-6 rounded-full hover:bg-white/10 text-white text-xs cursor-pointer">+</button>
+                </div>
+              ` : `
+                <button type="button" data-inc="${item.id}" class="px-4 py-2 rounded-full bg-white/[0.07] hover:bg-[#F96316] text-white hover:text-[#090B0E] text-xs font-medium transition-colors cursor-pointer">
+                  + В расчёт
+                </button>
+              `}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      catalogGrid.querySelectorAll("[data-inc]").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.inc;
+          specMap.set(id, (specMap.get(id) || 0) + 1);
+          renderCatalog();
+          renderSpec();
+        };
+      });
+      catalogGrid.querySelectorAll("[data-dec]").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.dataset.dec;
+          const next = (specMap.get(id) || 0) - 1;
+          if (next <= 0) specMap.delete(id);
+          else specMap.set(id, next);
+          renderCatalog();
+          renderSpec();
+        };
+      });
+    }
+
+    function renderSpec() {
+      let totalQty = 0;
+      let totalWatt = 0;
+      let totalArea = 0;
+      let rawSum = 0;
+      const lines = [];
+
+      specMap.forEach((qty, id) => {
+        const item = RADIATORS.find(r => r.id === id);
+        if (!item) return;
+        totalQty += qty;
+        totalWatt += item.watt * qty;
+        totalArea += item.area * qty;
+        rawSum += item.price * qty;
+        lines.push({ item, qty });
+      });
+
+      const discount = getDealerDiscount(totalQty);
+      const finalSum = rawSum * (1 - discount / 100);
+
+      specBadge.textContent = `${totalQty} шт.`;
+      specTotalWatt.textContent = `${totalWatt.toLocaleString("ru-RU")} Вт`;
+      specTotalArea.textContent = `до ${totalArea} м²`;
+      specDiscount.textContent = discount > 0 ? `−${discount}%` : "0%";
+      specTotalPrice.textContent = formatRub(finalSum);
+
+      if (!lines.length) {
+        specItemsEl.innerHTML = `<p class="text-xs text-white/45 py-3">Добавьте радиаторы из каталога слева для мгновенного расчёта сметы.</p>`;
+        formSpecSummary.textContent = "Индивидуальный подбор по планам объекта";
+        formSpecTotal.textContent = "По расчёту";
+        return;
+      }
+
+      specItemsEl.innerHTML = lines.map(({ item, qty }) => `
+        <div class="flex items-center justify-between gap-2 bg-[#090B0E] border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-xs">
+          <div class="min-w-0">
+            <div class="text-white font-medium truncate">${item.name}</div>
+            <div class="text-[11px] text-white/45">${item.ralLabel} · ${item.watt} Вт</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-white/80 font-medium">${qty} шт.</span>
+            <button type="button" data-remove="${item.id}" class="text-white/35 hover:text-[#F96316] cursor-pointer px-1" aria-label="Удалить">✕</button>
           </div>
         </div>
       `).join("");
 
-      document.querySelectorAll("[data-pick]").forEach(btn => btn.onclick = () => {
-        document.getElementById("q-model").value = "STAHLBERG " + btn.dataset.pick;
-        document.getElementById("b24-quote").scrollIntoView({ behavior: "smooth" });
+      specItemsEl.querySelectorAll("[data-remove]").forEach(btn => {
+        btn.onclick = () => {
+          specMap.delete(btn.dataset.remove);
+          renderCatalog();
+          renderSpec();
+        };
       });
+
+      formSpecSummary.textContent = lines.map(({ item, qty }) => `STAHLBERG ${item.name} × ${qty} шт.`).join(", ");
+      formSpecTotal.textContent = formatRub(finalSum) + (discount > 0 ? ` (скидка ${discount}%)` : "");
     }
 
-    document.getElementById("bf-finish").onchange = renderCatalog;
-    document.getElementById("bf-watt").onchange = renderCatalog;
-    document.getElementById("q-send").onclick = () => {
-      const model = document.getElementById("q-model").value;
-      const qty = Number(document.getElementById("q-qty").value) || 1;
-      const out = document.getElementById("b24-log");
-      out.textContent = `✓ Запрос на ${model} (${qty} шт.) принят. Коммерческое предложение сформировано и передано менеджеру.`;
-      out.classList.remove("hidden");
+    function resetFilters() {
+      fPower.value = "0";
+      fMaterial.value = "all";
+      fRal.value = "all";
+      fHeight.value = "0";
+      renderCatalog();
+    }
+
+    function updateRoomCalc() {
+      const area = Math.max(8, Number(document.getElementById("calc-area").value) || 24);
+      const height = Number(document.getElementById("calc-height").value) || 3.0;
+      const watts = Math.ceil((area * 100 * (height / 2.7) * 1.1) / 50) * 50;
+      document.getElementById("calc-watt-out").textContent = `${watts.toLocaleString("ru-RU")} Вт`;
+      return watts;
+    }
+
+    function validateInn(raw) {
+      const d = raw.replace(/\D+/g, "");
+      if (!d) return { empty: true, valid: true };
+      if (d.length === 10) {
+        const w = [2, 4, 10, 3, 5, 9, 4, 6, 8];
+        const sum = w.reduce((acc, k, i) => acc + Number(d[i]) * k, 0);
+        return { empty: false, valid: ((sum % 11) % 10) === Number(d[9]) };
+      }
+      if (d.length === 12) {
+        const w1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8];
+        const w2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8];
+        const s1 = w1.reduce((acc, k, i) => acc + Number(d[i]) * k, 0);
+        const s2 = w2.reduce((acc, k, i) => acc + Number(d[i]) * k, 0);
+        return {
+          empty: false,
+          valid: ((s1 % 11) % 10) === Number(d[10]) && ((s2 % 11) % 10) === Number(d[11])
+        };
+      }
+      return { empty: false, valid: false };
+    }
+
+    function setRequestMode(mode) {
+      requestMode = mode;
+      document.querySelectorAll(".mode-tab").forEach(tab => {
+        const active = tab.dataset.mode === mode;
+        tab.className = active
+          ? "mode-tab px-4 py-2 rounded-full text-xs font-medium bg-[#F96316] text-[#090B0E] transition-all cursor-pointer"
+          : "mode-tab px-4 py-2 rounded-full text-xs font-medium text-white/65 hover:text-white transition-all cursor-pointer";
+      });
+      document.getElementById("q-submit").textContent = mode === "urgent"
+        ? "Заказать срочный расчёт за 2 часа →"
+        : "Получить КП и спецификацию →";
+    }
+
+    [fPower, fMaterial, fRal, fHeight].forEach(el => el.addEventListener("change", renderCatalog));
+    document.getElementById("btn-reset-filters").onclick = resetFilters;
+
+    document.getElementById("calc-area").addEventListener("input", updateRoomCalc);
+    document.getElementById("calc-height").addEventListener("change", updateRoomCalc);
+    document.getElementById("btn-apply-watt").onclick = () => {
+      const watts = updateRoomCalc();
+      if (watts >= 2400) fPower.value = "2400";
+      else if (watts >= 1800) fPower.value = "1800";
+      else if (watts >= 1200) fPower.value = "1200";
+      else fPower.value = "0";
+      renderCatalog();
     };
 
+    document.querySelectorAll("[data-solution-filter]").forEach(link => {
+      link.addEventListener("click", () => {
+        const type = link.dataset.solutionFilter;
+        resetFilters();
+        if (type === "designer") fMaterial.value = "copper";
+        else if (type === "industrial") fHeight.value = "2000";
+        else if (type === "commercial") fPower.value = "1800";
+        renderCatalog();
+      });
+    });
+
+    document.getElementById("btn-urgent-calc").onclick = () => {
+      setRequestMode("urgent");
+      document.getElementById("quote-form").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("q-phone").focus(), 450);
+    };
+
+    document.getElementById("btn-spec-to-quote").onclick = () => {
+      setRequestMode("dealer");
+      document.getElementById("quote-form").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("q-inn").focus(), 450);
+    };
+
+    document.querySelectorAll(".mode-tab").forEach(tab => {
+      tab.onclick = () => setRequestMode(tab.dataset.mode);
+    });
+
+    const innInput = document.getElementById("q-inn");
+    const innStatus = document.getElementById("inn-status");
+    innInput.addEventListener("input", () => {
+      const res = validateInn(innInput.value);
+      if (res.empty) {
+        innStatus.textContent = "Для физлиц не обязателен";
+        innStatus.className = "text-[11px] text-white/40";
+      } else if (res.valid) {
+        innStatus.textContent = "ИНН проверен";
+        innStatus.className = "text-[11px] text-emerald-400";
+      } else {
+        innStatus.textContent = "Введите 10 или 12 цифр";
+        innStatus.className = "text-[11px] text-[#F96316]";
+      }
+    });
+
+    document.getElementById("dealer-quote-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("q-name").value.trim() || "Клиент";
+      const innRaw = innInput.value.trim();
+      const ral = document.getElementById("q-ral").value;
+      const code = "STB-26-" + Math.floor(1400 + Math.random() * 8200);
+      const box = document.getElementById("quote-confirmation");
+
+      const slaText = requestMode === "urgent"
+        ? "Инженер приступил к срочному тепловому расчёту — готовая спецификация поступит в течение 2 часов."
+        : `Коммерческое предложение (${formSpecTotal.textContent}) с отделкой «${ral}» сформировано и направлено менеджеру.`;
+
+      box.innerHTML = `<strong>Заявка ${code} принята, ${name}!</strong> ${slaText}${innRaw ? ` Реквизиты по ИНН ${innRaw} прикреплены к счёту.` : ""}`;
+      box.classList.remove("hidden");
+    });
+
+    updateRoomCalc();
     renderCatalog();
+    renderSpec();
   </script>
 </body>
 </html>
