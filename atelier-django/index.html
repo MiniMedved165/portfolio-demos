@@ -1,187 +1,1145 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ATELIER — Фотостудия с естественным светом и онлайн-бронированием</title>
+  <title>ATELIER STUDIO — Фотостудия с естественным светом и онлайн-бронированием 24/7</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F1EA',
+            sand: '#EFE5DA',
+            linen: '#FBF8F4',
+            terra: '#BD7B58',
+            terraDark: '#A86745',
+            terraFooter: '#B97755',
+            espresso: '#3C2F27',
+            taupe: '#7A6A5F',
+            stroke: '#E2D5C7',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background: #FAF8F5; color: #161514; }
-    .font-display { font-family: 'Syne', system-ui, sans-serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    body {
+      background-color: #F7F1EA;
+      color: #3C2F27;
+      font-family: 'Manrope', system-ui, sans-serif;
+    }
+    .hero-scrim {
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 48%, rgba(56, 39, 28, 0.42) 0%, rgba(56, 39, 28, 0.14) 68%, rgba(56, 39, 28, 0.22) 100%),
+        linear-gradient(180deg, rgba(48, 34, 24, 0.24) 0%, rgba(48, 34, 24, 0.08) 45%, rgba(48, 34, 24, 0.34) 100%);
+    }
+    .room-card.is-selected {
+      box-shadow: 0 0 0 2px #BD7B58, 0 18px 40px -20px rgba(60, 47, 39, 0.28);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
   </style>
 </head>
-<body class="min-h-screen antialiased">
-  <!-- FULL-BLEED SUNLIT LOFT HERO (EDGE TO EDGE, ZERO BOX BORDERS, ZERO TECH SLOP) -->
-  <section class="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#181614]">
-    <img src="./img/hero.webp" alt="ATELIER SPACE — солнечный лофт с арочными окнами и циклорамой" class="absolute inset-0 w-full h-full object-cover object-center">
-    <div class="absolute inset-0 bg-gradient-to-b from-[#161412]/50 via-[#161412]/15 to-[#161412]/80"></div>
+<body class="min-h-screen antialiased overflow-x-clip selection:bg-[#BD7B58]/20 selection:text-[#3C2F27]">
 
-    <header class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between text-white">
-      <span class="font-display text-lg font-extrabold tracking-[0.18em] uppercase">ATELIER</span>
-      <nav class="hidden md:flex items-center gap-9 text-xs text-white/85">
-        <a href="#booking-engine" class="hover:text-white transition-colors">Залы и брони</a>
-        <a href="#studio-included" class="hover:text-white transition-colors">Оборудование</a>
-        <a href="#studio-included" class="hover:text-white transition-colors">Правила студии</a>
+  <!-- ШАПКА -->
+  <header class="sticky top-0 z-40 bg-[#F7F1EA]/95 backdrop-blur-md border-b border-[#E5D8CA]">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-8 h-[68px] flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#top" class="font-serif text-[17px] sm:text-[22px] font-medium tracking-[0.12em] sm:tracking-[0.18em] text-[#3C2F27] uppercase whitespace-nowrap">
+        ATELIER STUDIO
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-[13px] font-medium text-[#5E4F45]">
+        <a href="#rooms" class="hover:text-[#A86745] transition-colors">Залы</a>
+        <a href="#packages" class="hover:text-[#A86745] transition-colors">Тарифы</a>
+        <a href="#amenities" class="hover:text-[#A86745] transition-colors">Оборудование</a>
+        <a href="#reviews" class="hover:text-[#A86745] transition-colors">Отзывы</a>
       </nav>
-      <div class="flex items-center gap-4">
-        <a href="/portfolio/" class="text-[11px] text-white/60 hover:text-white transition-colors">← Портфолио</a>
-        <a href="#booking-engine" class="px-5 py-2 rounded-full bg-white text-[#161514] hover:bg-[#F2ECE3] text-xs font-semibold transition-colors">
-          Мои брони
+
+      <div class="flex items-center gap-2.5 sm:gap-5">
+        <a href="/portfolio/" class="text-[11px] sm:text-[12px] font-medium text-[#7A6A5F] hover:text-[#3C2F27] transition-colors whitespace-nowrap">
+          ← Портфолио
+        </a>
+        <a href="#booking" class="px-3.5 sm:px-5 py-2 rounded-full bg-[#BD7B58] hover:bg-[#A86745] text-[#FBF8F4] text-[12px] sm:text-[13px] font-medium tracking-wide transition-colors shadow-sm whitespace-nowrap">
+          Забронировать
         </a>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- Bottom Clean Editorial Copy + Sleek Floating Booking Pill -->
-    <div class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pb-10 lg:pb-12 pt-20 flex flex-col gap-7 mt-auto">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-        <div class="max-w-2xl">
-          <span class="inline-block text-[11px] uppercase tracking-[0.22em] text-white/75 mb-3">Москва · 4 зала с циклорамой · 24/7</span>
-          <h1 class="font-display text-4xl sm:text-6xl lg:text-[66px] font-bold text-white leading-[0.96] tracking-[-0.02em]">
-            Фотостудия с естественным светом
-          </h1>
-        </div>
-        <p class="text-sm text-white/80 max-w-sm leading-relaxed font-light lg:text-right">
-          Просторные залы с 5-метровыми арочными окнами, циклорамой и светом Aputure. Бронирование онлайн и круглосуточный вход по коду.
+  <main id="top">
+    <!-- HERO -->
+    <section class="relative w-full h-[640px] sm:h-[680px] lg:h-[710px] overflow-hidden bg-[#CBB7A3]">
+      <img
+        src="./img/hero.webp"
+        alt="ATELIER STUDIO — залитая утренним солнцем фотостудия в терракотово-кремовых тонах"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      >
+      <div class="absolute inset-0 hero-scrim"></div>
+
+      <div class="relative z-10 max-w-[920px] mx-auto h-full px-6 flex flex-col items-center justify-center text-center text-[#FBF8F4]">
+        <span class="text-[11px] sm:text-[12px] uppercase tracking-[0.26em] text-[#FBF8F4]/95 mb-4 font-medium drop-shadow-[0_1px_8px_rgba(32,20,12,0.45)]">
+          Москва · Естественный свет · Доступ 24/7
+        </span>
+        <h1 class="font-serif text-[42px] sm:text-[58px] lg:text-[68px] font-normal leading-[1.06] tracking-[-0.01em] text-white drop-shadow-[0_2px_18px_rgba(44,30,20,0.34)] max-w-[780px]">
+          Солнечное пространство для съёмок и историй
+        </h1>
+        <p class="mt-5 text-[14px] sm:text-[16px] text-white/95 font-normal max-w-[540px] leading-relaxed drop-shadow-[0_1px_12px_rgba(32,20,12,0.5)]">
+          Три светлых зала с панорамными окнами, терракотовыми арками и круглосуточным входом по PIN-коду
         </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <a href="#booking" class="px-7 py-3 rounded-full bg-[#BD7B58] hover:bg-[#A86745] text-white text-[13px] sm:text-[14px] font-medium tracking-wide transition-all shadow-md hover:-translate-y-0.5">
+            Забронировать зал
+          </a>
+          <a href="#rooms" class="px-7 py-3 rounded-full bg-[#FBF8F4]/95 hover:bg-white text-[#3C2F27] text-[13px] sm:text-[14px] font-medium tracking-wide transition-all shadow-md hover:-translate-y-0.5">
+            Смотреть залы
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЗАЛЫ СТУДИИ -->
+    <section id="rooms" class="bg-[#F7F1EA] py-16 sm:py-20">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-[620px] mx-auto mb-12">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#A86745] font-medium mb-2">Пространства</p>
+          <h2 class="font-serif text-[34px] sm:text-[42px] font-normal tracking-[0.04em] uppercase text-[#3C2F27]">
+            Залы студии
+          </h2>
+          <p class="mt-2.5 text-[14px] text-[#7A6A5F] leading-relaxed">
+            Нажмите на любой зал, чтобы мгновенно открыть его расписание в календаре бронирования
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- Зал 1 -->
+          <article
+            data-room-card="sun"
+            role="button"
+            tabindex="0"
+            class="room-card is-selected group bg-[#FBF8F4] rounded-2xl border border-[#E2D5C7] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 flex flex-col"
+          >
+            <div class="aspect-[4/3] overflow-hidden bg-[#E8DDD1] relative">
+              <img
+                src="./img/room-sun.webp"
+                alt="Солнечный зал с большим зеркалом и живой зеленью"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              >
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#FBF8F4]/90 backdrop-blur-sm text-[11px] font-medium text-[#3C2F27]">
+                75 м² · Южные окна
+              </span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-serif text-[24px] font-medium tracking-[0.02em] text-[#3C2F27]">
+                Солнечный зал
+              </h3>
+              <p class="mt-2 text-[13px] text-[#7A6A5F] leading-relaxed flex-1">
+                Панорамные окна в пол с мягким золотистым светом весь день, винтажное арочное зеркало, ротанговые кресла и живые оливковые деревья.
+              </p>
+              <div class="mt-5 pt-4 border-t border-[#EAE0D5] flex items-center justify-between">
+                <span class="text-[14px] font-semibold text-[#3C2F27] tabular-nums">от 2 800 ₽/ч</span>
+                <span class="text-[12px] font-medium text-[#A86745] group-hover:underline">Выбрать в календаре →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Зал 2 -->
+          <article
+            data-room-card="arch"
+            role="button"
+            tabindex="0"
+            class="room-card group bg-[#FBF8F4] rounded-2xl border border-[#E2D5C7] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 flex flex-col"
+          >
+            <div class="aspect-[4/3] overflow-hidden bg-[#E8DDD1] relative">
+              <img
+                src="./img/room-arch.webp"
+                alt="Зал с терракотовыми арками и фактурной штукатуркой"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              >
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#FBF8F4]/90 backdrop-blur-sm text-[11px] font-medium text-[#3C2F27]">
+                68 м² · Терракота
+              </span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-serif text-[24px] font-medium tracking-[0.02em] text-[#3C2F27]">
+                Зал с арками
+              </h3>
+              <p class="mt-2 text-[13px] text-[#7A6A5F] leading-relaxed flex-1">
+                Скульптурные арки с фактурной терракотовой штукатуркой ручной работы, струящиеся льняные шторы и тёплая палитра для брендовых и editorial-съёмок.
+              </p>
+              <div class="mt-5 pt-4 border-t border-[#EAE0D5] flex items-center justify-between">
+                <span class="text-[14px] font-semibold text-[#3C2F27] tabular-nums">от 3 200 ₽/ч</span>
+                <span class="text-[12px] font-medium text-[#A86745] group-hover:underline">Выбрать в календаре →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Зал 3 -->
+          <article
+            data-room-card="living"
+            role="button"
+            tabindex="0"
+            class="room-card group bg-[#FBF8F4] rounded-2xl border border-[#E2D5C7] overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 flex flex-col"
+          >
+            <div class="aspect-[4/3] overflow-hidden bg-[#E8DDD1] relative">
+              <img
+                src="./img/room-living.webp"
+                alt="Светлая гостиная с льняным диваном и креслом букле"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              >
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#FBF8F4]/90 backdrop-blur-sm text-[11px] font-medium text-[#3C2F27]">
+                82 м² · Интерьер
+              </span>
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <h3 class="font-serif text-[24px] font-medium tracking-[0.02em] text-[#3C2F27]">
+                Светлая гостиная
+              </h3>
+              <p class="mt-2 text-[13px] text-[#7A6A5F] leading-relaxed flex-1">
+                Камерное пространство с молочным льняным диваном, креслом букле, натуральной керамикой и мягким рассеянным светом для семейных историй и лукбуков.
+              </p>
+              <div class="mt-5 pt-4 border-t border-[#EAE0D5] flex items-center justify-between">
+                <span class="text-[14px] font-semibold text-[#3C2F27] tabular-nums">от 3 400 ₽/ч</span>
+                <span class="text-[12px] font-medium text-[#A86745] group-hover:underline">Выбрать в календаре →</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- УДОБСТВА И КОМФОРТ -->
+    <section id="amenities" class="bg-[#EFE5DA] py-16 sm:py-20">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-[580px] mx-auto mb-11">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#A86745] font-medium mb-2">Включено в каждую аренду</p>
+          <h2 class="font-serif text-[32px] sm:text-[40px] font-normal tracking-[0.04em] uppercase text-[#3C2F27]">
+            Удобства и комфорт
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- 1 -->
+          <div class="bg-[#FBF8F4] rounded-2xl border border-[#E2D5C7] p-6 text-center flex flex-col items-center">
+            <div class="w-11 h-11 rounded-full bg-[#F3E8DC] flex items-center justify-center text-[#A86745] mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+            </div>
+            <h3 class="font-serif text-[20px] font-medium text-[#3C2F27] leading-snug">Солнечный свет</h3>
+            <p class="mt-2 text-[12px] text-[#7A6A5F] leading-relaxed">
+              Прямые лучи с 08:00 до 19:00, шторы блэкаут и шёлковые рассеиватели
+            </p>
+          </div>
+
+          <!-- 2 -->
+          <div class="bg-[#FBF8F4] rounded-2xl border border-[#E2D5C7] p-6 text-center flex flex-col items-center">
+            <div class="w-11 h-11 rounded-full bg-[#F3E8DC] flex items-center justify-center text-[#A86745] mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="14" rx="2"></rect>
+                <path d="M8 21h8m-4-4v4M9 8h.01M15 8h.01M9 12h6"></path>
+              </svg>
+            </div>
+            <h3 class="font-serif text-[20px] font-medium text-[#3C2F27] leading-snug">Гримёрная станция</h3>
+            <p class="mt-2 text-[12px] text-[#7A6A5F] leading-relaxed">
+              Два зеркала с нейтральным светом 5500K, доступ за 30 минут до съёмки
+            </p>
+          </div>
+
+          <!-- 3 -->
+          <div class="bg-[#FBF8F4] rounded-2xl border border-[#E2D5C7] p-6 text-center flex flex-col items-center">
+            <div class="w-11 h-11 rounded-full bg-[#F3E8DC] flex items-center justify-center text-[#A86745] mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a4 4 0 0 0-4 4v2a6 6 0 0 0 8 0V7a4 4 0 0 0-4-4Z"></path>
+                <path d="M8 14c-2.5 1-3 3.5-3 6h14c0-2.5-.5-5-3-6"></path>
+              </svg>
+            </div>
+            <h3 class="font-serif text-[20px] font-medium text-[#3C2F27] leading-snug">Винтажный реквизит</h3>
+            <p class="mt-2 text-[12px] text-[#7A6A5F] leading-relaxed">
+              Керамические вазы, каменные подиумы, сухоцветы, книги и текстиль
+            </p>
+          </div>
+
+          <!-- 4 -->
+          <div class="bg-[#FBF8F4] rounded-2xl border border-[#E2D5C7] p-6 text-center flex flex-col items-center">
+            <div class="w-11 h-11 rounded-full bg-[#F3E8DC] flex items-center justify-center text-[#A86745] mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 6a2 2 0 1 0-2-2"></path>
+                <path d="M12 6v2l8 5.5a1.5 1.5 0 0 1-.85 2.75H4.85A1.5 1.5 0 0 1 4 13.5L12 8Z"></path>
+              </svg>
+            </div>
+            <h3 class="font-serif text-[20px] font-medium text-[#3C2F27] leading-snug">Гардероб и отпариватель</h3>
+            <p class="mt-2 text-[12px] text-[#7A6A5F] leading-relaxed">
+              Передвижные рейлы, деревянные плечики и профессиональный отпариватель
+            </p>
+          </div>
+
+          <!-- 5 -->
+          <div class="bg-[#FBF8F4] rounded-2xl border border-[#E2D5C7] p-6 text-center flex flex-col items-center sm:col-span-2 lg:col-span-1">
+            <div class="w-11 h-11 rounded-full bg-[#F3E8DC] flex items-center justify-center text-[#A86745] mb-4">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+                <path d="M6 2v3M10 2v3M14 2v3"></path>
+              </svg>
+            </div>
+            <h3 class="font-serif text-[20px] font-medium text-[#3C2F27] leading-snug">Кофе-бар</h3>
+            <p class="mt-2 text-[12px] text-[#7A6A5F] leading-relaxed">
+              Свежемолотый эспрессо, овсяное молоко, листовой чай и вода для гостей
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ТАРИФЫ АРЕНДЫ -->
+    <section id="packages" class="bg-[#F7F1EA] py-16 sm:py-20">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-[600px] mx-auto mb-12">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#A86745] font-medium mb-2">Прозрачные условия</p>
+          <h2 class="font-serif text-[32px] sm:text-[40px] font-normal tracking-[0.04em] uppercase text-[#3C2F27]">
+            Тарифы аренды
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Тариф 1 -->
+          <div class="bg-[#FBF8F4] rounded-2xl border border-[#E2D5C7] p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-[23px] font-medium text-[#3C2F27]">Почасовая аренда</h3>
+              <p class="text-[12px] text-[#7A6A5F] mt-1">Для портретов, контента и экспресс-съёмок</p>
+              <ul class="mt-5 space-y-2.5 text-[13px] text-[#5B4D43]">
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>Аренда от 1 часа в любое время</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>Персональный PIN-код входа 24/7</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>Доступ к гримёрной за 30 минут</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>Весь винтажный реквизит зала</span></li>
+              </ul>
+            </div>
+            <button type="button" data-package-hours="2" class="mt-7 w-full py-2.5 px-4 rounded-full bg-[#BD7B58] hover:bg-[#A86745] text-white text-[13px] font-medium transition-colors tabular-nums">
+              от 2 800 ₽ / час
+            </button>
+          </div>
+
+          <!-- Тариф 2 -->
+          <div class="bg-[#FBF8F4] rounded-2xl border border-[#BD7B58]/60 p-6 flex flex-col justify-between shadow-[0_12px_32px_-22px_rgba(189,123,88,0.45)] relative">
+            <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-[#BD7B58] text-white text-[10px] uppercase tracking-[0.14em] font-medium">
+              Выбор фотографов
+            </span>
+            <div>
+              <h3 class="font-serif text-[23px] font-medium text-[#3C2F27]">Полдня · 4 часа</h3>
+              <p class="text-[12px] text-[#7A6A5F] mt-1">Для лукбуков, каталогов и командных съёмок</p>
+              <ul class="mt-5 space-y-2.5 text-[13px] text-[#5B4D43]">
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>Автоматическая скидка 10%</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>До 8 участников без доплаты</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>Отдельная зона отдыха и кофе-бар</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>Бесплатная парковка на 2 авто</span></li>
+              </ul>
+            </div>
+            <button type="button" data-package-hours="4" class="mt-7 w-full py-2.5 px-4 rounded-full bg-[#BD7B58] hover:bg-[#A86745] text-white text-[13px] font-medium transition-colors tabular-nums">
+              от 10 080 ₽ / 4 ч
+            </button>
+          </div>
+
+          <!-- Тариф 3 -->
+          <div class="bg-[#FBF8F4] rounded-2xl border border-[#E2D5C7] p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-[23px] font-medium text-[#3C2F27]">Полный день · 8 ч</h3>
+              <p class="text-[12px] text-[#7A6A5F] mt-1">Для рекламных кампаний и продакшена</p>
+              <ul class="mt-5 space-y-2.5 text-[13px] text-[#5B4D43]">
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>Автоматическая скидка 15%</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>Ранний заезд команды за 45 минут</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>Приоритетный подбор света и флагов</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>Закрывающие документы для юрлиц</span></li>
+              </ul>
+            </div>
+            <button type="button" data-package-hours="8" class="mt-7 w-full py-2.5 px-4 rounded-full bg-[#BD7B58] hover:bg-[#A86745] text-white text-[13px] font-medium transition-colors tabular-nums">
+              от 19 040 ₽ / 8 ч
+            </button>
+          </div>
+
+          <!-- Тариф 4 -->
+          <div class="bg-[#FBF8F4] rounded-2xl border border-[#E2D5C7] p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-[23px] font-medium text-[#3C2F27]">Клубный абонемент</h3>
+              <p class="text-[12px] text-[#7A6A5F] mt-1">Для постоянных фотографов и брендов</p>
+              <ul class="mt-5 space-y-2.5 text-[13px] text-[#5B4D43]">
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>16 часов съёмок в любых залах</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>Выгода до 22% от базовой ставки</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>Перенос неиспользованных часов</span></li>
+                <li class="flex items-start gap-2"><span class="text-[#BD7B58]">✓</span><span>Личный слот хранения реквизита</span></li>
+              </ul>
+            </div>
+            <button type="button" data-package-hours="4" data-package-note="Клубный абонемент" class="mt-7 w-full py-2.5 px-4 rounded-full bg-[#BD7B58] hover:bg-[#A86745] text-white text-[13px] font-medium transition-colors tabular-nums">
+              39 900 ₽ / мес
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЭКСТЕЙДЖ И ДЕТАЛИ -->
+    <section class="bg-[#EFE5DA] py-16 sm:py-20">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-[600px] mx-auto mb-10">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#A86745] font-medium mb-2">Жизнь пространства</p>
+          <h2 class="font-serif text-[32px] sm:text-[40px] font-normal tracking-[0.04em] uppercase text-[#3C2F27]">
+            Бэкстейдж и детали съёмок
+          </h2>
+        </div>
+
+        <div class="rounded-3xl overflow-hidden border border-[#DFD2C4] bg-[#FBF8F4] shadow-sm">
+          <div class="aspect-[12/5] w-full overflow-hidden bg-[#E5D7C8]">
+            <img
+              src="./img/bts-strip.webp"
+              alt="Бэкстейдж съёмки в солнечной фотостудии ATELIER STUDIO со световой стойкой"
+              class="w-full h-full object-cover object-center"
+            >
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#EAE0D5] px-6 py-5 text-center">
+            <div class="py-2 md:px-4">
+              <div class="font-serif text-[24px] text-[#3C2F27]">Вход 24/7 по PIN</div>
+              <p class="text-[12px] text-[#7A6A5F] mt-1">Код активируется за 15 минут до съёмки — никакого ожидания администратора</p>
+            </div>
+            <div class="py-2 md:px-4">
+              <div class="font-serif text-[24px] text-[#3C2F27]">Profoto &amp; Aputure</div>
+              <p class="text-[12px] text-[#7A6A5F] mt-1">Постоянный и импульсный свет, софтбоксы, флаги и отражатели всегда готовы</p>
+            </div>
+            <div class="py-2 md:px-4">
+              <div class="font-serif text-[24px] text-[#3C2F27]">Тишина и камерность</div>
+              <p class="text-[12px] text-[#7A6A5F] mt-1">Изолированные залы с шумопоглощением для записи чистого звука и интервью</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ОТЗЫВЫ ФОТОГРАФОВ -->
+    <section id="reviews" class="bg-[#F7F1EA] py-16 sm:py-20">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-[580px] mx-auto mb-12">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#A86745] font-medium mb-2">Впечатления команд</p>
+          <h2 class="font-serif text-[32px] sm:text-[40px] font-normal tracking-[0.04em] uppercase text-[#3C2F27]">
+            Отзывы фотографов
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <blockquote class="bg-[#FBF8F4] rounded-2xl border border-[#E2D5C7] p-7 flex flex-col justify-between">
+            <div>
+              <div class="font-serif text-[46px] leading-none text-[#BD7B58]/50 select-none">“</div>
+              <p class="mt-1 text-[14px] text-[#55473E] leading-relaxed">
+                Утренний свет в Солнечном зале просто невероятный — мы отсняли весь весенний лукбук за три часа почти без искусственного света. Вход по PIN-коду в 7 утра спас весь тайминг команды.
+              </p>
+            </div>
+            <footer class="mt-6 pt-4 border-t border-[#EAE0D5]">
+              <div class="text-[13px] font-semibold text-[#3C2F27]">Алина Соколова</div>
+              <div class="text-[12px] text-[#7A6A5F]">Фэшн-фотограф</div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-[#FBF8F4] rounded-2xl border border-[#E2D5C7] p-7 flex flex-col justify-between">
+            <div>
+              <div class="font-serif text-[46px] leading-none text-[#BD7B58]/50 select-none">“</div>
+              <p class="mt-1 text-[14px] text-[#55473E] leading-relaxed">
+                Зал с терракотовыми арками даёт готовый журнальный кадр с любого ракурса. Никакого визуального шума, продуманный реквизит и отличный отпариватель прямо в зале.
+              </p>
+            </div>
+            <footer class="mt-6 pt-4 border-t border-[#EAE0D5]">
+              <div class="text-[13px] font-semibold text-[#3C2F27]">Дмитрий Громов</div>
+              <div class="text-[12px] text-[#7A6A5F]">Арт-директор и продюсер</div>
+            </footer>
+          </blockquote>
+
+          <blockquote class="bg-[#FBF8F4] rounded-2xl border border-[#E2D5C7] p-7 flex flex-col justify-between">
+            <div>
+              <div class="font-serif text-[46px] leading-none text-[#BD7B58]/50 select-none">“</div>
+              <p class="mt-1 text-[14px] text-[#55473E] leading-relaxed">
+                Бронируем Светлую гостиную каждый месяц для съёмок нашего бренда керамики и текстиля. Очень удобно, что сразу видно свободные окна, стоимость света и приходит код от двери.
+              </p>
+            </div>
+            <footer class="mt-6 pt-4 border-t border-[#EAE0D5]">
+              <div class="text-[13px] font-semibold text-[#3C2F27]">Мария Волкова</div>
+              <div class="text-[12px] text-[#7A6A5F]">Основатель бренда дома</div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИНТЕРАКТИВНОЕ БРОНИРОВАНИЕ -->
+    <section id="booking" class="bg-[#EFE5DA] py-16 sm:py-20">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-[640px] mx-auto mb-11">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-[#A86745] font-medium mb-2">Онлайн-календарь 24/7</p>
+          <h2 class="font-serif text-[34px] sm:text-[42px] font-normal tracking-[0.04em] uppercase text-[#3C2F27]">
+            Выберите дату и время
+          </h2>
+          <p class="mt-2.5 text-[14px] text-[#7A6A5F]">
+            Моментальное подтверждение слота без двойных накладок и выпуск персонального 6-значного PIN-кода входа
+          </p>
+        </div>
+
+        <div class="bg-[#FBF8F4] rounded-3xl border border-[#DFD2C4] shadow-sm p-6 sm:p-8 lg:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <!-- ЛЕВАЯ КОЛОНКА: ПАРАМЕТРЫ -->
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <label class="block text-[11px] uppercase tracking-[0.18em] text-[#7A6A5F] font-semibold mb-2.5">
+                  1. Зал студии
+                </label>
+                <div id="hall-selector" class="grid grid-cols-1 gap-2.5">
+                  <button type="button" data-hall="sun" class="hall-pill text-left px-4 py-3 rounded-xl border transition-all flex items-center justify-between">
+                    <span>
+                      <span class="block text-[14px] font-semibold text-[#3C2F27]">Солнечный зал</span>
+                      <span class="block text-[12px] text-[#7A6A5F]">75 м² · Панорамные окна и зеркало</span>
+                    </span>
+                    <span class="text-[13px] font-semibold text-[#A86745] tabular-nums">2 800 ₽/ч</span>
+                  </button>
+                  <button type="button" data-hall="arch" class="hall-pill text-left px-4 py-3 rounded-xl border transition-all flex items-center justify-between">
+                    <span>
+                      <span class="block text-[14px] font-semibold text-[#3C2F27]">Зал с арками</span>
+                      <span class="block text-[12px] text-[#7A6A5F]">68 м² · Терракотовые арки и лён</span>
+                    </span>
+                    <span class="text-[13px] font-semibold text-[#A86745] tabular-nums">3 200 ₽/ч</span>
+                  </button>
+                  <button type="button" data-hall="living" class="hall-pill text-left px-4 py-3 rounded-xl border transition-all flex items-center justify-between">
+                    <span>
+                      <span class="block text-[14px] font-semibold text-[#3C2F27]">Светлая гостиная</span>
+                      <span class="block text-[12px] text-[#7A6A5F]">82 м² · Льняной диван и букле</span>
+                    </span>
+                    <span class="text-[13px] font-semibold text-[#A86745] tabular-nums">3 400 ₽/ч</span>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] uppercase tracking-[0.18em] text-[#7A6A5F] font-semibold mb-2.5">
+                  2. Длительность аренды
+                </label>
+                <div id="duration-selector" class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                  <button type="button" data-hours="1" class="dur-pill py-2.5 px-2 rounded-xl border text-[13px] font-medium transition-all">1 ч</button>
+                  <button type="button" data-hours="2" class="dur-pill py-2.5 px-2 rounded-xl border text-[13px] font-medium transition-all">2 ч</button>
+                  <button type="button" data-hours="3" class="dur-pill py-2.5 px-2 rounded-xl border text-[13px] font-medium transition-all">3 ч</button>
+                  <button type="button" data-hours="4" class="dur-pill py-2.5 px-2 rounded-xl border text-[13px] font-medium transition-all">4 ч <span class="block text-[10px] opacity-80">-10%</span></button>
+                  <button type="button" data-hours="8" class="dur-pill py-2.5 px-2 rounded-xl border text-[13px] font-medium transition-all">8 ч <span class="block text-[10px] opacity-80">-15%</span></button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] uppercase tracking-[0.18em] text-[#7A6A5F] font-semibold mb-2.5">
+                  3. Дополнительный свет и опции
+                </label>
+                <div class="space-y-2.5">
+                  <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F7F1EA] border border-[#E5D8CA] cursor-pointer hover:border-[#BD7B58]/60 transition-colors">
+                    <span class="flex items-center gap-3">
+                      <input type="checkbox" class="equip-check accent-[#BD7B58] w-4 h-4 rounded" value="profoto" data-label="Profoto D2 (2 стойки)" data-price="1200" checked>
+                      <span class="text-[13px] font-medium text-[#3C2F27]">Profoto D2 · 2 импульсные стойки</span>
+                    </span>
+                    <span class="text-[12px] font-semibold text-[#7A6A5F] tabular-nums">+1 200 ₽</span>
+                  </label>
+                  <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F7F1EA] border border-[#E5D8CA] cursor-pointer hover:border-[#BD7B58]/60 transition-colors">
+                    <span class="flex items-center gap-3">
+                      <input type="checkbox" class="equip-check accent-[#BD7B58] w-4 h-4 rounded" value="aputure" data-label="Aputure 600D Pro" data-price="1500">
+                      <span class="text-[13px] font-medium text-[#3C2F27]">Aputure 600D Pro + большой октобокс</span>
+                    </span>
+                    <span class="text-[12px] font-semibold text-[#7A6A5F] tabular-nums">+1 500 ₽</span>
+                  </label>
+                  <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#F7F1EA] border border-[#E5D8CA] cursor-pointer hover:border-[#BD7B58]/60 transition-colors">
+                    <span class="flex items-center gap-3">
+                      <input type="checkbox" class="equip-check accent-[#BD7B58] w-4 h-4 rounded" value="haze" data-label="Хейзер и цветные фильтры" data-price="900">
+                      <span class="text-[13px] font-medium text-[#3C2F27]">Хейзер и набор тёплых фильтров</span>
+                    </span>
+                    <span class="text-[12px] font-semibold text-[#7A6A5F] tabular-nums">+900 ₽</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- ИТОГ -->
+              <div class="rounded-2xl bg-[#F7F1EA] border border-[#E2D5C7] p-5 space-y-2.5">
+                <div class="flex items-center justify-between text-[13px] text-[#7A6A5F]">
+                  <span id="summary-hall-line">Солнечный зал · 2 ч</span>
+                  <span id="summary-base-price" class="tabular-nums">5 600 ₽</span>
+                </div>
+                <div id="summary-discount-row" class="hidden flex items-center justify-between text-[13px] text-[#A86745]">
+                  <span>Скидка по тарифу</span>
+                  <span id="summary-discount-price" class="tabular-nums">-0 ₽</span>
+                </div>
+                <div class="flex items-center justify-between text-[13px] text-[#7A6A5F]">
+                  <span>Доп. оборудование</span>
+                  <span id="summary-equip-price" class="tabular-nums">1 200 ₽</span>
+                </div>
+                <div class="pt-3 border-t border-[#E2D5C7] flex items-baseline justify-between">
+                  <span class="text-[14px] font-semibold text-[#3C2F27]">Итого к оплате</span>
+                  <span id="summary-total-price" class="font-serif text-[30px] font-semibold text-[#3C2F27] tabular-nums">6 800 ₽</span>
+                </div>
+              </div>
+
+              <button id="book-submit-btn" type="button" class="w-full py-3.5 px-6 rounded-full bg-[#BD7B58] hover:bg-[#A86745] text-white text-[14px] font-semibold tracking-wide transition-all shadow-sm hover:-translate-y-0.5 cursor-pointer">
+                Забронировать и получить PIN-код
+              </button>
+
+              <!-- СООБЩЕНИЕ О КОНФЛИКТЕ ИЛИ УСПЕХЕ -->
+              <div id="booking-feedback" class="hidden rounded-2xl p-4 text-[13px] leading-relaxed"></div>
+            </div>
+
+            <!-- ПРАВАЯ КОЛОНКА: КАЛЕНДАРЬ И СЛОТЫ -->
+            <div class="lg:col-span-7 space-y-6">
+              <!-- Календарь дат -->
+              <div class="rounded-2xl bg-[#F7F1EA] border border-[#E5D8CA] p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <div class="text-[11px] uppercase tracking-[0.18em] text-[#A86745] font-semibold">4. Дата съёмки</div>
+                    <div id="calendar-month-label" class="font-serif text-[24px] text-[#3C2F27] mt-0.5">Декабрь 2026</div>
+                  </div>
+                  <div class="flex items-center gap-2 text-[11px] text-[#7A6A5F]">
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#BD7B58]"></span>Выбрано</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#D8C7B6]"></span>Есть занятые</span>
+                  </div>
+                </div>
+                <div id="calendar-days" class="grid grid-cols-7 gap-1 sm:gap-2"></div>
+              </div>
+
+              <!-- Слоты времени -->
+              <div class="rounded-2xl bg-[#F7F1EA] border border-[#E5D8CA] p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                  <div>
+                    <div class="text-[11px] uppercase tracking-[0.18em] text-[#A86745] font-semibold">5. Время начала</div>
+                    <div id="selected-window-label" class="text-[14px] font-semibold text-[#3C2F27] mt-0.5 tabular-nums">
+                      11:00 – 13:00 (2 часа)
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 text-[11px] text-[#7A6A5F]">
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#FBF8F4] border border-[#D8C8B8]"></span>Свободно</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#BD7B58]"></span>Ваше окно</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#E4D8CC]"></span>Занято</span>
+                  </div>
+                </div>
+
+                <div id="slots-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5"></div>
+
+                <p class="mt-4 text-[12px] text-[#7A6A5F]">
+                  Если выбранный интервал затрагивает уже занятый час, система автоматически защитит слот от двойного бронирования и предложит свободное окно.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- АКТИВНЫЕ БРОНИ И PIN-КОДЫ -->
+          <div class="mt-10 pt-8 border-t border-[#E5D8CA]">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.2em] text-[#A86745] font-semibold">Круглосуточный доступ</span>
+                <h3 class="font-serif text-[28px] text-[#3C2F27] leading-tight">
+                  Ваши активные брони и PIN-коды входа
+                </h3>
+              </div>
+              <span id="bookings-count-badge" class="px-3.5 py-1.5 rounded-full bg-[#EFE5DA] text-[12px] font-medium text-[#5E4F45] tabular-nums">
+                2 активные брони
+              </span>
+            </div>
+
+            <div id="bookings-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ТЕРРАКОТОВЫЙ ФУТЕР -->
+  <footer class="bg-[#B97755] text-[#FAF4EE]">
+    <div class="max-w-[1160px] mx-auto px-5 sm:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        <!-- Бренд и контакты -->
+        <div class="md:col-span-4 space-y-3">
+          <div class="font-serif text-[24px] tracking-[0.18em] uppercase text-white">ATELIER STUDIO</div>
+          <p class="text-[13px] text-[#FAF4EE]/85 leading-relaxed">
+            Москва, ул. Большая Новодмитровская, 36, стр. 2<br>
+            Дизайн-завод · Вход со двора, 3 этаж
+          </p>
+          <div class="pt-1 space-y-1 text-[13px] text-[#FAF4EE]/95">
+            <div>+7 (495) 824-18-40</div>
+            <div>hello@atelier-studio.ru</div>
+            <div class="text-[12px] text-[#FAF4EE]/75">Открыто круглосуточно · Вход по PIN 24/7</div>
+          </div>
+        </div>
+
+        <!-- Стилизованная мини-карта -->
+        <div class="md:col-span-4">
+          <div class="rounded-2xl overflow-hidden bg-[#EFE5DA] border border-white/25 p-3 shadow-sm">
+            <svg viewBox="0 0 320 140" class="w-full h-[120px] rounded-xl bg-[#F5EDE4]" role="img" aria-label="Схема проезда к ATELIER STUDIO">
+              <rect width="320" height="140" fill="#F4ECE2"></rect>
+              <path d="M0 32 L320 52 M0 96 L320 84 M92 0 L108 140 M228 0 L214 140" stroke="#DFD0BF" stroke-width="8" fill="none"></path>
+              <path d="M0 32 L320 52 M92 0 L108 140" stroke="#FAF6F0" stroke-width="3" fill="none"></path>
+              <rect x="116" y="46" width="84" height="32" rx="6" fill="#E8D8C6"></rect>
+              <circle cx="158" cy="62" r="14" fill="#BD7B58" fill-opacity="0.22"></circle>
+              <circle cx="158" cy="62" r="6" fill="#A86745"></circle>
+              <text x="158" y="102" text-anchor="middle" font-size="10" font-family="Manrope, sans-serif" fill="#5E4F45" font-weight="600">м. Дмитровская · 6 мин пешком</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Навигация -->
+        <div class="md:col-span-2 space-y-2 text-[13px]">
+          <div class="text-[11px] uppercase tracking-[0.18em] text-[#FAF4EE]/70 font-semibold mb-3">Навигация</div>
+          <a href="#rooms" class="block text-[#FAF4EE]/90 hover:text-white transition-colors">Залы студии</a>
+          <a href="#amenities" class="block text-[#FAF4EE]/90 hover:text-white transition-colors">Оборудование</a>
+          <a href="#packages" class="block text-[#FAF4EE]/90 hover:text-white transition-colors">Тарифы</a>
+          <a href="#booking" class="block text-[#FAF4EE]/90 hover:text-white transition-colors">Календарь</a>
+        </div>
+
+        <!-- Портфолио -->
+        <div class="md:col-span-2 space-y-3 text-[13px]">
+          <div class="text-[11px] uppercase tracking-[0.18em] text-[#FAF4EE]/70 font-semibold">Демо-проект</div>
+          <p class="text-[12px] text-[#FAF4EE]/80 leading-relaxed">
+            Интерактивное бронирование с контролем пересечений и выдачей PIN-кода.
+          </p>
+          <a href="/portfolio/" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-[12px] font-medium transition-colors">
+            ← В портфолио
+          </a>
+        </div>
       </div>
 
-      <!-- Compact Glass Booking Strip -->
-      <div class="bg-[#FAF8F5]/95 backdrop-blur-xl rounded-2xl p-3 border border-white/60 shadow-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center text-xs">
-        <div class="px-2.5">
-          <label class="block text-[10px] uppercase tracking-wider text-[#6B6760]">Зал</label>
-          <select id="h-hall" class="w-full bg-transparent font-semibold text-[#161514] focus:outline-none mt-0.5">
-            <option value="Loft A · Циклорама|2800">Loft A · Циклорама (2 800 ₽/ч)</option>
-            <option value="Hall B · Арочные окна|3400">Hall B · Арочные окна (3 400 ₽/ч)</option>
-            <option value="Dark C · Кинозал|3100">Dark C · Кинозал (3 100 ₽/ч)</option>
-          </select>
-        </div>
-        <div class="px-2.5 sm:border-l border-[#161514]/12">
-          <label class="block text-[10px] uppercase tracking-wider text-[#6B6760]">Время</label>
-          <select id="h-slot" class="w-full bg-transparent font-semibold text-[#161514] focus:outline-none mt-0.5">
-            <option value="10:00">10:00 — утро</option>
-            <option value="13:00">13:00 — прямой свет</option>
-            <option value="17:00">17:00 — вечер</option>
-          </select>
-        </div>
-        <div class="px-2.5 lg:border-l border-[#161514]/12">
-          <label class="block text-[10px] uppercase tracking-wider text-[#6B6760]">Длительность</label>
-          <select id="h-hours" class="w-full bg-transparent font-semibold text-[#161514] focus:outline-none mt-0.5">
-            <option value="2">2 часа</option>
-            <option value="3" selected>3 часа</option>
-            <option value="5">5 часов</option>
-          </select>
-        </div>
-        <div class="px-2.5 lg:border-l border-[#161514]/12">
-          <label class="block text-[10px] uppercase tracking-wider text-[#6B6760]">Свет Aputure 600D</label>
-          <label class="inline-flex items-center gap-1.5 font-semibold text-[#161514] mt-0.5 cursor-pointer">
-            <input id="h-light" type="checkbox" checked class="accent-[#B8683E]"> Добавить (+1 500 ₽)
-          </label>
-        </div>
-        <button id="h-book-btn" type="button" class="w-full py-3.5 px-4 rounded-xl bg-[#161514] hover:bg-[#B8683E] text-white font-semibold tracking-wide transition-colors cursor-pointer">
-          Забронировать · <span id="h-price">9 900 ₽</span>
-        </button>
+      <div class="mt-10 pt-6 border-t border-white/20 flex flex-wrap items-center justify-between gap-4 text-[12px] text-[#FAF4EE]/80">
+        <span>© 2026 ATELIER STUDIO · Фотостудия естественного света в Москве</span>
+        <a href="/portfolio/" class="underline underline-offset-4 hover:text-white transition-colors">
+          ← В портфолио Данила Буторова
+        </a>
       </div>
-    </div>
-  </section>
-
-  <!-- Ваши брони и условия аренды -->
-  <section id="booking-engine" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-    <div class="lg:col-span-7 bg-white rounded-2xl border border-[#161514]/10 p-6 sm:p-8 shadow-sm flex flex-col gap-5">
-      <div class="flex items-center justify-between border-b border-[#161514]/10 pb-4">
-        <div>
-          <span class="text-[11px] uppercase tracking-[0.16em] text-[#B8683E]">Круглосуточный доступ</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#161514] mt-1">Ваши брони и PIN-коды входа</h2>
-        </div>
-        <span id="bk-alert" class="hidden text-xs font-medium px-3 py-1 rounded-full bg-rose-100 text-rose-700">Это время уже занято</span>
-      </div>
-      <div id="bk-list" class="space-y-3 text-xs"></div>
-    </div>
-
-    <div id="studio-included" class="lg:col-span-5 bg-[#161514] text-[#EAE5DD] rounded-2xl p-6 sm:p-8 flex flex-col gap-5">
-      <div>
-        <span class="text-[11px] uppercase tracking-[0.16em] text-[#E09B72]">Включено в стоимость</span>
-        <h3 class="font-display text-2xl font-bold text-white mt-1">Что входит в аренду зала</h3>
-      </div>
-      <ul class="space-y-3.5 text-sm text-[#CFC8BE] leading-relaxed">
-        <li class="flex items-start gap-3">
-          <span class="text-[#E09B72] font-mono mt-0.5">01</span>
-          <span>Угловая белая циклорама 6×5 м, блэкаут-шторы на всех окнах и мобильные флаги.</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="text-[#E09B72] font-mono mt-0.5">02</span>
-          <span>Две импульсные стойки Profoto D2, отпариватель, рейл и просторная гримёрная зона.</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="text-[#E09B72] font-mono mt-0.5">03</span>
-          <span>Автоматический PIN-код приходит в SMS и Telegram за час до съёмки — вход без администратора 24/7.</span>
-        </li>
-      </ul>
-      <div class="pt-4 border-t border-white/10 text-xs text-[#9C958B]">
-        Москва, ул. Большая Новодмитровская, 36 · Бесплатная парковка для съёмочной группы
-      </div>
-    </div>
-  </section>
-
-  <footer class="border-t border-[#161514]/10 py-8">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs text-[#6B6760]">
-      <span>© 2026 ATELIER · Фотостудия естественного света в Москве</span>
-      <a href="/portfolio/" class="text-[#161514] underline underline-offset-4">← В портфолио Данила Буторова</a>
     </div>
   </footer>
 
   <script>
-    const bookings = [
-      { id: 504, hall: "Hall B · Арочные окна", slot: "13:00", hours: 2, total: 8300, pin: "492-814" },
-      { id: 503, hall: "Loft A · Циклорама", slot: "17:00", hours: 3, total: 9900, pin: "718-305" }
-    ];
+    (function () {
+      const HALLS = {
+        sun: { id: 'sun', name: 'Солнечный зал', rate: 2800, area: '75 м²' },
+        arch: { id: 'arch', name: 'Зал с арками', rate: 3200, area: '68 м²' },
+        living: { id: 'living', name: 'Светлая гостиная', rate: 3400, area: '82 м²' }
+      };
 
-    function calcPrice() {
-      const [, rate] = document.getElementById("h-hall").value.split("|");
-      const hours = Number(document.getElementById("h-hours").value);
-      const light = document.getElementById("h-light").checked ? 1500 : 0;
-      const total = Number(rate) * hours + light;
-      document.getElementById("h-price").textContent = total.toLocaleString("ru-RU") + " ₽";
-      return total;
-    }
+      const OPEN_HOUR = 9;
+      const CLOSE_HOUR = 21; // Последний доступный час начала (до 22:00)
+      const WEEKDAYS = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+      const MONTHS_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+      const MONTHS_NOM = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
 
-    function renderBookings() {
-      document.getElementById("bk-list").innerHTML = bookings.map(b => `
-        <div class="p-4 rounded-xl bg-[#FAF8F5] border border-[#161514]/10 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="font-semibold text-sm text-[#161514]">${b.hall}</div>
-            <div class="font-mono text-[11px] text-[#6B6760] mt-0.5">Слот ${b.slot} · ${b.hours} ч · Бронь #${b.id}</div>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="px-3 py-1.5 rounded-lg bg-[#161514] text-[#E9C3A8] font-mono font-bold text-xs">PIN: ${b.pin}</div>
-            <span class="font-mono font-bold text-[#161514]">${b.total.toLocaleString("ru-RU")} ₽</span>
-          </div>
-        </div>
-      `).join("");
-    }
+      // Генерируем 14 ближайших дат начиная с завтрашнего дня (базовая дата для стабильного календаря)
+      const baseDate = new Date();
+      baseDate.setHours(0, 0, 0, 0);
+      baseDate.setDate(baseDate.getDate() + 1);
 
-    ["h-hall", "h-hours", "h-light"].forEach(id => document.getElementById(id).onchange = calcPrice);
-    document.getElementById("h-book-btn").onclick = () => {
-      const [hall] = document.getElementById("h-hall").value.split("|");
-      const slot = document.getElementById("h-slot").value;
-      const hours = Number(document.getElementById("h-hours").value);
-      const alertEl = document.getElementById("bk-alert");
+      const calendarDates = Array.from({ length: 14 }, (_, idx) => {
+        const d = new Date(baseDate);
+        d.setDate(baseDate.getDate() + idx);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        return {
+          key,
+          day: d.getDate(),
+          weekday: WEEKDAYS[d.getDay()],
+          monthGen: MONTHS_GEN[d.getMonth()],
+          monthNom: MONTHS_NOM[d.getMonth()],
+          year: d.getFullYear(),
+          label: `${d.getDate()} ${MONTHS_GEN[d.getMonth()]}`
+        };
+      });
 
-      if (bookings.some(b => b.hall === hall && b.slot === slot)) {
-        alertEl.classList.remove("hidden");
-        document.getElementById("booking-engine").scrollIntoView({ behavior: "smooth" });
-        return;
+      let nextBookingId = 605;
+      const bookings = [
+        {
+          id: 604,
+          hallId: 'sun',
+          hallName: HALLS.sun.name,
+          dateKey: calendarDates[0].key,
+          dateLabel: calendarDates[0].label,
+          startHour: 13,
+          hours: 2,
+          equipment: ['Profoto D2 (2 стойки)'],
+          total: 6800,
+          pin: '492-814'
+        },
+        {
+          id: 603,
+          hallId: 'arch',
+          hallName: HALLS.arch.name,
+          dateKey: calendarDates[0].key,
+          dateLabel: calendarDates[0].label,
+          startHour: 16,
+          hours: 3,
+          equipment: ['Aputure 600D Pro'],
+          total: 11100,
+          pin: '718-305'
+        }
+      ];
+
+      // Предзанятые слоты других фотографов (для наглядной защиты календаря)
+      const externalBusy = [
+        { hallId: 'sun', dateKey: calendarDates[0].key, startHour: 10, hours: 1 },
+        { hallId: 'living', dateKey: calendarDates[0].key, startHour: 12, hours: 2 },
+        { hallId: 'arch', dateKey: calendarDates[1].key, startHour: 11, hours: 2 }
+      ];
+
+      const state = {
+        hallId: 'sun',
+        dateKey: calendarDates[0].key,
+        startHour: 11,
+        hours: 2
+      };
+
+      function getBusyHoursFor(hallId, dateKey) {
+        const busy = new Set();
+        const all = [
+          ...bookings.filter(b => b.hallId === hallId && b.dateKey === dateKey),
+          ...externalBusy.filter(b => b.hallId === hallId && b.dateKey === dateKey)
+        ];
+        all.forEach(item => {
+          for (let h = item.startHour; h < item.startHour + item.hours; h++) {
+            busy.add(h);
+          }
+        });
+        return busy;
       }
-      alertEl.classList.add("hidden");
-      const pin = `${Math.floor(100 + Math.random() * 899)}-${Math.floor(100 + Math.random() * 899)}`;
-      bookings.unshift({ id: bookings[0].id + 1, hall, slot, hours, total: calcPrice(), pin });
-      renderBookings();
-      document.getElementById("booking-engine").scrollIntoView({ behavior: "smooth" });
-    };
 
-    calcPrice();
-    renderBookings();
+      function hasRangeConflict(hallId, dateKey, startHour, hours) {
+        const busy = getBusyHoursFor(hallId, dateKey);
+        if (startHour + hours > CLOSE_HOUR + 1) return true;
+        for (let h = startHour; h < startHour + hours; h++) {
+          if (busy.has(h)) return true;
+        }
+        return false;
+      }
+
+      function getSelectedEquipment() {
+        return Array.from(document.querySelectorAll('.equip-check:checked')).map(el => ({
+          label: el.dataset.label,
+          price: Number(el.dataset.price)
+        }));
+      }
+
+      function calcPricing() {
+        const hall = HALLS[state.hallId];
+        const base = hall.rate * state.hours;
+        let discountRate = 0;
+        if (state.hours >= 8) discountRate = 0.15;
+        else if (state.hours >= 4) discountRate = 0.10;
+        const discount = Math.round(base * discountRate);
+        const equipList = getSelectedEquipment();
+        const equipSum = equipList.reduce((acc, item) => acc + item.price, 0);
+        const total = base - discount + equipSum;
+        return { hall, base, discount, discountRate, equipList, equipSum, total };
+      }
+
+      function formatRub(val) {
+        return val.toLocaleString('ru-RU') + ' ₽';
+      }
+
+      function showFeedback(type, html) {
+        const box = document.getElementById('booking-feedback');
+        box.classList.remove('hidden', 'bg-[#FDECE8]', 'border', 'border-[#E7B6A8]', 'text-[#8C3B28]', 'bg-[#EEF5EE]', 'border-[#BBD5BC]', 'text-[#2D5A34]');
+        if (type === 'error') {
+          box.classList.add('bg-[#FDECE8]', 'border', 'border-[#E7B6A8]', 'text-[#8C3B28]');
+        } else {
+          box.classList.add('bg-[#EEF5EE]', 'border', 'border-[#BBD5BC]', 'text-[#2D5A34]');
+        }
+        box.innerHTML = html;
+      }
+
+      function clearFeedback() {
+        document.getElementById('booking-feedback').classList.add('hidden');
+      }
+
+      function renderRoomCards() {
+        document.querySelectorAll('[data-room-card]').forEach(card => {
+          card.classList.toggle('is-selected', card.dataset.roomCard === state.hallId);
+        });
+      }
+
+      function renderHallPills() {
+        document.querySelectorAll('.hall-pill').forEach(btn => {
+          const active = btn.dataset.hall === state.hallId;
+          btn.className = active
+            ? 'hall-pill text-left px-4 py-3 rounded-xl border-2 border-[#BD7B58] bg-[#F7F1EA] transition-all flex items-center justify-between cursor-pointer'
+            : 'hall-pill text-left px-4 py-3 rounded-xl border border-[#E2D5C7] bg-[#FBF8F4] hover:border-[#BD7B58]/60 transition-all flex items-center justify-between cursor-pointer';
+        });
+      }
+
+      function renderDurationPills() {
+        document.querySelectorAll('.dur-pill').forEach(btn => {
+          const active = Number(btn.dataset.hours) === state.hours;
+          btn.className = active
+            ? 'dur-pill py-2.5 px-2 rounded-xl border border-[#BD7B58] bg-[#BD7B58] text-white text-[13px] font-semibold transition-all cursor-pointer leading-tight'
+            : 'dur-pill py-2.5 px-2 rounded-xl border border-[#E2D5C7] bg-[#FBF8F4] text-[#3C2F27] hover:border-[#BD7B58]/60 text-[13px] font-medium transition-all cursor-pointer leading-tight';
+        });
+      }
+
+      function renderCalendar() {
+        const selectedDateObj = calendarDates.find(d => d.key === state.dateKey) || calendarDates[0];
+        document.getElementById('calendar-month-label').textContent = `${selectedDateObj.monthNom} ${selectedDateObj.year}`;
+
+        const container = document.getElementById('calendar-days');
+        container.innerHTML = calendarDates.map(d => {
+          const isSelected = d.key === state.dateKey;
+          const busyCount = getBusyHoursFor(state.hallId, d.key).size;
+          const cls = isSelected
+            ? 'bg-[#BD7B58] text-white border-[#BD7B58] shadow-sm'
+            : 'bg-[#FBF8F4] text-[#3C2F27] border-[#E2D5C7] hover:border-[#BD7B58]/60';
+          return `
+            <button type="button" data-date-key="${d.key}" class="cal-day min-w-0 py-2 sm:py-2.5 px-0.5 sm:px-1 rounded-xl border text-center transition-all cursor-pointer flex flex-col items-center gap-0.5 ${cls}">
+              <span class="text-[10px] uppercase tracking-wider ${isSelected ? 'text-white/85' : 'text-[#7A6A5F]'}">${d.weekday}</span>
+              <span class="text-[15px] font-semibold tabular-nums">${d.day}</span>
+              <span class="w-1.5 h-1.5 rounded-full ${busyCount > 0 ? (isSelected ? 'bg-white' : 'bg-[#C99B7F]') : 'bg-transparent'}"></span>
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.cal-day').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.dateKey = btn.dataset.dateKey;
+            clearFeedback();
+            renderAll();
+          });
+        });
+      }
+
+      function renderSlots() {
+        const busy = getBusyHoursFor(state.hallId, state.dateKey);
+        const grid = document.getElementById('slots-grid');
+        const endHour = Math.min(state.startHour + state.hours, CLOSE_HOUR + 1);
+        const conflict = hasRangeConflict(state.hallId, state.dateKey, state.startHour, state.hours);
+
+        document.getElementById('selected-window-label').textContent =
+          `${String(state.startHour).padStart(2, '0')}:00 – ${String(endHour).padStart(2, '0')}:00 (${state.hours} ч)` +
+          (conflict ? ' · Есть пересечение' : '');
+
+        const items = [];
+        for (let h = OPEN_HOUR; h <= CLOSE_HOUR; h++) {
+          const isBusy = busy.has(h);
+          const inSelection = h >= state.startHour && h < state.startHour + state.hours;
+          let cls = 'bg-[#FBF8F4] text-[#3C2F27] border-[#E2D5C7] hover:border-[#BD7B58] cursor-pointer';
+          let sub = 'Свободно';
+
+          if (isBusy) {
+            cls = 'bg-[#E7DDD2] text-[#9A8B7E] border-[#DDD0C2] line-through cursor-not-allowed';
+            sub = 'Занято';
+          } else if (inSelection) {
+            cls = 'bg-[#BD7B58] text-white border-[#BD7B58] shadow-sm cursor-pointer';
+            sub = h === state.startHour ? 'Старт' : 'Выбрано';
+          }
+
+          items.push(`
+            <button type="button" data-slot-hour="${h}" data-busy="${isBusy ? '1' : '0'}" class="slot-btn py-2.5 px-2 rounded-xl border text-center transition-all ${cls}">
+              <span class="block text-[14px] font-semibold tabular-nums">${String(h).padStart(2, '0')}:00</span>
+              <span class="block text-[10px] mt-0.5 ${inSelection && !isBusy ? 'text-white/85' : 'opacity-75'}">${sub}</span>
+            </button>
+          `);
+        }
+
+        grid.innerHTML = items.join('');
+        grid.querySelectorAll('.slot-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const hour = Number(btn.dataset.slotHour);
+            if (btn.dataset.busy === '1') {
+              showFeedback(
+                'error',
+                `<strong>Слот ${String(hour).padStart(2, '0')}:00 уже занят.</strong> Двойное бронирование заблокировано — выберите свободное светлое окно в календаре.`
+              );
+              return;
+            }
+            state.startHour = hour;
+            clearFeedback();
+            renderSlots();
+            renderSummary();
+          });
+        });
+      }
+
+      function renderSummary() {
+        const p = calcPricing();
+        document.getElementById('summary-hall-line').textContent = `${p.hall.name} · ${state.hours} ч`;
+        document.getElementById('summary-base-price').textContent = formatRub(p.base);
+        const discRow = document.getElementById('summary-discount-row');
+        if (p.discount > 0) {
+          discRow.classList.remove('hidden');
+          document.getElementById('summary-discount-price').textContent = `−${formatRub(p.discount)} (${Math.round(p.discountRate * 100)}%)`;
+        } else {
+          discRow.classList.add('hidden');
+        }
+        document.getElementById('summary-equip-price').textContent = formatRub(p.equipSum);
+        document.getElementById('summary-total-price').textContent = formatRub(p.total);
+      }
+
+      function renderBookings() {
+        const list = document.getElementById('bookings-list');
+        const count = bookings.length;
+        const word = count === 1 ? 'активная бронь' : (count >= 2 && count <= 4 ? 'активные брони' : 'активных броней');
+        document.getElementById('bookings-count-badge').textContent = `${count} ${word}`;
+
+        if (!count) {
+          list.innerHTML = `<div class="md:col-span-2 p-6 rounded-2xl bg-[#F7F1EA] border border-[#E5D8CA] text-center text-[13px] text-[#7A6A5F]">Пока нет активных броней — выберите свободное окно выше.</div>`;
+          return;
+        }
+
+        list.innerHTML = bookings.map(b => {
+          const endHour = b.startHour + b.hours;
+          const equipText = b.equipment.length ? b.equipment.join(', ') : 'Базовый свет';
+          return `
+            <div class="p-5 rounded-2xl bg-[#F7F1EA] border border-[#E2D5C7] flex flex-col justify-between gap-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="text-[11px] uppercase tracking-[0.16em] text-[#A86745] font-semibold">Бронь #${b.id} · ${b.dateLabel}</div>
+                  <div class="font-serif text-[23px] text-[#3C2F27] leading-snug mt-0.5">${b.hallName}</div>
+                  <div class="text-[12px] text-[#7A6A5F] mt-1 tabular-nums">
+                    ${String(b.startHour).padStart(2, '0')}:00 – ${String(endHour).padStart(2, '0')}:00 (${b.hours} ч) · ${equipText}
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-[15px] font-semibold text-[#3C2F27] tabular-nums">${formatRub(b.total)}</div>
+                  <button type="button" data-cancel-id="${b.id}" class="cancel-bk-btn mt-1 text-[11px] text-[#9B5B45] hover:underline cursor-pointer">
+                    Отменить
+                  </button>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-[#E5D8CA] flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] text-[#7A6A5F]">Вход 24/7 за 15 мин до начала:</span>
+                <div class="flex items-center gap-2">
+                  <span class="px-3.5 py-1.5 rounded-full bg-[#3C2F27] text-[#F7ECE0] text-[12px] font-semibold tracking-[0.12em] tabular-nums">
+                    PIN: ${b.pin}
+                  </span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('.cancel-bk-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.dataset.cancelId);
+            const idx = bookings.findIndex(b => b.id === id);
+            if (idx !== -1) {
+              bookings.splice(idx, 1);
+              clearFeedback();
+              renderAll();
+            }
+          });
+        });
+      }
+
+      function renderAll() {
+        renderRoomCards();
+        renderHallPills();
+        renderDurationPills();
+        renderCalendar();
+        renderSlots();
+        renderSummary();
+        renderBookings();
+      }
+
+      // Привязка карточек залов
+      document.querySelectorAll('[data-room-card]').forEach(card => {
+        const selectRoom = () => {
+          state.hallId = card.dataset.roomCard;
+          clearFeedback();
+          renderAll();
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        };
+        card.addEventListener('click', selectRoom);
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectRoom();
+          }
+        });
+      });
+
+      // Кнопки залов в калькуляторе
+      document.querySelectorAll('.hall-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.hallId = btn.dataset.hall;
+          clearFeedback();
+          renderAll();
+        });
+      });
+
+      // Кнопки длительности
+      document.querySelectorAll('.dur-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.hours = Number(btn.dataset.hours);
+          clearFeedback();
+          renderSlots();
+          renderSummary();
+          renderDurationPills();
+        });
+      });
+
+      // Кнопки тарифов
+      document.querySelectorAll('[data-package-hours]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.hours = Number(btn.dataset.packageHours);
+          clearFeedback();
+          renderAll();
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Чекбоксы оборудования
+      document.querySelectorAll('.equip-check').forEach(chk => {
+        chk.addEventListener('change', renderSummary);
+      });
+
+      // Оформление брони
+      document.getElementById('book-submit-btn').addEventListener('click', () => {
+        if (state.startHour + state.hours > CLOSE_HOUR + 1) {
+          showFeedback(
+            'error',
+            `<strong>Выбранная длительность (${state.hours} ч) выходит за пределы времени работы студии (до 22:00).</strong> Выберите более ранний час начала или уменьшите длительность.`
+          );
+          return;
+        }
+
+        if (hasRangeConflict(state.hallId, state.dateKey, state.startHour, state.hours)) {
+          showFeedback(
+            'error',
+            `<strong>Выбранный интервал пересекается с уже занятым слотом.</strong> Защита календаря предотвратила накладку — пожалуйста, выберите свободные часы.`
+          );
+          return;
+        }
+
+        const p = calcPricing();
+        const dateObj = calendarDates.find(d => d.key === state.dateKey) || calendarDates[0];
+        const pin = `${Math.floor(100 + Math.random() * 899)}-${Math.floor(100 + Math.random() * 899)}`;
+        const newBooking = {
+          id: nextBookingId++,
+          hallId: state.hallId,
+          hallName: p.hall.name,
+          dateKey: state.dateKey,
+          dateLabel: dateObj.label,
+          startHour: state.startHour,
+          hours: state.hours,
+          equipment: p.equipList.map(e => e.label),
+          total: p.total,
+          pin
+        };
+        bookings.unshift(newBooking);
+
+        showFeedback(
+          'success',
+          `<strong>Бронь #${newBooking.id} подтверждена!</strong> ${p.hall.name}, ${dateObj.label}, ${String(state.startHour).padStart(2, '0')}:00–${String(state.startHour + state.hours).padStart(2, '0')}:00. Ваш персональный код входа 24/7: <strong class="tabular-nums">PIN ${pin}</strong>.`
+        );
+        renderAll();
+      });
+
+      renderAll();
+    })();
   </script>
 </body>
 </html>
