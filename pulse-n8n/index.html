@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PULSE EVENTS — Автоматизация конференций · n8n + Webhooks + QR-билеты</title>
+  <title>PULSE 26 — Главный форум о продукте и технологиях · Москва</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -21,9 +21,9 @@
     <header class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between text-white">
       <span class="font-display text-lg font-extrabold tracking-[0.2em] uppercase">PULSE <span class="text-[#FF5A26]">26</span></span>
       <nav class="hidden md:flex items-center gap-9 text-xs text-white/80">
-        <a href="#register-pass" class="hover:text-white transition-colors">Программа</a>
-        <a href="#register-pass" class="hover:text-white transition-colors">Спикеры</a>
-        <a href="#n8n-flow" class="hover:text-white transition-colors">Билеты и QR-пропуск</a>
+        <a href="#forum-program" class="hover:text-white transition-colors">Программа</a>
+        <a href="#forum-program" class="hover:text-white transition-colors">Спикеры</a>
+        <a href="#register-pass" class="hover:text-white transition-colors">Билеты и QR-пропуск</a>
       </nav>
       <div class="flex items-center gap-4">
         <a href="/portfolio/" class="text-[11px] text-white/55 hover:text-white transition-colors">← Портфолио</a>
@@ -55,19 +55,19 @@
     </div>
   </section>
 
-  <!-- Live Registration & n8n QR Ticket Section Below Fold -->
-  <section id="register-pass" class="max-w-[1360px] mx-auto px-6 lg:px-12 pt-14 pb-4">
+  <!-- Онлайн-регистрация и персональный QR-билет -->
+  <section id="register-pass" class="max-w-[1360px] mx-auto px-6 lg:px-12 pt-14 pb-6">
     <div class="bg-[#141722] border border-white/15 rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-5 flex flex-col gap-3">
-        <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[#FF5A26]">Онлайн-регистрация · n8n + HMAC QR</span>
-        <h2 class="font-display text-3xl font-bold text-white">Мгновенная выдача QR-пропуска</h2>
+        <span class="text-[11px] uppercase tracking-[0.16em] text-[#FF5A26]">Онлайн-регистрация участников</span>
+        <h2 class="font-display text-3xl font-bold text-white">Оформите именной QR-билет</h2>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          Зарегистрировано участников: <strong id="guest-cnt" class="text-white">1 482</strong>. Заполните форму — сценарий n8n подпишет билет ключом HMAC-SHA256, внесёт гостя в таблицу и отправит пропуск в Telegram.
+          Уже зарегистрировано <strong id="guest-cnt" class="text-white">1 482</strong> участника. После оформления персональный QR-пропуск мгновенно приходит в Telegram и на почту — без очередей на стойке регистрации.
         </p>
       </div>
 
       <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-        <form id="n8n-form" class="md:col-span-7 flex flex-col gap-3 text-xs">
+        <form id="ticket-form" class="md:col-span-7 flex flex-col gap-3 text-xs">
           <input id="p-name" type="text" value="Максим Соколов" placeholder="Имя участника" class="bg-[#0C0E14] border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[#FF5A26]">
           <div class="grid grid-cols-2 gap-2.5">
             <input id="p-phone" type="tel" value="+7 (912) 440-19-20" placeholder="Телефон" class="bg-[#0C0E14] border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[#FF5A26]">
@@ -77,15 +77,15 @@
               <option>Online · 3 900 ₽</option>
             </select>
           </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-[#FF5A26] hover:bg-[#FF7043] text-white font-mono font-bold uppercase tracking-[0.14em] cursor-pointer transition-colors">
-            Выдать QR-билет через n8n →
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#FF5A26] hover:bg-[#FF7043] text-white font-semibold uppercase tracking-[0.12em] cursor-pointer transition-colors">
+            Получить QR-билет →
           </button>
         </form>
 
         <div id="pass-card" class="md:col-span-5 p-4 rounded-xl bg-[#0C0E14] border border-[#FF5A26]/40 flex flex-col gap-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="text-[10px] font-mono uppercase text-[#FF5A26]">QR-пропуск</div>
+              <div class="text-[10px] font-mono uppercase text-[#FF5A26]">Именной пропуск</div>
               <div id="pass-owner" class="text-sm font-bold text-white mt-0.5">Максим Соколов · VIP</div>
             </div>
             <div class="w-12 h-12 rounded-lg bg-white p-1.5 shrink-0 grid grid-cols-4 grid-rows-4 gap-0.5">
@@ -95,65 +95,58 @@
               <span class="bg-[#0C0E14]"></span><span class="bg-[#0C0E14]"></span><span></span><span class="bg-[#0C0E14]"></span>
             </div>
           </div>
-          <div id="pass-code" class="text-[11px] font-mono text-emerald-400">PLS-841920:9f3a2c8e1b04</div>
+          <div id="pass-code" class="text-[11px] font-mono text-emerald-400">PLS-841920 · Подтверждён</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- n8n Execution Log & Exportable workflow.json -->
-  <section id="n8n-flow" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-    <div class="lg:col-span-6 bg-[#141722] border border-white/10 rounded-2xl p-6 flex flex-col gap-3">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <span class="text-xs font-mono uppercase tracking-[0.14em] text-[#FF5A26]">Журнал запусков n8n</span>
-        <span class="text-[11px] font-mono text-emerald-400">Avg: 640 ms</span>
+  <!-- Программа и треки форума -->
+  <section id="forum-program" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-12">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.16em] text-[#FF5A26]">24–25 Ноября · 4 сцены</span>
+        <h2 class="font-display text-3xl font-bold text-white mt-1">Ключевые треки форума</h2>
       </div>
-      <div id="n8n-log" class="space-y-2.5 text-xs font-mono text-slate-300">
-        <div class="p-3 rounded-xl bg-[#0C0E14] border border-white/10">[OK · 610ms] PLS-841920 → Sheets Guests_2026 + Telegram QR ✓</div>
-      </div>
+      <span class="text-xs text-slate-400">Доступ к записям докладов для всех тарифов</span>
     </div>
-
-    <div class="lg:col-span-6 bg-[#090B10] border border-white/10 rounded-2xl p-6 font-mono text-xs overflow-x-auto">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4 text-[11px]">
-        <span class="text-[#FF5A26]">backend/workflow.json · Ready to Import in n8n</span>
-        <span class="text-white/50">5 Nodes · Active</span>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-[#141722] border border-white/10 rounded-2xl p-6 flex flex-col gap-3">
+        <span class="text-xs font-mono text-[#FF5A26]">Сцена A · Продукт</span>
+        <h3 class="font-display text-xl font-bold text-white">Рост и удержание в 2026</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">Разбор реальных продуктовых кейсов из e-commerce, финтеха и подписок без воды и маркетинговых слайдов.</p>
       </div>
-<pre class="text-[11px] leading-relaxed text-slate-300"><code>{
-  "name": "PULSE EVENTS — Registration -> QR -> CRM -> Telegram",
-  "nodes": [
-    { "name": "Webhook: New Attendee", "type": "n8n-nodes-base.webhook" },
-    { "name": "Code: Generate HMAC QR Ticket", "type": "n8n-nodes-base.code" },
-    { "name": "Google Sheets: Append Guest", "type": "n8n-nodes-base.googleSheets" },
-    { "name": "Telegram: Send QR Pass", "type": "n8n-nodes-base.telegram" }
-  ]
-}</code></pre>
+      <div class="bg-[#141722] border border-white/10 rounded-2xl p-6 flex flex-col gap-3">
+        <span class="text-xs font-mono text-[#FF5A26]">Сцена B · Автоматизация</span>
+        <h3 class="font-display text-xl font-bold text-white">Операции и ИИ в бизнесе</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">Как сокращать ручную рутину в продажах, поддержке и аналитике: практика внедрения в компаниях от 20 до 500 человек.</p>
+      </div>
+      <div class="bg-[#141722] border border-white/10 rounded-2xl p-6 flex flex-col gap-3">
+        <span class="text-xs font-mono text-[#FF5A26]">Сцена C · Дизайн и бренд</span>
+        <h3 class="font-display text-xl font-bold text-white">Системы дизайна и интерфейсы</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">Дизайн-лиды и арт-директора о том, как строить узнаваемый визуальный язык и ускорять запуск новых продуктов.</p>
+      </div>
     </div>
   </section>
 
   <footer class="border-t border-white/10 py-8">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs font-mono text-slate-400">
-      <span>© 2026 PULSE EVENTS · Демонстрация автоматизации n8n + Webhooks</span>
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs text-slate-400">
+      <span>© 2026 PULSE 26 · Ежегодный форум о продукте и технологиях, Москва</span>
       <a href="/portfolio/" class="text-[#FF5A26] underline underline-offset-4">← В портфолио Данила Буторова</a>
     </div>
   </footer>
 
   <script>
     let guests = 1482;
-    document.getElementById("n8n-form").onsubmit = (e) => {
+    document.getElementById("ticket-form").onsubmit = (e) => {
       e.preventDefault();
       guests++;
-      const name = document.getElementById("p-name").value.trim() || "Гость саммита";
+      const name = document.getElementById("p-name").value.trim() || "Гость форума";
       const tier = document.getElementById("p-tier").value.split("·")[0].trim();
       const tid = "PLS-" + Math.floor(100000 + Math.random() * 899999);
-      const sig = Math.random().toString(16).slice(2, 14);
       document.getElementById("guest-cnt").textContent = guests.toLocaleString("ru-RU");
       document.getElementById("pass-owner").textContent = `${name} · ${tier}`;
-      document.getElementById("pass-code").textContent = `${tid}:${sig}`;
-      const log = document.getElementById("n8n-log");
-      const item = document.createElement("div");
-      item.className = "p-3 rounded-xl bg-[#0C0E14] border border-emerald-400/30 text-emerald-300";
-      item.textContent = `[OK · ${540 + Math.floor(Math.random()*180)}ms] ${tid} (${name}, ${tier}) → Sheets + Telegram QR ✓`;
-      log.prepend(item);
+      document.getElementById("pass-code").textContent = `${tid} · Отправлен в Telegram`;
     };
   </script>
 </body>
