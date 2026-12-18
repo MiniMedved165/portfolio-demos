@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FitPulse — Telegram Mini App для студии пилатеса и фитнеса</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F5F2EB; color: #17231F; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-[#17231F] text-white px-4 sm:px-8 py-3 flex items-center justify-between border-b border-white/10">
+    <div class="flex items-center gap-3">
+      <a href="/portfolio/" class="text-xs font-mono text-[#D9B88C] hover:text-white transition-colors">← В портфолио</a>
+      <span class="text-white/25">|</span>
+      <span class="text-sm font-bold tracking-tight">FITPULSE <span class="text-[#E07A5F] font-mono text-xs ml-1">MINI APP</span></span>
+    </div>
+    <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">● Telegram WebApp Live</span>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start flex-1">
+    <!-- Left Info & Controls -->
+    <div class="lg:col-span-5 flex flex-col gap-6">
+      <div>
+        <span class="inline-block text-[11px] font-mono uppercase tracking-widest text-[#C86448] mb-2">Telegram Mini App · Фитнес и Пилатес</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight text-[#17231F]">Запись на тренировки и абонементы внутри Telegram</h1>
+        <p class="text-sm text-[#4B5A55] mt-3 leading-relaxed">
+          Клиент открывает приложение в 1 клик без скачивания из App Store, видит свободные места на Reformer и Stretch, записывается и управляет абонементом.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 border border-[#17231F]/10 shadow-sm flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono uppercase tracking-wider text-[#64756F]">Ваш абонемент</span>
+          <span id="sub-status" class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Активен</span>
+        </div>
+        <div class="flex items-end justify-between">
+          <div>
+            <div class="text-2xl font-extrabold text-[#17231F]"><span id="sub-left">6</span> из 8 занятий</div>
+            <div class="text-xs text-[#64756F] mt-0.5">Действует до 28 января 2027</div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs font-mono text-[#64756F]">Баланс</div>
+            <div class="text-sm font-bold text-[#17231F]">1 200 ₽ бонусов</div>
+          </div>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[#ECE7DC] overflow-hidden">
+          <div id="sub-bar" class="h-full bg-[#E07A5F] transition-all duration-300" style="width: 75%"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button id="btn-freeze" type="button" class="px-3.5 py-2.5 rounded-xl border border-[#17231F]/15 text-xs font-semibold hover:bg-[#F5F2EB] transition-colors cursor-pointer">Заморозить (7 дн.)</button>
+          <button id="btn-renew" type="button" class="px-3.5 py-2.5 rounded-xl bg-[#17231F] text-white text-xs font-semibold hover:bg-[#243630] transition-colors cursor-pointer">+8 занятий · 8 900 ₽</button>
+        </div>
+      </div>
+
+      <div class="bg-[#17231F] text-white rounded-2xl p-5 flex flex-col gap-3">
+        <div class="text-xs font-mono uppercase tracking-wider text-[#D9B88C]">Уведомления бота</div>
+        <div id="bot-log" class="space-y-2 text-xs text-white/80 font-mono max-h-36 overflow-y-auto">
+          <div>[09:00] Напоминание: Reformer Pilates сегодня в 19:00</div>
+          <div>[09:02] Студия на Патриарших · Зал №2, тренер Анна</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Interactive Telegram Mini App Mockup -->
+    <div class="lg:col-span-7 flex justify-center">
+      <div class="w-full max-w-[430px] rounded-[34px] bg-[#111815] p-3 shadow-2xl border border-[#17231F]/20">
+        <div class="bg-[#FAF8F4] rounded-[26px] overflow-hidden flex flex-col min-h-[580px]">
+          <!-- TG WebApp Header -->
+          <div class="bg-[#17231F] text-white px-5 py-3.5 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold">FitPulse Studio</div>
+              <div class="text-[10px] text-white/60 font-mono">мини-приложение · @fitpulse_app_bot</div>
+            </div>
+            <span class="text-[11px] font-mono bg-white/10 px-2.5 py-1 rounded-full">Мои: <strong id="booked-count">1</strong></span>
+          </div>
+
+          <!-- Days strip -->
+          <div class="px-4 pt-4 pb-2 flex gap-2 overflow-x-auto" id="days-bar"></div>
+
+          <!-- Category pills -->
+          <div class="px-4 pb-3 flex gap-1.5 flex-wrap" id="cats-bar"></div>
+
+          <!-- Classes list -->
+          <div class="px-4 pb-5 flex-1 flex flex-col gap-2.5" id="classes-list"></div>
+
+          <!-- Bottom Sticky TG MainButton -->
+          <div class="p-4 bg-white border-t border-[#17231F]/10 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[10px] font-mono uppercase text-[#64756F]">Оплата в 1 клик</div>
+              <div class="text-xs font-bold text-[#17231F]">СБП / Карта · Чек 54-ФЗ</div>
+            </div>
+            <button id="tg-main-btn" type="button" class="px-4 py-2.5 rounded-xl bg-[#E07A5F] hover:bg-[#CC664B] text-white text-xs font-bold transition-colors cursor-pointer">
+              Купить разовое · 1 400 ₽
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const days = [
+      { id: "today", label: "Сегодня", num: "18 Дек" },
+      { id: "tom", label: "Завтра", num: "19 Дек" },
+      { id: "sat", label: "Суббота", num: "20 Дек" },
+      { id: "sun", label: "Воскр.", num: "21 Дек" }
+    ];
+    const cats = ["Все", "Reformer", "Stretch", "Yoga"];
+    const schedule = [
+      { id: 1, day: "today", cat: "Reformer", time: "18:00", title: "Reformer Core", coach: "Анна Морозова", spots: 3, booked: false },
+      { id: 2, day: "today", cat: "Reformer", time: "19:00", title: "Reformer Sculpt", coach: "Елена Ким", spots: 4, booked: true },
+      { id: 3, day: "today", cat: "Stretch", time: "20:30", title: "Deep Stretch", coach: "Дарья Волкова", spots: 6, booked: false },
+      { id: 4, day: "tom", cat: "Yoga", time: "10:00", title: "Morning Vinyasa", coach: "Мария Белова", spots: 5, booked: false },
+      { id: 5, day: "tom", cat: "Reformer", time: "18:30", title: "Reformer Mobility", coach: "Анна Морозова", spots: 2, booked: false },
+      { id: 6, day: "sat", cat: "Stretch", time: "12:00", title: "Barre & Stretch", coach: "Дарья Волкова", spots: 7, booked: false },
+      { id: 7, day: "sun", cat: "Yoga", time: "11:00", title: "Sound Healing Yoga", coach: "Мария Белова", spots: 4, booked: false }
+    ];
+
+    let activeDay = "today";
+    let activeCat = "Все";
+    let subLeft = 6;
+    let frozen = false;
+
+    const logEl = document.getElementById("bot-log");
+    function addLog(msg) {
+      const now = new Date();
+      const t = now.toTimeString().slice(0, 5);
+      const div = document.createElement("div");
+      div.className = "text-emerald-300";
+      div.textContent = `[${t}] ${msg}`;
+      logEl.prepend(div);
+    }
+
+    function render() {
+      document.getElementById("sub-left").textContent = subLeft;
+      document.getElementById("sub-bar").style.width = Math.min(100, (subLeft / 8) * 100) + "%";
+      document.getElementById("booked-count").textContent = schedule.filter(s => s.booked).length;
+
+      document.getElementById("days-bar").innerHTML = days.map(d => `
+        <button data-day="${d.id}" class="shrink-0 px-3.5 py-2 rounded-xl text-left border transition-all cursor-pointer ${activeDay === d.id ? "bg-[#17231F] text-white border-[#17231F]" : "bg-white text-[#17231F] border-[#17231F]/10 hover:border-[#E07A5F]"}">
+          <div class="text-[10px] opacity-70">${d.label}</div>
+          <div class="text-xs font-bold font-mono">${d.num}</div>
+        </button>
+      `).join("");
+
+      document.getElementById("cats-bar").innerHTML = cats.map(c => `
+        <button data-cat="${c}" class="px-3 py-1 rounded-full text-[11px] font-medium border transition-colors cursor-pointer ${activeCat === c ? "bg-[#E07A5F] text-white border-[#E07A5F]" : "bg-white text-[#4B5A55] border-[#17231F]/10"}">${c}</button>
+      `).join("");
+
+      const filtered = schedule.filter(s => s.day === activeDay && (activeCat === "Все" || s.cat === activeCat));
+      document.getElementById("classes-list").innerHTML = filtered.map(s => `
+        <div class="bg-white rounded-2xl p-3.5 border ${s.booked ? "border-emerald-500/50 bg-emerald-50/40" : "border-[#17231F]/10"} flex items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono font-bold text-[#E07A5F]">${s.time}</span>
+              <span class="text-xs font-bold text-[#17231F]">${s.title}</span>
+            </div>
+            <div class="text-[11px] text-[#64756F] mt-0.5">${s.coach} · Осталось мест: <strong>${s.spots}</strong></div>
+          </div>
+          <button data-book="${s.id}" class="px-3 py-1.5 rounded-xl text-[11px] font-semibold cursor-pointer transition-colors ${s.booked ? "bg-emerald-600 text-white" : "bg-[#17231F] text-white hover:bg-[#E07A5F]"}">
+            ${s.booked ? "Вы записаны ✓" : "Записаться"}
+          </button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-day]").forEach(b => b.onclick = () => { activeDay = b.dataset.day; render(); });
+      document.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { activeCat = b.dataset.cat; render(); });
+      document.querySelectorAll("[data-book]").forEach(b => b.onclick = () => {
+        const item = schedule.find(x => x.id === Number(b.dataset.book));
+        if (!item) return;
+        if (item.booked) {
+          item.booked = false; item.spots++; subLeft++;
+          addLog(`Запись отменена: ${item.title} (${item.time}). Занятие возвращено.`);
+        } else if (subLeft > 0 && item.spots > 0) {
+          item.booked = true; item.spots--; subLeft--;
+          addLog(`Запись подтверждена: ${item.title} в ${item.time}. Напомним за 2 ч.`);
+        }
+        render();
+      });
+    }
+
+    document.getElementById("btn-freeze").onclick = () => {
+      frozen = !frozen;
+      const st = document.getElementById("sub-status");
+      st.textContent = frozen ? "Заморожен (7 дн.)" : "Активен";
+      st.className = frozen
+        ? "text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold"
+        : "text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold";
+      addLog(frozen ? "Абонемент заморожен на 7 дней." : "Абонемент разморожен.");
+    };
+
+    document.getElementById("btn-renew").onclick = () => {
+      subLeft += 8;
+      addLog("Оплата 8 900 ₽ (СБП) прошла успешно. Начислено +8 занятий.");
+      render();
+    };
+
+    document.getElementById("tg-main-btn").onclick = () => {
+      subLeft += 1;
+      addLog("Куплено разовое занятие (1 400 ₽). Чек 54-ФЗ отправлен в Telegram.");
+      render();
+    };
+
+    render();
+  </script>
+</body>
+</html>
