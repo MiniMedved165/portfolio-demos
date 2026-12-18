@@ -1,138 +1,1079 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ГРИФОН · ПРАВО — Адвокатское бюро и корпоративный консалтинг</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background: #0C0F13; color: #ECE9E2; }
-    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    :root {
+      --bg-obsidian: #0A0E14;
+      --bg-navy: #0B111C;
+      --gold: #CFAF7B;
+      --gold-light: #E2C89C;
+      --gold-dark: #A6844E;
+      --marble-light: #F4F1EB;
+      --ink-dark: #11161F;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: #ECE8DF;
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-variant-numeric: lining-nums;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #E1C79A 0%, #CFAF7B 52%, #B5915A 100%);
+      color: #0A0E14;
+      box-shadow: 0 8px 26px rgba(207, 175, 123, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      box-shadow: 0 12px 32px rgba(207, 175, 123, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+
+    .bg-light-marble {
+      background-color: #F4F1EB;
+      background-image:
+        radial-gradient(ellipse 80% 55% at 15% 18%, rgba(255, 255, 255, 0.75) 0%, transparent 62%),
+        radial-gradient(ellipse 65% 50% at 88% 28%, rgba(221, 212, 196, 0.55) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 60% at 45% 88%, rgba(232, 224, 210, 0.55) 0%, transparent 60%),
+        linear-gradient(128deg, transparent 22%, rgba(207, 175, 123, 0.08) 23.2%, transparent 24.5%, transparent 64%, rgba(164, 152, 134, 0.09) 65.2%, transparent 66.8%),
+        linear-gradient(316deg, transparent 36%, rgba(186, 174, 156, 0.1) 37%, transparent 38.4%);
+    }
+
+    .bg-dark-marble {
+      background-color: #080C12;
+      background-image:
+        radial-gradient(ellipse 75% 55% at 82% 20%, rgba(207, 175, 123, 0.11) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 18% 85%, rgba(36, 52, 74, 0.35) 0%, transparent 65%),
+        linear-gradient(132deg, transparent 18%, rgba(255, 255, 255, 0.06) 18.8%, transparent 19.8%, transparent 52%, rgba(207, 175, 123, 0.09) 52.7%, transparent 53.9%, transparent 78%, rgba(255, 255, 255, 0.045) 78.6%, transparent 79.5%),
+        linear-gradient(218deg, transparent 38%, rgba(207, 175, 123, 0.06) 38.7%, transparent 39.6%);
+    }
+
+    .practice-card img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .practice-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .practice-card.is-selected {
+      box-shadow: 0 0 0 2px #CFAF7B, 0 22px 44px rgba(10, 14, 20, 0.28);
+    }
   </style>
 </head>
-<body class="min-h-screen antialiased">
-  <!-- FULL-BLEED MONUMENTAL HERO (ZERO FORMS, ZERO TECH CLUTTER) -->
-  <section class="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#0A0C0F]">
-    <img src="./img/hero.webp" alt="ГРИФОН — юридическая фирма" class="absolute inset-0 w-full h-full object-cover object-center opacity-75">
-    <div class="absolute inset-0 bg-gradient-to-b from-[#0A0C0F]/70 via-[#0A0C0F]/35 to-[#0A0C0F]/92"></div>
+<body class="min-h-screen antialiased selection:bg-[#CFAF7B]/30 selection:text-white">
 
-    <header class="relative z-20 max-w-[1380px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between">
-      <span class="font-serif text-xl tracking-[0.28em] uppercase text-white">ГРИФОН</span>
-      <nav class="hidden md:flex items-center gap-9 text-xs tracking-[0.06em] text-white/75">
-        <a href="#espo-form-section" class="hover:text-white transition-colors">Налоговая практика</a>
-        <a href="#espo-form-section" class="hover:text-white transition-colors">Корпоративное право</a>
-        <a href="#espo-contour" class="hover:text-white transition-colors">Конфиденциальность</a>
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative bg-[#0A0E14] text-white overflow-visible">
+    <!-- Hero Background Photo & Atmospheric Overlays -->
+    <div class="absolute inset-0 overflow-hidden">
+      <img
+        src="./img/hero.webp"
+        alt="Адвокатское бюро ГРИФОН · ПРАВО — статуя Фемиды на чёрном мраморе"
+        class="w-full h-full object-cover object-right opacity-100"
+      >
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0A0E14] via-[#0A0E14]/75 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0A0E14]/65 via-transparent to-[#0A0E14]/75"></div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="relative z-20 max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 pt-5 pb-4 flex items-center justify-between gap-4 border-b border-white/[0.08]">
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <span class="font-serif-display text-3xl sm:text-[34px] leading-none font-semibold text-[#CFAF7B] tracking-tight">Г</span>
+        <span class="h-7 w-px bg-[#CFAF7B]/40"></span>
+        <span class="flex flex-col leading-none">
+          <span class="font-serif-display text-sm sm:text-[15px] tracking-[0.22em] text-white font-semibold uppercase">ГРИФОН</span>
+          <span class="text-[9px] tracking-[0.32em] text-[#CFAF7B]/85 uppercase mt-1">ПРАВО</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-[13px] font-normal text-white/75 tracking-[0.02em]">
+        <a href="#top" class="text-white hover:text-[#CFAF7B] transition-colors">Главная</a>
+        <a href="#about" class="hover:text-[#CFAF7B] transition-colors">О бюро</a>
+        <a href="#practices" class="hover:text-[#CFAF7B] transition-colors">Практики</a>
+        <a href="#cases" class="hover:text-[#CFAF7B] transition-colors">Кейсы</a>
+        <a href="#contacts" class="hover:text-[#CFAF7B] transition-colors">Контакты</a>
       </nav>
-      <div class="flex items-center gap-4">
-        <a href="/portfolio/" class="text-[11px] text-white/55 hover:text-white transition-colors">← Портфолио</a>
-        <a href="#espo-form-section" class="px-5 py-2 border border-[#D8CCB8]/50 hover:bg-[#D8CCB8] hover:text-[#0A0C0F] text-xs tracking-wide text-[#ECE9E2] transition-colors">
-          Консультация
+
+      <div class="flex items-center gap-3 sm:gap-5">
+        <a href="/portfolio/" class="text-xs text-white/65 hover:text-white transition-colors whitespace-nowrap">
+          ← Портфолио
+        </a>
+        <a href="#consultation" class="btn-gold inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-xs font-semibold tracking-[0.01em] whitespace-nowrap">
+          <span class="hidden sm:inline">Записаться на консультацию</span>
+          <span class="sm:hidden">Консультация</span>
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </header>
 
-    <!-- Centered Monumental Editorial Statement -->
-    <div class="relative z-10 max-w-[1380px] w-full mx-auto px-6 lg:px-12 my-auto py-12 flex flex-col items-center text-center">
-      <span class="text-[11px] uppercase tracking-[0.3em] text-[#D8CCB8] mb-6">Адвокатское бюро · Основано в 2014</span>
-      <h1 class="font-serif text-5xl sm:text-7xl lg:text-[84px] leading-[0.94] font-normal text-white max-w-4xl">
-        Защита бизнеса, налогов и частного капитала
-      </h1>
-      <p class="text-sm sm:text-base text-white/75 leading-relaxed max-w-xl mt-6 font-light">
-        Сопровождаем сложные налоговые споры, сделки M&amp;A и защиту активов собственников в России. Строгая конфиденциальность без передачи данных третьим лицам.
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-4 mt-9">
-        <a href="#espo-form-section" class="px-8 py-3.5 bg-[#D8CCB8] hover:bg-white text-[#0A0C0F] text-xs font-semibold uppercase tracking-[0.14em] transition-colors">
-          Назначить встречу →
-        </a>
-        <a href="#espo-contour" class="px-7 py-3.5 border border-white/25 hover:border-white text-white text-xs uppercase tracking-[0.14em] transition-colors">
-          Защита данных клиентов
-        </a>
+    <!-- Main Hero Content -->
+    <div class="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 pt-10 sm:pt-14 lg:pt-16 pb-20 sm:pb-24 lg:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-7 xl:col-span-6">
+          <div class="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.26em] text-[#CFAF7B]/90 mb-5">
+            <span>Стратегия</span>
+            <span class="text-white/30">/</span>
+            <span>Защита</span>
+            <span class="text-white/30">/</span>
+            <span>Результат</span>
+          </div>
+
+          <h1 class="font-serif-display text-[44px] sm:text-[58px] lg:text-[68px] leading-[0.98] font-medium text-white tracking-[-0.01em]">
+            Правовая защита<br>
+            бизнеса и<br>
+            <em class="italic font-normal text-[#CFAF7B]">капитала.</em>
+          </h1>
+
+          <p class="mt-5 sm:mt-6 text-sm sm:text-[15px] text-white/75 leading-relaxed max-w-[460px] font-light">
+            Надёжное юридическое сопровождение собственников, корпораций и частных активов — в налоговых спорах, сделках M&amp;A и защите капитала по всей России.
+          </p>
+
+          <div class="mt-7 sm:mt-9 flex flex-wrap items-center gap-4 sm:gap-6">
+            <a href="#consultation" class="btn-gold inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-[13px] font-semibold">
+              <span>Записаться на консультацию</span>
+              <span aria-hidden="true">→</span>
+            </a>
+
+            <a href="#about" class="group inline-flex items-center gap-3 text-[13px] text-white/85 hover:text-[#CFAF7B] transition-colors">
+              <span class="w-9 h-9 rounded-full border border-white/25 group-hover:border-[#CFAF7B] flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5 text-[#CFAF7B] translate-x-px" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M5 3.2v9.6L12.6 8 5 3.2z"/>
+                </svg>
+              </span>
+              <span class="font-medium">Наш подход</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hidden lg:flex lg:col-span-5 xl:col-span-6 justify-end items-end pb-2">
+          <div class="text-right text-[10px] uppercase tracking-[0.26em] text-white/55 leading-relaxed border-r border-[#CFAF7B]/40 pr-4">
+            Больше чем право.<br>
+            Уверенное завтра.
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- Bottom Hairline Credentials -->
-    <div class="relative z-20 max-w-[1380px] w-full mx-auto px-6 lg:px-12 pb-9 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-6 text-xs text-white/70">
-      <div class="flex items-center gap-8 sm:gap-12">
-        <div><strong class="font-serif text-2xl text-[#D8CCB8] font-normal mr-2">18,4 млрд ₽</strong>защищено в спорах</div>
-        <div class="hidden sm:block"><strong class="font-serif text-2xl text-white font-normal mr-2">94%</strong>выигранных дел</div>
+    <!-- Overlapping Translucent Metrics Bar -->
+    <div class="relative z-30 max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 -mb-12 sm:-mb-14">
+      <div class="rounded-2xl bg-[#131924]/85 backdrop-blur-md border border-white/15 shadow-[0_24px_56px_rgba(0,0,0,0.45)] px-5 sm:px-8 py-5 sm:py-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x lg:divide-white/10">
+          <!-- Stat 1 -->
+          <div class="flex items-center gap-3.5 lg:pr-6">
+            <div class="w-10 h-10 rounded-full bg-white/[0.06] border border-[#CFAF7B]/25 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-[#CFAF7B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m10-5.13a4 4 0 11-8 0 4 4 0 018 0z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-serif-display text-2xl sm:text-[28px] leading-none font-semibold text-white">1 000+</div>
+              <div class="text-[11px] sm:text-xs text-white/65 mt-1">Завершённых дел</div>
+            </div>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="flex items-center gap-3.5 lg:px-6">
+            <div class="w-10 h-10 rounded-full bg-white/[0.06] border border-[#CFAF7B]/25 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-[#CFAF7B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V7l7-4z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.2l1.8 1.8 3.5-3.8"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-serif-display text-2xl sm:text-[28px] leading-none font-semibold text-white">98%</div>
+              <div class="text-[11px] sm:text-xs text-white/65 mt-1">Выигранных споров</div>
+            </div>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="flex items-center gap-3.5 lg:px-6">
+            <div class="w-10 h-10 rounded-full bg-white/[0.06] border border-[#CFAF7B]/25 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-[#CFAF7B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-serif-display text-2xl sm:text-[28px] leading-none font-semibold text-white">25+</div>
+              <div class="text-[11px] sm:text-xs text-white/65 mt-1">Лет практики</div>
+            </div>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="flex items-center gap-3.5 lg:pl-6">
+            <div class="w-10 h-10 rounded-full bg-white/[0.06] border border-[#CFAF7B]/25 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-[#CFAF7B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.5-2.4 4-5.6 4-9s-1.5-6.6-4-9m0 18c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9M3.5 9h17m-17 6h17"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-serif-display text-2xl sm:text-[28px] leading-none font-semibold text-white">Вся Россия</div>
+              <div class="text-[11px] sm:text-xs text-white/65 mt-1">Федеральный охват</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="text-[11px] uppercase tracking-[0.2em] text-white/55">Москва · Санкт-Петербург · Закрытый приём</div>
     </div>
   </section>
 
-  <!-- Practices Section -->
-  <section id="espo-contour" class="max-w-[1340px] mx-auto px-6 lg:px-12 pt-16 pb-8">
-    <div class="mb-8">
-      <span class="text-[11px] uppercase tracking-[0.22em] text-[#C8BCA6]">Ключевые направления</span>
-      <h2 class="font-serif text-4xl text-white mt-2">Практики адвокатского бюро</h2>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-[#12161C] border border-white/10 p-7">
-        <div class="text-xs font-mono text-[#D8CCB8]">01 / НАЛОГИ</div>
-        <h3 class="font-serif text-2xl text-white mt-3">Налоговые споры</h3>
-        <p class="text-xs text-[#9A958C] mt-2 leading-relaxed">Сопровождение выездных проверок ФНС, обжалование доначислений и защита руководителей.</p>
+  <!-- ==================== PRACTICE AREAS (LIGHT MARBLE) ==================== -->
+  <section id="practices" class="bg-light-marble text-[#11161F] pt-24 sm:pt-28 pb-16 sm:pb-20">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10 sm:mb-12">
+        <div class="lg:col-span-6">
+          <div class="text-[11px] uppercase tracking-[0.24em] text-[#8A6D3B] font-medium mb-3">
+            Наши практики
+          </div>
+          <h2 class="font-serif-display text-4xl sm:text-[46px] lg:text-[52px] leading-[1.02] font-medium text-[#11161F]">
+            Фокусная экспертиза.<br>
+            Реальный результат.
+          </h2>
+        </div>
+
+        <div class="lg:col-span-6 lg:pl-10">
+          <p class="text-sm sm:text-[15px] text-[#4A515C] leading-relaxed">
+            От корпоративных сделок и налоговых споров до защиты недвижимости и частного капитала — выстраиваем сильную правовую позицию с персональным участием старших партнёров.
+          </p>
+          <a href="#consultation" class="inline-flex items-center gap-2 mt-4 text-[13px] font-semibold text-[#11161F] hover:text-[#8A6D3B] transition-colors">
+            <span>Обсудить вашу задачу</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
-      <div class="bg-[#12161C] border border-white/10 p-7">
-        <div class="text-xs font-mono text-[#D8CCB8]">02 / M&amp;A</div>
-        <h3 class="font-serif text-2xl text-white mt-3">Корпоративное право</h3>
-        <p class="text-xs text-[#9A958C] mt-2 leading-relaxed">Структурирование сделок, акционерные соглашения, due diligence и реструктуризация холдингов.</p>
+
+      <!-- 4 Dark Photo Practice Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Card 1: Corporate -->
+        <button
+          type="button"
+          data-practice="corporate"
+          class="practice-card group relative text-left rounded-2xl overflow-hidden bg-[#0D131D] min-h-[268px] p-6 flex flex-col justify-between shadow-lg focus:outline-none cursor-pointer"
+        >
+          <img
+            src="./img/prac-corp.webp"
+            alt="Корпоративное право"
+            class="absolute inset-0 w-full h-full object-cover opacity-80"
+          >
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0A0E16]/92 via-[#0A0E16]/58 to-[#0A0E16]/12"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0A0E16]/85 via-transparent to-[#0A0E16]/20"></div>
+
+          <div class="relative z-10">
+            <div class="w-10 h-10 rounded-lg bg-[#0A0E16]/60 border border-[#CFAF7B]/35 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-[#CFAF7B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-5l3-7 3 7a3 3 0 01-6 0zm11 0l3-7 3 7a3 3 0 01-6 0zM5 9h14"/>
+              </svg>
+            </div>
+            <h3 class="font-serif-display text-[26px] leading-[1.1] font-medium text-white">
+              Корпоративное право
+            </h3>
+            <p class="mt-2.5 text-xs text-white/75 leading-relaxed max-w-[210px]">
+              Сопровождение сделок M&amp;A, акционерные соглашения и защита бизнеса.
+            </p>
+          </div>
+
+          <div class="relative z-10 mt-6 flex items-center justify-between">
+            <span class="w-8 h-8 rounded-full border border-white/30 group-hover:border-[#CFAF7B] group-hover:bg-[#CFAF7B] group-hover:text-[#0A0E14] text-white flex items-center justify-center text-xs transition-colors">
+              →
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-[#CFAF7B] opacity-0 group-hover:opacity-100 transition-opacity">
+              Подробнее
+            </span>
+          </div>
+        </button>
+
+        <!-- Card 2: Tax & Disputes -->
+        <button
+          type="button"
+          data-practice="tax"
+          class="practice-card group relative text-left rounded-2xl overflow-hidden bg-[#0D131D] min-h-[268px] p-6 flex flex-col justify-between shadow-lg focus:outline-none cursor-pointer"
+        >
+          <img
+            src="./img/prac-tax.webp"
+            alt="Налоги и споры"
+            class="absolute inset-0 w-full h-full object-cover opacity-80"
+          >
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0A0E16]/92 via-[#0A0E16]/58 to-[#0A0E16]/12"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0A0E16]/85 via-transparent to-[#0A0E16]/20"></div>
+
+          <div class="relative z-10">
+            <div class="w-10 h-10 rounded-lg bg-[#0A0E16]/60 border border-[#CFAF7B]/35 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-[#CFAF7B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V7l7-4z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif-display text-[26px] leading-[1.1] font-medium text-white">
+              Налоги и споры
+            </h3>
+            <p class="mt-2.5 text-xs text-white/75 leading-relaxed max-w-[210px]">
+              Сопровождение проверок ФНС, снятие доначислений и арбитраж.
+            </p>
+          </div>
+
+          <div class="relative z-10 mt-6 flex items-center justify-between">
+            <span class="w-8 h-8 rounded-full border border-white/30 group-hover:border-[#CFAF7B] group-hover:bg-[#CFAF7B] group-hover:text-[#0A0E14] text-white flex items-center justify-center text-xs transition-colors">
+              →
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-[#CFAF7B] opacity-0 group-hover:opacity-100 transition-opacity">
+              Подробнее
+            </span>
+          </div>
+        </button>
+
+        <!-- Card 3: Real Estate & Assets -->
+        <button
+          type="button"
+          data-practice="estate"
+          class="practice-card group relative text-left rounded-2xl overflow-hidden bg-[#0D131D] min-h-[268px] p-6 flex flex-col justify-between shadow-lg focus:outline-none cursor-pointer"
+        >
+          <img
+            src="./img/prac-estate.webp"
+            alt="Недвижимость и активы"
+            class="absolute inset-0 w-full h-full object-cover opacity-80"
+          >
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0A0E16]/92 via-[#0A0E16]/58 to-[#0A0E16]/12"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0A0E16]/85 via-transparent to-[#0A0E16]/20"></div>
+
+          <div class="relative z-10">
+            <div class="w-10 h-10 rounded-lg bg-[#0A0E16]/60 border border-[#CFAF7B]/35 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-[#CFAF7B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5 9.5V20h14V9.5M9.5 20v-5.5h5V20"/>
+              </svg>
+            </div>
+            <h3 class="font-serif-display text-[26px] leading-[1.1] font-medium text-white">
+              Недвижимость и активы
+            </h3>
+            <p class="mt-2.5 text-xs text-white/75 leading-relaxed max-w-[210px]">
+              Аудит титула, сделки с коммерческими объектами и земельные споры.
+            </p>
+          </div>
+
+          <div class="relative z-10 mt-6 flex items-center justify-between">
+            <span class="w-8 h-8 rounded-full border border-white/30 group-hover:border-[#CFAF7B] group-hover:bg-[#CFAF7B] group-hover:text-[#0A0E14] text-white flex items-center justify-center text-xs transition-colors">
+              →
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-[#CFAF7B] opacity-0 group-hover:opacity-100 transition-opacity">
+              Подробнее
+            </span>
+          </div>
+        </button>
+
+        <!-- Card 4: Private Wealth Protection -->
+        <button
+          type="button"
+          data-practice="capital"
+          class="practice-card group relative text-left rounded-2xl overflow-hidden bg-[#0D131D] min-h-[268px] p-6 flex flex-col justify-between shadow-lg focus:outline-none cursor-pointer"
+        >
+          <img
+            src="./img/prac-dispute.webp"
+            alt="Защита частного капитала"
+            class="absolute inset-0 w-full h-full object-cover opacity-80"
+          >
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0A0E16]/92 via-[#0A0E16]/58 to-[#0A0E16]/12"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0A0E16]/85 via-transparent to-[#0A0E16]/20"></div>
+
+          <div class="relative z-10">
+            <div class="w-10 h-10 rounded-lg bg-[#0A0E16]/60 border border-[#CFAF7B]/35 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-[#CFAF7B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 4h8l4 4v12H4V4h4zm2 8h4m-4 4h6"/>
+              </svg>
+            </div>
+            <h3 class="font-serif-display text-[26px] leading-[1.1] font-medium text-white">
+              Защита частного капитала
+            </h3>
+            <p class="mt-2.5 text-xs text-white/75 leading-relaxed max-w-[210px]">
+              Личные фонды, наследственное планирование и защита бенефициаров.
+            </p>
+          </div>
+
+          <div class="relative z-10 mt-6 flex items-center justify-between">
+            <span class="w-8 h-8 rounded-full border border-white/30 group-hover:border-[#CFAF7B] group-hover:bg-[#CFAF7B] group-hover:text-[#0A0E14] text-white flex items-center justify-center text-xs transition-colors">
+              →
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-[#CFAF7B] opacity-0 group-hover:opacity-100 transition-opacity">
+              Подробнее
+            </span>
+          </div>
+        </button>
       </div>
-      <div class="bg-[#12161C] border border-white/10 p-7">
-        <div class="text-xs font-mono text-[#D8CCB8]">03 / АКТИВЫ</div>
-        <h3 class="font-serif text-2xl text-white mt-3">Защита капитала</h3>
-        <p class="text-xs text-[#9A958C] mt-2 leading-relaxed">Правовая защита частных активов, наследственное планирование и закрытое сопровождение под NDA.</p>
+
+      <!-- Interactive Practice Details Drawer (opens on click & syncs form) -->
+      <div id="practice-detail-panel" class="hidden mt-6 rounded-2xl bg-[#0D131D] text-white border border-[#CFAF7B]/30 p-6 sm:p-8 shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5">
+            <div class="flex items-center justify-between gap-4">
+              <span id="pd-tag" class="text-[11px] uppercase tracking-[0.22em] text-[#CFAF7B]">Выбранная практика</span>
+              <button type="button" id="pd-close" class="lg:hidden text-xs text-white/60 hover:text-white">Закрыть ✕</button>
+            </div>
+            <h3 id="pd-title" class="font-serif-display text-3xl sm:text-4xl text-white mt-2">Корпоративное право</h3>
+            <p id="pd-desc" class="text-sm text-white/75 leading-relaxed mt-3"></p>
+            <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center gap-6 text-xs text-white/70">
+              <div>
+                <span class="text-white/45 block text-[10px] uppercase tracking-[0.16em]">Руководитель практики</span>
+                <span id="pd-partner" class="text-white font-medium mt-0.5 block"></span>
+              </div>
+              <div>
+                <span class="text-white/45 block text-[10px] uppercase tracking-[0.16em]">Первичный разбор</span>
+                <span id="pd-sla" class="text-[#CFAF7B] font-medium mt-0.5 block"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 lg:pl-6 lg:border-l lg:border-white/10">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[11px] uppercase tracking-[0.2em] text-white/55">Ключевые направления работы</span>
+              <button type="button" id="pd-close-desktop" class="hidden lg:inline-flex text-xs text-white/55 hover:text-white transition-colors cursor-pointer">Свернуть ✕</button>
+            </div>
+            <ul id="pd-items" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-[13px] text-white/85"></ul>
+            <div class="mt-6 flex flex-wrap items-center gap-4">
+              <a href="#consultation" id="pd-cta" class="btn-gold inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-semibold">
+                <span>Направить обращение по этой практике</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <span class="text-[11px] text-[#CFAF7B]/85">✓ Направление уже выбрано в форме ниже</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Confidential Intake Form -->
-  <section id="espo-form-section" class="max-w-[1340px] mx-auto px-6 lg:px-12 py-12">
-    <div class="bg-[#12161C] border border-white/10 p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-5">
-        <span class="text-[11px] uppercase tracking-[0.2em] text-[#C8BCA6]">Закрытый приём</span>
-        <h2 class="font-serif text-3xl sm:text-4xl text-white mt-2">Назначить конфиденциальную встречу</h2>
-        <p class="text-xs sm:text-sm text-[#9A958C] mt-3 leading-relaxed">
-          Все сведения хранятся на собственном защищённом сервере бюро в РФ без использования сторонних облачных сервисов.
+  <!-- ==================== 3-COLUMN CONTRAST BLOCK (BOARDROOM / ABOUT / QUOTE) ==================== -->
+  <section id="about" class="bg-[#0A0E14] text-white border-y border-white/10">
+    <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-3">
+      <!-- Column 1: Sunset Boardroom Photo -->
+      <div class="relative min-h-[320px] lg:min-h-[430px] overflow-hidden bg-[#0E131B]">
+        <img
+          src="./img/office-boardroom.webp"
+          alt="Переговорная комната адвокатского бюро ГРИФОН · ПРАВО"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+        >
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0A0E14]/75 via-[#0A0E14]/20 to-transparent"></div>
+        <div class="relative z-10 p-8 sm:p-10">
+          <div class="text-[10px] uppercase tracking-[0.26em] text-white/80 leading-loose font-medium">
+            Опыт<br>
+            Принципы<br>
+            Результат
+          </div>
+          <div class="w-10 h-px bg-[#CFAF7B]/80 mt-4"></div>
+        </div>
+      </div>
+
+      <!-- Column 2: Why Choose Us -->
+      <div class="bg-[#0B111C] px-7 sm:px-10 lg:px-12 py-12 lg:py-16 flex flex-col justify-center border-y lg:border-y-0 lg:border-x border-white/10">
+        <div class="text-[11px] uppercase tracking-[0.24em] text-[#CFAF7B] mb-3">
+          Почему мы
+        </div>
+        <h2 class="font-serif-display text-3xl sm:text-4xl lg:text-[42px] leading-[1.06] font-medium text-white">
+          Современное адвокатское бюро вокруг интересов клиента
+        </h2>
+        <p class="mt-4 text-sm text-white/70 leading-relaxed font-light">
+          Мы объединяем глубокую судебную и налоговую экспертизу с персональным участием партнёров. Работаем без шаблонных отписок — формируем ясную стратегию, защищаем бизнес и отвечаем за измеримый правовой результат.
+        </p>
+        <div class="mt-7">
+          <a href="#cases" class="btn-gold inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-semibold">
+            <span>Смотреть выигранные дела</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 3: Black Marble Client Testimonial -->
+      <div class="bg-dark-marble px-7 sm:px-10 lg:px-12 py-12 lg:py-16 flex flex-col justify-center items-center text-center relative">
+        <div class="max-w-[340px]">
+          <div class="font-serif-display text-4xl text-[#CFAF7B]/60 leading-none mb-3" aria-hidden="true">“</div>
+          <blockquote class="font-serif-display italic text-2xl sm:text-[27px] leading-[1.32] text-white/95 font-normal">
+            Исключительная правовая поддержка. Выверенная стратегия, быстрая реакция и реальная вовлечённость в защиту наших активов.
+          </blockquote>
+          <div class="mt-6 flex items-center justify-center gap-3 text-[10px] uppercase tracking-[0.22em] text-[#CFAF7B]/90">
+            <span class="w-5 h-px bg-[#CFAF7B]/50"></span>
+            <span>Отзыв доверителя · ГК «СеверПром»</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WON CASES SECTION (LIGHT MARBLE) ==================== -->
+  <section id="cases" class="bg-light-marble text-[#11161F] py-16 sm:py-20">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div>
+          <div class="text-[11px] uppercase tracking-[0.24em] text-[#8A6D3B] font-medium mb-3">
+            Судебная и консалтинговая практика
+          </div>
+          <h2 class="font-serif-display text-4xl sm:text-[46px] leading-[1.04] font-medium text-[#11161F]">
+            Выигранные дела и кейсы
+          </h2>
+        </div>
+        <p class="text-xs sm:text-[13px] text-[#5B626E] max-w-sm leading-relaxed">
+          Наименования доверителей обезличены в соответствии с адвокатской тайной и соглашениями о конфиденциальности.
         </p>
       </div>
-      <form id="espo-form" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        <select id="e-practice" class="sm:col-span-2 bg-[#0C0F13] border border-white/15 px-3.5 py-3 text-xs text-white focus:outline-none focus:border-[#C8BCA6]">
-          <option value="tax">Налоговые споры</option>
-          <option value="corporate">Корпоративное право и M&amp;A</option>
-          <option value="defense">Защита активов собственников</option>
-        </select>
-        <input id="e-name" type="text" value="Алексей В." placeholder="Имя доверителя" class="bg-[#0C0F13] border border-white/15 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8BCA6]">
-        <input id="e-company" type="text" value="ГК «СеверСтальПром»" placeholder="Компания" class="bg-[#0C0F13] border border-white/15 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8BCA6]">
-        <input id="e-phone" type="tel" value="+7 (495) 701-44-09" placeholder="Телефон для связи" class="bg-[#0C0F13] border border-white/15 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8BCA6]">
-        <label class="flex items-center gap-2 text-xs text-[#B8B4AC] cursor-pointer px-1">
-          <input id="e-nda" type="checkbox" checked class="accent-[#C8BCA6]">
-          <span>Подписать NDA до звонка</span>
-        </label>
-        <button type="submit" class="sm:col-span-2 py-3.5 bg-[#D8CCB8] hover:bg-white text-[#0C0F13] font-semibold text-xs uppercase tracking-[0.15em] transition-colors cursor-pointer">
-          Отправить запрос партнёру →
-        </button>
-        <div id="espo-confirm" class="hidden sm:col-span-2 text-xs text-[#D8CCB8]"></div>
-      </form>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Case 1 -->
+        <article class="bg-white/90 rounded-2xl border border-[#11161F]/10 p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-5 border-b border-[#11161F]/10">
+              <span class="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#8A6D3B] bg-[#F4EFE4] px-3 py-1 rounded-full">
+                Налоги и споры
+              </span>
+              <span class="text-[11px] text-[#6E7580]">Арбитражный суд</span>
+            </div>
+
+            <div class="mt-5">
+              <div class="font-serif-display text-4xl sm:text-[42px] leading-none font-semibold text-[#11161F]">
+                4,2 млрд ₽
+              </div>
+              <div class="text-[11px] uppercase tracking-[0.16em] text-[#8A6D3B] mt-1.5">
+                Сохранённых активов холдинга
+              </div>
+            </div>
+
+            <h3 class="font-serif-display text-2xl leading-[1.2] font-medium text-[#11161F] mt-5">
+              Отмена доначислений по итогам выездной проверки
+            </h3>
+            <p class="text-xs sm:text-[13px] text-[#4E5560] leading-relaxed mt-3">
+              Оспорили претензии налогового органа по внутригрупповым поставкам промышленного предприятия в трёх инстанциях и сняли обеспечительные меры со счетов за 14 дней.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-[#11161F]/10 flex items-center justify-between gap-3">
+            <span class="text-xs font-medium text-[#11161F]">Полное снятие претензий</span>
+            <button type="button" data-case-practice="tax" class="case-select-btn text-xs font-semibold text-[#8A6D3B] hover:text-[#11161F] transition-colors cursor-pointer whitespace-nowrap">
+              Похожая задача →
+            </button>
+          </div>
+        </article>
+
+        <!-- Case 2 -->
+        <article class="bg-white/90 rounded-2xl border border-[#11161F]/10 p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-5 border-b border-[#11161F]/10">
+              <span class="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#8A6D3B] bg-[#F4EFE4] px-3 py-1 rounded-full">
+                Корпоративное право
+              </span>
+              <span class="text-[11px] text-[#6E7580]">Сделка M&amp;A</span>
+            </div>
+
+            <div class="mt-5">
+              <div class="font-serif-display text-4xl sm:text-[42px] leading-none font-semibold text-[#11161F]">
+                1,85 млрд ₽
+              </div>
+              <div class="text-[11px] uppercase tracking-[0.16em] text-[#8A6D3B] mt-1.5">
+                Стоимость защищённой доли
+              </div>
+            </div>
+
+            <h3 class="font-serif-display text-2xl leading-[1.2] font-medium text-[#11161F] mt-5">
+              Урегулирование корпоративного конфликта и выкуп долей
+            </h3>
+            <p class="text-xs sm:text-[13px] text-[#4E5560] leading-relaxed mt-3">
+              Пресекли попытку недружественного размытия капитала, подготовили корпоративный договор и сопроводили закрытие сделки по выкупу контрольного пакета.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-[#11161F]/10 flex items-center justify-between gap-3">
+            <span class="text-xs font-medium text-[#11161F]">Контроль сохранён за 6 недель</span>
+            <button type="button" data-case-practice="corporate" class="case-select-btn text-xs font-semibold text-[#8A6D3B] hover:text-[#11161F] transition-colors cursor-pointer whitespace-nowrap">
+              Похожая задача →
+            </button>
+          </div>
+        </article>
+
+        <!-- Case 3 -->
+        <article class="bg-white/90 rounded-2xl border border-[#11161F]/10 p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-5 border-b border-[#11161F]/10">
+              <span class="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#8A6D3B] bg-[#F4EFE4] px-3 py-1 rounded-full">
+                Частный капитал
+              </span>
+              <span class="text-[11px] text-[#6E7580]">Личный фонд</span>
+            </div>
+
+            <div class="mt-5">
+              <div class="font-serif-display text-4xl sm:text-[42px] leading-none font-semibold text-[#11161F]">
+                960 млн ₽
+              </div>
+              <div class="text-[11px] uppercase tracking-[0.16em] text-[#8A6D3B] mt-1.5">
+                Защищённый портфель активов
+              </div>
+            </div>
+
+            <h3 class="font-serif-display text-2xl leading-[1.2] font-medium text-[#11161F] mt-5">
+              Структурирование недвижимости и защита бенефициара
+            </h3>
+            <p class="text-xs sm:text-[13px] text-[#4E5560] leading-relaxed mt-3">
+              Провели правовой аудит 11 объектов коммерческой недвижимости в Москве, сняли титульные риски и оформили преемственное владение в российской юрисдикции.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-[#11161F]/10 flex items-center justify-between gap-3">
+            <span class="text-xs font-medium text-[#11161F]">Нулевые судебные риски</span>
+            <button type="button" data-case-practice="capital" class="case-select-btn text-xs font-semibold text-[#8A6D3B] hover:text-[#11161F] transition-colors cursor-pointer whitespace-nowrap">
+              Похожая задача →
+            </button>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <footer class="border-t border-white/10 py-8">
-    <div class="max-w-[1340px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs text-[#8E8A82]">
-      <span>© 2026 ГРИФОН · Адвокатское бюро · Москва</span>
-      <a href="/portfolio/" class="text-[#D8CCB8] underline underline-offset-4">← В портфолио</a>
+  <!-- ==================== CONFIDENTIAL NDA INTAKE FORM (DARK MARBLE) ==================== -->
+  <section id="consultation" class="bg-dark-marble text-white py-16 sm:py-20 border-t border-white/10">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Left Confidentiality Column -->
+        <div class="lg:col-span-5">
+          <div class="text-[11px] uppercase tracking-[0.24em] text-[#CFAF7B] mb-3">
+            Закрытый приём · Режим NDA
+          </div>
+          <h2 class="font-serif-display text-4xl sm:text-[46px] leading-[1.04] font-medium text-white">
+            Конфиденциальное обращение в бюро
+          </h2>
+          <p class="mt-4 text-sm text-white/70 leading-relaxed font-light">
+            Все переданные сведения защищены адвокатской тайной и хранятся в закрытом реестре бюро на территории Российской Федерации в строгом соответствии с 152-ФЗ.
+          </p>
+
+          <div class="mt-8 space-y-4">
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-white/[0.06] border border-[#CFAF7B]/30 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4 text-[#CFAF7B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-sm font-medium text-white">Соглашение о неразглашении до созвона</div>
+                <div class="text-xs text-white/60 mt-0.5">Направляем подписанный экземпляр NDA до раскрытия деталей вашего дела.</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-white/[0.06] border border-[#CFAF7B]/30 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4 text-[#CFAF7B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-sm font-medium text-white">Отклик профильного партнёра за 60 минут</div>
+                <div class="text-xs text-white/60 mt-0.5">Обращение сразу маршрутизируется руководителю нужной практики без посредников.</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-9 h-9 rounded-full bg-white/[0.06] border border-[#CFAF7B]/30 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-4 h-4 text-[#CFAF7B]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m5.25 2.25a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-sm font-medium text-white">Изолированное хранение данных в РФ</div>
+                <div class="text-xs text-white/60 mt-0.5">Персональные данные не передаются сторонним сервисам и фиксируются по 152-ФЗ.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Form Card -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl bg-[#101622]/95 border border-[#CFAF7B]/25 p-6 sm:p-8 shadow-2xl">
+            <form id="intake-form" class="space-y-5" novalidate>
+              <!-- Practice Quick Selector Chips -->
+              <div>
+                <label class="block text-[11px] uppercase tracking-[0.18em] text-[#CFAF7B] mb-2.5">
+                  Направление практики
+                </label>
+                <div id="practice-chips" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <button type="button" data-chip="corporate" class="practice-chip px-3 py-2 rounded-lg text-[11px] font-medium border border-[#CFAF7B] bg-[#CFAF7B]/15 text-white transition-colors cursor-pointer">
+                    Корпоративное
+                  </button>
+                  <button type="button" data-chip="tax" class="practice-chip px-3 py-2 rounded-lg text-[11px] font-medium border border-white/15 bg-white/[0.04] text-white/70 hover:text-white transition-colors cursor-pointer">
+                    Налоги и споры
+                  </button>
+                  <button type="button" data-chip="estate" class="practice-chip px-3 py-2 rounded-lg text-[11px] font-medium border border-white/15 bg-white/[0.04] text-white/70 hover:text-white transition-colors cursor-pointer">
+                    Недвижимость
+                  </button>
+                  <button type="button" data-chip="capital" class="practice-chip px-3 py-2 rounded-lg text-[11px] font-medium border border-white/15 bg-white/[0.04] text-white/70 hover:text-white transition-colors cursor-pointer">
+                    Частный капитал
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="intake-practice" class="block text-xs text-white/65 mb-1.5">Практика</label>
+                  <select id="intake-practice" class="w-full rounded-xl bg-[#0A0E15] border border-white/15 px-3.5 py-3 text-xs sm:text-[13px] text-white focus:outline-none focus:border-[#CFAF7B]">
+                    <option value="corporate">Корпоративное право</option>
+                    <option value="tax">Налоги и споры</option>
+                    <option value="estate">Недвижимость и активы</option>
+                    <option value="capital">Защита частного капитала</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="intake-task" class="block text-xs text-white/65 mb-1.5">Тип задачи</label>
+                  <select id="intake-task" class="w-full rounded-xl bg-[#0A0E15] border border-white/15 px-3.5 py-3 text-xs sm:text-[13px] text-white focus:outline-none focus:border-[#CFAF7B]">
+                    <option value="audit">Правовой аудит и оценка рисков</option>
+                    <option value="dispute">Судебный или налоговый спор</option>
+                    <option value="transaction">Сопровождение сделки / M&amp;A</option>
+                    <option value="protection">Защита активов и структурирование</option>
+                    <option value="retainer">Абонентское сопровождение бизнеса</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="intake-name" class="block text-xs text-white/65 mb-1.5">Имя доверителя *</label>
+                  <input id="intake-name" type="text" required placeholder="Например, Александр Воронов" class="w-full rounded-xl bg-[#0A0E15] border border-white/15 px-3.5 py-3 text-xs sm:text-[13px] text-white placeholder:text-white/35 focus:outline-none focus:border-[#CFAF7B]">
+                </div>
+
+                <div>
+                  <label for="intake-phone" class="block text-xs text-white/65 mb-1.5">Телефон для связи *</label>
+                  <input id="intake-phone" type="tel" required placeholder="+7 (999) 000-00-00" class="w-full rounded-xl bg-[#0A0E15] border border-white/15 px-3.5 py-3 text-xs sm:text-[13px] text-white placeholder:text-white/35 focus:outline-none focus:border-[#CFAF7B]">
+                </div>
+              </div>
+
+              <div>
+                <label for="intake-summary" class="block text-xs text-white/65 mb-1.5">Краткое описание ситуации (необязательно)</label>
+                <textarea id="intake-summary" rows="3" placeholder="Опишите суть вопроса в общих чертах — детали обсудим после подписания NDA" class="w-full rounded-xl bg-[#0A0E15] border border-white/15 px-3.5 py-3 text-xs sm:text-[13px] text-white placeholder:text-white/35 focus:outline-none focus:border-[#CFAF7B] resize-none"></textarea>
+              </div>
+
+              <div class="space-y-2.5 pt-1">
+                <label class="flex items-start gap-2.5 text-xs text-white/80 cursor-pointer">
+                  <input id="intake-nda" type="checkbox" checked class="mt-0.5 accent-[#CFAF7B] w-4 h-4 shrink-0">
+                  <span>Подготовить и направить подписанное соглашение о конфиденциальности (NDA) до звонка</span>
+                </label>
+
+                <label class="flex items-start gap-2.5 text-xs text-white/70 cursor-pointer">
+                  <input id="intake-consent" type="checkbox" checked class="mt-0.5 accent-[#CFAF7B] w-4 h-4 shrink-0">
+                  <span>Даю согласие на обработку персональных данных в локальном контуре РФ в соответствии с 152-ФЗ *</span>
+                </label>
+              </div>
+
+              <div id="intake-error" class="hidden rounded-xl bg-red-500/15 border border-red-400/35 px-4 py-2.5 text-xs text-red-200"></div>
+
+              <button type="submit" class="btn-gold w-full py-3.5 rounded-full text-[13px] font-semibold tracking-[0.02em] cursor-pointer">
+                Зарегистрировать конфиденциальное обращение →
+              </button>
+            </form>
+
+            <!-- Live Registered Ticket Confirmation -->
+            <div id="intake-success" class="hidden py-4 text-center sm:text-left">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#CFAF7B]/15 border border-[#CFAF7B]/40 text-[#CFAF7B] text-xs font-medium">
+                <span>✓ Обращение принято в закрытый реестр</span>
+              </div>
+
+              <div class="mt-5 flex flex-wrap items-baseline justify-between gap-4 pb-5 border-b border-white/10">
+                <div>
+                  <div class="text-[11px] uppercase tracking-[0.2em] text-white/50">Номер обращения</div>
+                  <div id="ticket-number" class="font-serif-display text-4xl sm:text-5xl font-semibold text-[#CFAF7B] mt-1">GRF-4821</div>
+                </div>
+                <div class="text-left sm:text-right">
+                  <div class="text-[11px] uppercase tracking-[0.2em] text-white/50">Режим защиты</div>
+                  <div id="ticket-security" class="text-sm font-medium text-white mt-1">NDA + 152-ФЗ РФ</div>
+                </div>
+              </div>
+
+              <dl class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3.5">
+                  <dt class="text-white/50">Практика</dt>
+                  <dd id="ticket-practice" class="text-white font-medium mt-1"></dd>
+                </div>
+                <div class="rounded-xl bg-white/[0.04] border border-white/10 p-3.5">
+                  <dt class="text-white/50">Тип задачи</dt>
+                  <dd id="ticket-task" class="text-white font-medium mt-1"></dd>
+                </div>
+              </dl>
+
+              <p id="ticket-note" class="mt-5 text-xs sm:text-[13px] text-white/75 leading-relaxed"></p>
+
+              <button type="button" id="ticket-reset" class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 hover:border-[#CFAF7B] text-xs text-white/85 hover:text-[#CFAF7B] transition-colors cursor-pointer">
+                ← Оформить ещё одно обращение
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </footer>
+  </section>
+
+  <!-- ==================== FINAL LIGHT CTA & CLEAN FOOTER ==================== -->
+  <section id="contacts" class="bg-light-marble text-[#11161F]">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-14 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-4">
+          <h2 class="font-serif-display text-4xl sm:text-[44px] leading-[1.04] font-medium text-[#11161F]">
+            Защитим ваши<br>
+            интересы сегодня.
+          </h2>
+        </div>
+
+        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center lg:items-start xl:items-center gap-4 lg:border-x lg:border-[#11161F]/10 lg:px-8">
+          <p class="text-xs sm:text-[13px] text-[#4E5560] leading-relaxed">
+            Запишитесь на закрытую консультацию и сделайте первый шаг к надёжной правовой позиции.
+          </p>
+          <a href="#consultation" class="btn-gold inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold shrink-0">
+            <span>Связаться с нами</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="lg:col-span-4 space-y-3 text-xs sm:text-[13px] text-[#2A313C] lg:pl-4">
+          <div class="flex items-start gap-3">
+            <svg class="w-4 h-4 text-[#8A6D3B] mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-5.6 7-11a7 7 0 10-14 0c0 5.4 7 11 7 11z"/>
+              <circle cx="12" cy="10" r="2.2"/>
+            </svg>
+            <div>
+              <div class="font-medium text-[#11161F]">Москва, Пресненская наб., 12</div>
+              <div class="text-[11px] text-[#5F6672]">Башня «Федерация» · Работаем по всей России</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-[#8A6D3B] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h2.2a1 1 0 01.95.68l1.2 3.6a1 1 0 01-.32 1.09l-1.5 1.2a13.5 13.5 0 006.4 6.4l1.2-1.5a1 1 0 011.09-.32l3.6 1.2a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.8 21 3 14.2 3 6V5z"/>
+            </svg>
+            <a href="tel:+74957408812" class="font-medium hover:text-[#8A6D3B] transition-colors">+7 (495) 740-88-12</a>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <svg class="w-4 h-4 text-[#8A6D3B] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V7a1 1 0 011-1zm0 1l8 6 8-6"/>
+            </svg>
+            <a href="mailto:partners@grifon-pravo.ru" class="font-medium hover:text-[#8A6D3B] transition-colors">partners@grifon-pravo.ru</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean Footer Bar -->
+    <footer class="border-t border-[#11161F]/10">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5E6570]">
+        <div class="flex items-center gap-2.5">
+          <span class="font-serif-display text-lg font-semibold tracking-[0.16em] text-[#11161F] uppercase">ГРИФОН · ПРАВО</span>
+          <span class="hidden sm:inline text-[#11161F]/25">|</span>
+          <span class="hidden sm:inline text-[11px]">Адвокатское бюро</span>
+        </div>
+
+        <nav class="flex flex-wrap items-center justify-center gap-5 text-[12px]">
+          <a href="#top" class="hover:text-[#11161F] transition-colors">Главная</a>
+          <a href="#about" class="hover:text-[#11161F] transition-colors">О бюро</a>
+          <a href="#practices" class="hover:text-[#11161F] transition-colors">Практики</a>
+          <a href="#cases" class="hover:text-[#11161F] transition-colors">Кейсы</a>
+          <a href="#consultation" class="hover:text-[#11161F] transition-colors">Консультация</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <a href="/portfolio/" class="font-medium text-[#8A6D3B] hover:text-[#11161F] transition-colors">
+            ← В портфолио
+          </a>
+          <span class="text-[#11161F]/30">·</span>
+          <span>© 2026</span>
+        </div>
+      </div>
+    </footer>
+  </section>
 
   <script>
-    document.getElementById("espo-form").onsubmit = (e) => {
-      e.preventDefault();
-      const name = document.getElementById("e-name").value.trim() || "Доверитель";
-      const out = document.getElementById("espo-confirm");
-      out.textContent = `✓ ${name}, ваше обращение зарегистрировано в закрытом реестре бюро. Старший партнёр свяжется с вами в течение часа.`;
-      out.classList.remove("hidden");
-    };
+    (function () {
+      const PRACTICE_DATA = {
+        corporate: {
+          tag: 'Практика 01 · Корпоративный консалтинг',
+          title: 'Корпоративное право',
+          desc: 'Защищаем интересы собственников и советов директоров при структурировании холдингов, закрытии сделок M&A и разрешении корпоративных конфликтов.',
+          partner: 'Дмитрий Соколов, управляющий партнёр',
+          sla: 'Ответ партнёра в течение 60 минут',
+          items: [
+            'Сопровождение сделок M&A и инвестиционных раундов',
+            'Подготовка акционерных и опционных соглашений',
+            'Правовой аудит (Due Diligence) активов и компаний',
+            'Защита от недружественных поглощений и споров участников'
+          ]
+        },
+        tax: {
+          tag: 'Практика 02 · Налоговая безопасность',
+          title: 'Налоги и споры',
+          desc: 'Сопровождаем выездные и камеральные проверки ФНС, формируем доказательную базу и защищаем руководителей от субсидиарной и налоговой ответственности.',
+          partner: 'Елена Морозова, старший партнёр',
+          sla: 'Срочный разбор в течение 45 минут',
+          items: [
+            'Сопровождение выездных и камеральных проверок ФНС',
+            'Досудебное и арбитражное обжалование доначислений',
+            'Снятие обеспечительных мер и блокировок счетов',
+            'Налоговый аудит и безопасное структурирование групп компаний'
+          ]
+        },
+        estate: {
+          tag: 'Практика 03 · Коммерческие объекты',
+          title: 'Недвижимость и активы',
+          desc: 'Обеспечиваем юридическую чистоту крупных сделок с коммерческой и элитной недвижимостью, защищаем права застройщиков, инвесторов и арендодателей.',
+          partner: 'Андрей Кравцов, партнёр практики',
+          sla: 'Первичный анализ в течение 90 минут',
+          items: [
+            'Глубокая проверка титула и истории объектов недвижимости',
+            'Сопровождение сделок купли-продажи и долгосрочной аренды',
+            'Земельные, строительные и инвестиционные споры',
+            'Снижение кадастровой стоимости и защита прав собственности'
+          ]
+        },
+        capital: {
+          tag: 'Практика 04 · Бенефициары и фонды',
+          title: 'Защита частного капитала',
+          desc: 'Выстраиваем конфиденциальную архитектуру владения семейными и личными активами в российской юрисдикции с гарантией преемственности.',
+          partner: 'Михаил Громов, старший партнёр',
+          sla: 'Приоритетная связь за 30 минут',
+          items: [
+            'Создание и сопровождение личных и наследственных фондов',
+            'Защита частных активов собственников бизнеса',
+            'Брачные договоры и имущественное планирование',
+            'Закрытое представительство интересов под строгим NDA'
+          ]
+        }
+      };
+
+      const practiceSelect = document.getElementById('intake-practice');
+      const taskSelect = document.getElementById('intake-task');
+      const detailPanel = document.getElementById('practice-detail-panel');
+      const cards = document.querySelectorAll('.practice-card');
+      const chips = document.querySelectorAll('.practice-chip');
+
+      function syncPracticeSelection(key, openPanel) {
+        if (!PRACTICE_DATA[key]) return;
+        practiceSelect.value = key;
+
+        cards.forEach((card) => {
+          card.classList.toggle('is-selected', card.dataset.practice === key);
+        });
+
+        chips.forEach((chip) => {
+          const active = chip.dataset.chip === key;
+          chip.classList.toggle('border-[#CFAF7B]', active);
+          chip.classList.toggle('bg-[#CFAF7B]/15', active);
+          chip.classList.toggle('text-white', active);
+          chip.classList.toggle('border-white/15', !active);
+          chip.classList.toggle('bg-white/[0.04]', !active);
+          chip.classList.toggle('text-white/70', !active);
+        });
+
+        if (openPanel) {
+          const data = PRACTICE_DATA[key];
+          document.getElementById('pd-tag').textContent = data.tag;
+          document.getElementById('pd-title').textContent = data.title;
+          document.getElementById('pd-desc').textContent = data.desc;
+          document.getElementById('pd-partner').textContent = data.partner;
+          document.getElementById('pd-sla').textContent = data.sla;
+
+          const list = document.getElementById('pd-items');
+          list.innerHTML = data.items
+            .map((item) => `<li class="flex items-start gap-2.5"><span class="text-[#CFAF7B] mt-0.5">◆</span><span>${item}</span></li>`)
+            .join('');
+
+          detailPanel.classList.remove('hidden');
+        }
+      }
+
+      cards.forEach((card) => {
+        card.addEventListener('click', () => {
+          syncPracticeSelection(card.dataset.practice, true);
+        });
+      });
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          syncPracticeSelection(chip.dataset.chip, false);
+        });
+      });
+
+      practiceSelect.addEventListener('change', (e) => {
+        syncPracticeSelection(e.target.value, false);
+      });
+
+      document.querySelectorAll('.case-select-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.casePractice;
+          syncPracticeSelection(key, false);
+          document.getElementById('consultation').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      function closeDetailPanel() {
+        detailPanel.classList.add('hidden');
+        cards.forEach((card) => card.classList.remove('is-selected'));
+      }
+
+      document.getElementById('pd-close').addEventListener('click', closeDetailPanel);
+      document.getElementById('pd-close-desktop').addEventListener('click', closeDetailPanel);
+
+      const form = document.getElementById('intake-form');
+      const errorBox = document.getElementById('intake-error');
+      const successBox = document.getElementById('intake-success');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        errorBox.classList.add('hidden');
+
+        const name = document.getElementById('intake-name').value.trim();
+        const phone = document.getElementById('intake-phone').value.trim();
+        const consent = document.getElementById('intake-consent').checked;
+        const nda = document.getElementById('intake-nda').checked;
+
+        if (!name) {
+          errorBox.textContent = 'Пожалуйста, укажите имя доверителя или представителя.';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        if (phone.replace(/\D/g, '').length < 10) {
+          errorBox.textContent = 'Пожалуйста, укажите корректный номер телефона (не менее 10 цифр).';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+        if (!consent) {
+          errorBox.textContent = 'Для регистрации обращения необходимо согласие на обработку данных по 152-ФЗ РФ.';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+
+        const caseNum = 'GRF-' + String(Math.floor(1000 + Math.random() * 9000));
+        const practiceLabel = practiceSelect.options[practiceSelect.selectedIndex].text;
+        const taskLabel = taskSelect.options[taskSelect.selectedIndex].text;
+
+        document.getElementById('ticket-number').textContent = caseNum;
+        document.getElementById('ticket-practice').textContent = practiceLabel;
+        document.getElementById('ticket-task').textContent = taskLabel;
+        document.getElementById('ticket-security').textContent = nda ? 'Строгий NDA + 152-ФЗ РФ' : 'Закрытый контур · 152-ФЗ РФ';
+        document.getElementById('ticket-note').textContent =
+          `${name}, ваше обращение зарегистрировано в закрытом реестре бюро под номером ${caseNum}. ` +
+          (nda
+            ? 'Дежурный старший партнёр подготовит соглашение NDA и свяжется с вами в течение 60 минут.'
+            : 'Дежурный старший партнёр выбранной практики свяжется с вами в течение 60 минут.');
+
+        form.classList.add('hidden');
+        successBox.classList.remove('hidden');
+      });
+
+      document.getElementById('ticket-reset').addEventListener('click', () => {
+        form.reset();
+        syncPracticeSelection('corporate', false);
+        successBox.classList.add('hidden');
+        form.classList.remove('hidden');
+      });
+    })();
   </script>
 </body>
 </html>
