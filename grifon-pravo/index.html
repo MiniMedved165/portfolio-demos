@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ГРИФОН · ПРАВО — Закрытый консалтинг · Локальная EspoCRM (РФ, 152-ФЗ)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #0C0F13; color: #ECE9E2; }
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <header class="sticky top-0 z-40 bg-[#0C0F13]/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-[1340px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <a href="/portfolio/" class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#9A958C] hover:text-white">← Портфолио</a>
+        <span class="h-3.5 w-[1px] bg-white/15"></span>
+        <span class="font-serif text-lg tracking-[0.22em] uppercase text-[#ECE9E2]">ГРИФОН <span class="text-[#C8BCA6]">· ПРАВО</span></span>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-[11px] font-mono uppercase tracking-[0.15em] text-[#9A958C]">
+        <span>Налоговые споры</span>
+        <span>M&amp;A и активы</span>
+        <span class="px-2.5 py-1 rounded border border-[#C8BCA6]/35 text-[#D8CCB8]">Self-Hosted EspoCRM · РФ</span>
+      </div>
+      <a href="#espo-contour" class="px-4 py-1.5 border border-[#C8BCA6]/50 hover:bg-[#C8BCA6] hover:text-[#0C0F13] text-[11px] font-mono uppercase tracking-[0.14em] transition-colors">
+        Запрос под NDA
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO: Sovereign Dark Luxury Editorial -->
+  <section class="relative overflow-hidden border-b border-white/10">
+    <div class="absolute inset-0">
+      <img src="./img/hero.webp" alt="ГРИФОН ПРАВО — монументальная архитектура" class="w-full h-full object-cover opacity-55">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0C0F13] via-[#0C0F13]/85 to-[#0C0F13]/35"></div>
+    </div>
+
+    <div class="relative z-10 max-w-[1340px] mx-auto px-6 lg:px-12 py-12 lg:py-16 min-h-[676px] grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 flex flex-col gap-6">
+        <div class="inline-flex items-center gap-3 text-[11px] font-mono uppercase tracking-[0.2em] text-[#C8BCA6]">
+          <span class="w-6 h-[1px] bg-[#C8BCA6]"></span>
+          <span>Закрытый правовой контур · 152-ФЗ РФ</span>
+        </div>
+
+        <h1 class="font-serif text-[52px] sm:text-[66px] leading-[0.96] font-normal text-white">
+          Защита капитала <br>и <em class="italic text-[#D8CCB8]">налоговая безопасность</em> бизнеса
+        </h1>
+
+        <p class="text-[14px] text-[#B8B4AC] leading-relaxed max-w-xl font-light">
+          Сопровождаем собственников и корпорации в спорах от 100 млн ₽. Все обращения фиксируются исключительно в локальной <strong class="text-white font-normal">Self-Hosted EspoCRM</strong> на собственном сервере в РФ без облаков и трансграничной передачи данных.
+        </p>
+
+        <div class="grid grid-cols-3 gap-6 pt-6 border-t border-white/15 max-w-lg">
+          <div>
+            <div class="font-serif text-2xl sm:text-[26px] text-[#D8CCB8] whitespace-nowrap">18.4 млрд ₽</div>
+            <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#8E8A82] mt-1">Защищено активов</div>
+          </div>
+          <div>
+            <div class="font-serif text-2xl sm:text-[26px] text-white whitespace-nowrap">0 облаков</div>
+            <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#8E8A82] mt-1">Контур EspoCRM РФ</div>
+          </div>
+          <div>
+            <div class="font-serif text-2xl sm:text-[26px] text-white whitespace-nowrap">HMAC-256</div>
+            <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#8E8A82] mt-1">Шифрование API</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Confidential NDA Request Box -->
+      <div class="lg:col-span-5 bg-[#12161C]/90 backdrop-blur-md border border-[#C8BCA6]/25 p-7 flex flex-col gap-4 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+          <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[#D8CCB8]">Прямая передача в EspoCRM</span>
+          <span class="text-[10px] font-mono text-emerald-400">● RU-DC-LOCAL</span>
+        </div>
+        <form id="espo-form" class="flex flex-col gap-3.5">
+          <div>
+            <label class="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#9A958C] mb-1">Практика (ACL-команда)</label>
+            <select id="e-practice" class="w-full bg-[#0C0F13] border border-white/15 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8BCA6]">
+              <option value="tax">Налоговые споры · ACL Team #01</option>
+              <option value="corporate">Корпоративное право и M&amp;A · ACL Team #02</option>
+              <option value="defense">Защита активов собственников · ACL Team #03</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <input id="e-name" type="text" value="Алексей В." placeholder="Имя доверителя" class="bg-[#0C0F13] border border-white/15 px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8BCA6]">
+            <input id="e-company" type="text" value="ГК «СеверСтальПром»" placeholder="Компания" class="bg-[#0C0F13] border border-white/15 px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8BCA6]">
+          </div>
+          <input id="e-phone" type="tel" value="+7 (495) 701-44-09" placeholder="Телефон для связи" class="bg-[#0C0F13] border border-white/15 px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#C8BCA6]">
+          <label class="flex items-center gap-2 text-xs text-[#B8B4AC] cursor-pointer">
+            <input id="e-nda" type="checkbox" checked class="accent-[#C8BCA6]">
+            <span>Пометить как NDA-Restricted (доступ только старшему партнёру)</span>
+          </label>
+          <button type="submit" class="w-full py-3 bg-[#D8CCB8] hover:bg-white text-[#0C0F13] font-semibold text-xs font-mono uppercase tracking-[0.15em] transition-colors cursor-pointer">
+            Записать в локальную EspoCRM →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Self-Hosted EspoCRM Audit Log & Backend Code -->
+  <section id="espo-contour" class="max-w-[1340px] mx-auto px-6 lg:px-12 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div class="lg:col-span-7 bg-[#12161C] border border-white/10 p-6 flex flex-col gap-4">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-[0.16em] text-[#C8BCA6]">Локальный контур EspoCRM (Docker · PostgreSQL · РФ)</span>
+          <h2 class="font-serif text-3xl text-white mt-0.5">Реестр обращений и ACL-аудит</h2>
+        </div>
+        <span class="text-[11px] font-mono text-emerald-400">152-ФЗ Compliant</span>
+      </div>
+      <div id="espo-list" class="space-y-3 text-xs"></div>
+    </div>
+
+    <div class="lg:col-span-5 bg-[#090B0E] border border-white/10 p-6 font-mono text-xs overflow-x-auto">
+      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4 text-[11px]">
+        <span class="text-[#D8CCB8]">backend/EspoCrmSelfHostedClient.php</span>
+        <span class="text-emerald-400">X-Hmac-Authorization</span>
+      </div>
+<pre class="text-[11px] leading-relaxed text-[#B8B4AC]"><code>// Подписанный HMAC-SHA256 запрос в локальный EspoCRM
+$hmac = hash_hmac('sha256', "POST /api/v1/Lead", $secret, true);
+$headers = [
+  'X-Api-Key: ' . $this->apiKey,
+  'X-Hmac-Authorization: ' . base64_encode("{$key}:{$hmac}")
+];
+
+$payload = [
+  'teamsIds'        => [$practice['teamId']], // ACL изоляция
+  'cConsent152Fz'   => true,
+  'cClientIpHash'   => hash('sha256', $ip . '|rf_salt'),
+  'cSecurityLevel'  => 'NDA-Restricted'
+];</code></pre>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/10 py-8">
+    <div class="max-w-[1340px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs font-mono text-[#8E8A82]">
+      <span>© 2026 ГРИФОН · ПРАВО · Демонстрация локальной EspoCRM (Self-Hosted РФ)</span>
+      <a href="/portfolio/" class="text-[#D8CCB8] underline underline-offset-4">← В портфолио Данила Буторова</a>
+    </div>
+  </footer>
+
+  <script>
+    const practiceMeta = {
+      tax: "Налоговые споры · ACL #01",
+      corporate: "Корпоративное право · ACL #02",
+      defense: "Защита активов · ACL #03"
+    };
+    const records = [
+      { id: "67a9f21c01", name: "Игорь М.", company: "ООО «ИнвестЛогистик»", acl: "Налоговые споры · ACL #01", nda: true, hash: "sha256:8f41...c92a" },
+      { id: "67a9f18b04", name: "Марина К.", company: "АО «УралХимПром»", acl: "Корпоративное право · ACL #02", nda: true, hash: "sha256:3b02...a11e" }
+    ];
+
+    function renderEspo() {
+      document.getElementById("espo-list").innerHTML = records.slice(0, 5).map(r => `
+        <div class="p-4 bg-[#0C0F13] border border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-[#D8CCB8]">Lead:${r.id}</span>
+              <span class="text-white font-medium">${r.name} · ${r.company}</span>
+            </div>
+            <div class="text-[11px] font-mono text-[#8E8A82] mt-1">${r.acl} · IP ${r.hash}</div>
+          </div>
+          <span class="px-2.5 py-1 text-[10px] font-mono border ${r.nda ? "border-[#C8BCA6]/40 text-[#D8CCB8] bg-[#C8BCA6]/10" : "border-white/15 text-slate-300"}">${r.nda ? "NDA-RESTRICTED" : "STANDARD-RF"}</span>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("espo-form").onsubmit = (e) => {
+      e.preventDefault();
+      records.unshift({
+        id: "67a9f" + Math.floor(10000 + Math.random() * 89999),
+        name: document.getElementById("e-name").value.trim() || "Доверитель",
+        company: document.getElementById("e-company").value.trim() || "Частный запрос",
+        acl: practiceMeta[document.getElementById("e-practice").value],
+        nda: document.getElementById("e-nda").checked,
+        hash: "sha256:" + Math.random().toString(16).slice(2, 6) + "..." + Math.random().toString(16).slice(2, 6)
+      });
+      renderEspo();
+      document.getElementById("espo-contour").scrollIntoView({ behavior: "smooth" });
+    };
+
+    renderEspo();
+  </script>
+</body>
+</html>
