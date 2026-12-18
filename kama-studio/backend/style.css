@@ -1,0 +1,15 @@
+/*
+Theme Name: KAMA STUDIO Architecture
+Theme URI: https://danil-butorov.ru/kama-studio/demo/
+Author: KAMA STUDIO Engineering
+Author URI: https://danil-butorov.ru/
+Description: Custom ultra-lightweight WordPress 6.7 architecture theme for KAMA STUDIO without page builders. Powered by Custom Post Types, programmatic ACF Pro Local JSON field groups, and transient-cached WP REST API endpoints.
+Version: 3.0.0
+Requires at least: 6.5
+Tested up to: 6.7
+Requires PHP: 8.2
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: kama-studio
+Tags: architecture, portfolio, minimal, custom-post-types, rest-api
+*/
