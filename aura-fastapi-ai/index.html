@@ -1,178 +1,796 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AURA — Привоз премиальных автомобилей под заказ из Европы и Кореи</title>
+  <title>AURA — Авто из Китая под ключ · Прямые поставки и расчёт стоимости</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background: #07080A; color: #F1F5F9; }
-    .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
+    :root {
+      --bg-page: #090A0D;
+      --bg-card: #121419;
+      --gold: #D8BA92;
+      --gold-strong: #E4C9A4;
+      --platinum: #E1E3E6;
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg-page);
+      color: #F3F4F6;
+    }
+    .font-display { font-family: 'Manrope', system-ui, sans-serif; }
     .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .faq-body { display: none; }
+    .faq-item.open .faq-body { display: block; }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
   </style>
 </head>
-<body class="min-h-screen antialiased">
-  <!-- FULL-BLEED AUTOMOTIVE STUDIO HERO (PORSCHE / POLESTAR CLEAN AESTHETIC) -->
-  <section class="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#07080A]">
-    <img src="./img/hero.webp" alt="AURA — премиальный автомобиль из Европы и Кореи" class="absolute inset-0 w-full h-full object-cover object-center">
-    <div class="absolute inset-0 bg-gradient-to-b from-[#07080A]/75 via-[#07080A]/20 to-[#07080A]/92"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-[#07080A]/80 via-[#07080A]/20 to-transparent"></div>
+<body class="min-h-screen antialiased selection:bg-[#D8BA92] selection:text-[#090A0D]">
 
-    <header class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between text-white">
-      <span class="font-display text-lg font-bold tracking-[0.28em] uppercase">AURA</span>
-      <nav class="hidden md:flex items-center gap-9 text-xs text-white/75">
-        <a href="#customs-calc" class="hover:text-white transition-colors">Калькулятор доставки</a>
-        <a href="#customs-calc" class="hover:text-white transition-colors">Европа и Корея</a>
-        <a href="#delivery-steps" class="hover:text-white transition-colors">Договор и гарантии</a>
+  <!-- ==================== 1. FULL-BLEED HERO ==================== -->
+  <section class="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#090A0D]">
+    <img src="./img/hero.webp" alt="Автомобиль из Китая на фоне вечернего Шанхая" class="absolute inset-0 w-full h-full object-cover object-right">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#090A0D] via-[#090A0D]/75 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#090A0D] via-transparent to-[#090A0D]/60"></div>
+
+    <!-- Top Navigation -->
+    <header class="relative z-20 max-w-[1360px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <span class="font-display text-sm sm:text-base font-extrabold tracking-[0.24em] uppercase text-white">AURA</span>
+        <span class="hidden sm:inline-block w-px h-3.5 bg-white/20"></span>
+        <span class="hidden sm:inline-block text-[11px] uppercase tracking-[0.2em] text-white/65">Авто из Китая</span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-8 text-xs text-white/75">
+        <a href="#catalog" class="hover:text-white transition-colors">Каталог</a>
+        <a href="#calculator" class="hover:text-white transition-colors">Калькулятор</a>
+        <a href="#why-us" class="hover:text-white transition-colors">Преимущества</a>
+        <a href="#stages" class="hover:text-white transition-colors">Этапы</a>
+        <a href="#faq" class="hover:text-white transition-colors">Вопросы</a>
       </nav>
+
       <div class="flex items-center gap-4">
         <a href="/portfolio/" class="text-[11px] text-white/55 hover:text-white transition-colors">← Портфолио</a>
-        <a href="#customs-calc" class="px-5 py-2 rounded-full border border-white/25 hover:bg-white hover:text-[#07080A] text-xs font-medium transition-all">
-          Подобрать авто
-        </a>
+        <span class="hidden sm:inline-block text-[11px] uppercase tracking-[0.2em] text-[#D8BA92]">Под ключ</span>
       </div>
     </header>
 
-    <!-- Clean Automotive Headline -->
-    <div class="relative z-10 max-w-[1400px] w-full mx-auto px-6 lg:px-12 my-auto py-8">
-      <div class="max-w-xl">
-        <span class="block text-[11px] uppercase tracking-[0.24em] text-[#D2B484] mb-4">Германия · Южная Корея · ОАЭ</span>
-        <h1 class="font-display text-5xl sm:text-6xl lg:text-[72px] font-semibold leading-[0.96] tracking-[-0.03em] text-white">
-          Премиальные авто под заказ за 24 дня
+    <!-- Main Hero Copy (Left-Aligned Editorial Layout) -->
+    <div class="relative z-10 max-w-[1360px] w-full mx-auto px-6 lg:px-12 my-auto py-12 lg:py-16">
+      <div class="max-w-xl flex flex-col items-start">
+        <h1 class="font-display font-extrabold tracking-[-0.03em] leading-[0.95] text-5xl sm:text-6xl lg:text-[76px] text-white">
+          Авто<br>
+          из Китая<br>
+          <span class="text-[#D8BA92] uppercase tracking-[-0.02em]">ПОД КЛЮЧ</span>
         </h1>
-        <p class="text-sm sm:text-base text-white/75 mt-5 max-w-md leading-relaxed font-light">
-          Находим проверенные автомобили без пробега по РФ, оформляем таможню и доставляем до вашего города с фиксацией цены в договоре.
+
+        <p class="mt-6 text-base sm:text-lg text-white/75 max-w-sm leading-relaxed font-normal">
+          Прямые поставки, полный контроль на всех этапах — от осмотра в Китае до выдачи с ЭПТС в вашем городе.
         </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a href="#calculator" class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#D8BA92] hover:bg-[#E4C9A4] text-[#090A0D] font-display font-bold text-sm transition-colors shadow-[0_12px_36px_-10px_rgba(216,186,146,0.55)]">
+            <span>Рассчитать стоимость</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#catalog" class="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-white text-sm font-medium backdrop-blur-md transition-colors">
+            <span>Каталог в наличии</span>
+          </a>
+        </div>
       </div>
     </div>
 
-    <!-- Clean Bottom Command Bar (Zero Technical Jargon) -->
-    <div class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pb-10">
-      <div class="bg-[#0E1117]/85 backdrop-blur-xl border border-white/15 rounded-2xl p-3 flex flex-col md:flex-row items-stretch md:items-center gap-3 shadow-2xl">
-        <input id="ai-prompt" type="text" value="BMW X5 30d 2023 из Германии, 58 000 EUR" class="flex-1 bg-transparent px-4 py-2 text-sm text-white placeholder-white/40 focus:outline-none">
-        <div class="flex flex-wrap gap-2">
-          <button data-preset="BMW X5 30d|58000|2993|2023|DE" class="p-btn px-3.5 py-2 rounded-xl bg-white/8 hover:bg-white/15 text-xs text-white/80 cursor-pointer transition-colors">BMW X5</button>
-          <button data-preset="Porsche Cayenne|76000|2995|2022|DE" class="p-btn px-3.5 py-2 rounded-xl bg-white/8 hover:bg-white/15 text-xs text-white/80 cursor-pointer transition-colors">Porsche Cayenne</button>
-          <button data-preset="Genesis GV80|44000|2497|2023|KR" class="p-btn px-3.5 py-2 rounded-xl bg-white/8 hover:bg-white/15 text-xs text-white/80 cursor-pointer transition-colors">Genesis GV80</button>
-          <button id="ai-calc-go" type="button" class="px-6 py-2.5 rounded-xl bg-white hover:bg-[#D2B484] text-[#07080A] font-semibold text-xs tracking-wide cursor-pointer transition-colors">
-            Рассчитать под ключ →
-          </button>
+    <!-- Bottom Minimal Metrics Strip -->
+    <div class="relative z-10 max-w-[1360px] w-full mx-auto px-6 lg:px-12 pb-8 pt-4">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 max-w-2xl border-t border-white/[0.12] pt-5 text-xs">
+        <div>
+          <div class="font-display text-lg sm:text-xl font-bold text-white">14–28 дней</div>
+          <div class="text-white/55 mt-0.5">Срок доставки по договору</div>
+        </div>
+        <div>
+          <div class="font-display text-lg sm:text-xl font-bold text-[#D8BA92]">до 25%</div>
+          <div class="text-white/55 mt-0.5">Выгода к ценам дилеров РФ</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+          <div class="font-display text-lg sm:text-xl font-bold text-white">480+ авто</div>
+          <div class="text-white/55 mt-0.5">Выдано с ЭПТС и СБКТС</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Детальный расчёт стоимости и этапы работы -->
-  <section id="customs-calc" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-    <div class="lg:col-span-7 bg-[#0E1117] border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col gap-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
-        <div>
-          <span class="text-[11px] uppercase tracking-[0.16em] text-[#C8A46B]">Предварительный расчёт под ключ</span>
-          <h2 id="res-model" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">BMW X5 30d (2023 · 2 993 см³)</h2>
+  <!-- ==================== 2. LIGHT PLATINUM SECTION: ПОЧЕМУ ВЫБИРАЮТ НАС + КОНТЕЙНЕРОВОЗ ==================== -->
+  <section id="why-us" class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 pt-6 pb-10">
+    <!-- Light Platinum Card -->
+    <div class="relative rounded-[28px] sm:rounded-[34px] overflow-hidden bg-[#DFE2E6] text-[#111317] shadow-2xl">
+      <img src="./img/detail-rear.webp" alt="Премиальный кроссовер из Китая" class="absolute inset-0 w-full h-full object-cover object-right opacity-95">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#DFE2E6] via-[#DFE2E6]/90 lg:via-[#DFE2E6]/75 to-transparent"></div>
+
+      <div class="relative z-10 p-7 sm:p-11 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.02] text-[#111317]">
+            Почему<br>выбирают нас?
+          </h2>
+          <p class="text-sm sm:text-base text-[#3E434C] max-w-md leading-relaxed">
+            Надёжный партнёр в импорте автомобилей из Китая: работаем напрямую с дилерскими площадками в Шанхае, Чэнду и Хоргосе.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2">
+            <div class="p-4 rounded-2xl bg-white/75 backdrop-blur-md border border-black/[0.08]">
+              <div class="text-xs font-mono text-[#8C6A3E] font-semibold">01 · ПРОВЕРКА</div>
+              <div class="font-display font-bold text-sm text-[#111317] mt-1">Осмотр по 140 пунктам</div>
+              <p class="text-xs text-[#4B515B] mt-1 leading-relaxed">Толщиномер, эндоскоп, диагностика батареи и видеоотчёт до оплаты.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/75 backdrop-blur-md border border-black/[0.08]">
+              <div class="text-xs font-mono text-[#8C6A3E] font-semibold">02 · ДОГОВОР</div>
+              <div class="font-display font-bold text-sm text-[#111317] mt-1">Фиксация цены</div>
+              <p class="text-xs text-[#4B515B] mt-1 leading-relaxed">Прозрачный инвойс напрямую в Китай без скрытых комиссий.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/75 backdrop-blur-md border border-black/[0.08]">
+              <div class="text-xs font-mono text-[#8C6A3E] font-semibold">03 · ЗАЩИТА</div>
+              <div class="font-display font-bold text-sm text-[#111317] mt-1">Страховка груза</div>
+              <p class="text-xs text-[#4B515B] mt-1 leading-relaxed">Полное страхование автомобиля на всём пути автовоза до вашего города.</p>
+            </div>
+          </div>
         </div>
-        <span id="res-days" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 text-xs">Доставка: 24–32 дня</span>
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
-        <div class="p-3.5 rounded-xl bg-[#07080A] border border-white/10">
-          <div class="text-[10px] text-slate-400">АВТО (НЕТТО)</div>
-          <div id="r-car" class="text-base font-bold text-white mt-1">5 945 000 ₽</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-[#07080A] border border-white/10">
-          <div class="text-[10px] text-slate-400">ПОШЛИНА ЕАЭС</div>
-          <div id="r-duty" class="text-base font-bold text-white mt-1">920 348 ₽</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-[#07080A] border border-white/10">
-          <div class="text-[10px] text-slate-400">УТИЛЬСБОР (ФИЗ)</div>
-          <div id="r-util" class="text-base font-bold text-emerald-400 mt-1">5 200 ₽</div>
-        </div>
-        <div class="p-3.5 rounded-xl bg-[#07080A] border border-white/10">
-          <div class="text-[10px] text-slate-400">ЛОГИСТИКА + БРОКЕР</div>
-          <div id="r-log" class="text-base font-bold text-white mt-1">420 000 ₽</div>
-        </div>
-      </div>
+      <!-- Embedded Cargo Ship Banner inside the Light-to-Dark Rhythm -->
+      <div class="relative z-10 px-4 sm:px-6 lg:px-8 pb-5 sm:pb-7">
+        <div class="relative rounded-[22px] overflow-hidden border border-white/15 bg-[#101318] min-h-[190px] sm:min-h-[220px] flex items-center">
+          <img src="./img/cargo-ship.webp" alt="Прямые логистические поставки из Китая" class="absolute inset-0 w-full h-full object-cover object-left">
+          <div class="absolute inset-0 bg-gradient-to-r from-black/25 via-[#0D1015]/75 to-[#0D1015]/95"></div>
 
-      <div class="p-4 rounded-xl bg-[#C8A46B]/10 border border-[#C8A46B]/35 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <div class="text-[11px] uppercase tracking-[0.14em] text-[#C8A46B]">Итоговая стоимость в Москве</div>
-          <div id="r-verdict" class="text-xs text-slate-200 mt-1">Проходной автомобиль 3–5 лет с льготным утильсбором 5 200 ₽ и полным пакетом документов ЭПТС.</div>
+          <div class="relative z-10 w-full p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-end gap-6">
+            <div class="md:w-1/2 lg:w-[44%] flex flex-col gap-2 text-white">
+              <span class="text-[10.5px] font-mono uppercase tracking-[0.2em] text-[#D8BA92]">Собственная логистика</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold leading-tight">Прямые поставки из Китая</h3>
+              <p class="text-xs sm:text-sm text-white/75 leading-relaxed">
+                Без посредников и переплат. Еженедельные отправки автовозами и контейнерами через Владивосток и Хоргос с онлайн-трекингом груза.
+              </p>
+            </div>
+          </div>
         </div>
-        <div id="r-total" class="font-display text-3xl font-bold text-[#C8A46B]">7 290 548 ₽</div>
       </div>
     </div>
+  </section>
 
-    <div id="delivery-steps" class="lg:col-span-5 bg-[#0E1117] border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col gap-5">
+  <!-- ==================== 3. КАТАЛОГ АВТОМОБИЛЕЙ ==================== -->
+  <section id="catalog" class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
       <div>
-        <span class="text-[11px] uppercase tracking-[0.16em] text-[#C8A46B]">Прозрачная схема сделки</span>
-        <h3 class="font-display text-2xl font-bold text-white mt-1">Этапы доставки и гарантии</h3>
+        <span class="text-[11px] uppercase tracking-[0.22em] text-white/55">Каталог автомобилей</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.04] text-white mt-2">
+          Актуальные авто из Китая<br>в наличии и под заказ
+        </h2>
       </div>
-      <ol class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
-        <li class="flex items-start gap-3">
-          <span class="text-[#C8A46B] font-mono text-xs mt-1">01</span>
-          <span>Подбор по дилерским базам Германии и Кореи, полная проверка ЛКП и истории обслуживания на месте.</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="text-[#C8A46B] font-mono text-xs mt-1">02</span>
-          <span>Официальный договор с фиксацией конечной суммы и страхованием груза на весь маршрут автовоза.</span>
-        </li>
-        <li class="flex items-start gap-3">
-          <span class="text-[#C8A46B] font-mono text-xs mt-1">03</span>
-          <span>Таможенная очистка, лаборатория СБКТС, действующий ЭПТС и выдача автомобиля в Москве или вашем городе.</span>
-        </li>
-      </ol>
-      <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3 text-xs text-slate-400">
-        <span>Офис в Москве · Пресненская наб., 12</span>
-        <span class="text-[#C8A46B]">+7 (495) 000-24-80</span>
+
+      <!-- Interactive Category Filters -->
+      <div class="flex flex-wrap items-center gap-2" id="cat-filters">
+        <button data-pt="all" type="button" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-[#D8BA92] text-[#090A0D] transition-colors cursor-pointer">Все модели</button>
+        <button data-pt="ice" type="button" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/[0.08] text-white/80 hover:bg-white/[0.15] transition-colors cursor-pointer">Бензин (ДВС)</button>
+        <button data-pt="hybrid" type="button" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/[0.08] text-white/80 hover:bg-white/[0.15] transition-colors cursor-pointer">Гибриды</button>
+        <button data-pt="ev" type="button" class="cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/[0.08] text-white/80 hover:bg-white/[0.15] transition-colors cursor-pointer">Электро</button>
+      </div>
+    </div>
+
+    <div id="catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+  </section>
+
+  <!-- ==================== 4. УМНЫЙ ПОДБОР И КАЛЬКУЛЯТОР ПОД КЛЮЧ ==================== -->
+  <section id="calculator" class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 py-10 sm:py-14">
+    <div class="rounded-[28px] sm:rounded-[34px] bg-[#111318] border border-white/10 p-6 sm:p-9 lg:p-11 flex flex-col gap-8">
+      <!-- Top Smart Search Bar -->
+      <div class="flex flex-col gap-4 pb-7 border-b border-white/10">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-[#D8BA92]">Интеллектуальный подбор и смета</span>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-[-0.02em] text-white mt-1">
+              Рассчитайте точную стоимость под ключ
+            </h2>
+          </div>
+          <span class="text-xs text-white/55">Актуальный курс: 1 ¥ = 13,20 ₽ · 1 € = 102,50 ₽</span>
+        </div>
+
+        <form id="smart-search-form" class="flex flex-col lg:flex-row gap-3">
+          <input id="smart-query" type="text" value="Geely Monjaro 2024 полный привод в Москву" placeholder="Опишите авто: например «гибрид до 3.5 млн в Екатеринбург» или «Zeekr 001»" class="flex-1 bg-[#090A0D] border border-white/15 focus:border-[#D8BA92] rounded-2xl px-4 py-3.5 text-sm text-white placeholder-white/35 focus:outline-none">
+          <button type="submit" class="px-7 py-3.5 rounded-2xl bg-[#D8BA92] hover:bg-[#E4C9A4] text-[#090A0D] font-display font-bold text-sm transition-colors cursor-pointer shrink-0">
+            Подобрать и рассчитать →
+          </button>
+        </form>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-white/45 mr-1">Быстрые запросы:</span>
+          <button type="button" data-q="BYD Song Plus гибрид до 3.3 млн в Москву" class="q-chip px-3 py-1.5 rounded-full bg-white/[0.07] hover:bg-white/[0.14] text-white/80 cursor-pointer transition-colors">Гибрид до 3.3 млн</button>
+          <button type="button" data-q="Geely Monjaro 2024 4WD в Екатеринбург" class="q-chip px-3 py-1.5 rounded-full bg-white/[0.07] hover:bg-white/[0.14] text-white/80 cursor-pointer transition-colors">Geely Monjaro 2024</button>
+          <button type="button" data-q="Li Auto L7 Ultra в Краснодар" class="q-chip px-3 py-1.5 rounded-full bg-white/[0.07] hover:bg-white/[0.14] text-white/80 cursor-pointer transition-colors">Семейный Li Auto L7</button>
+          <button type="button" data-q="Zeekr 001 электро в Санкт-Петербург" class="q-chip px-3 py-1.5 rounded-full bg-white/[0.07] hover:bg-white/[0.14] text-white/80 cursor-pointer transition-colors">Электро Zeekr 001</button>
+        </div>
+
+        <div id="smart-match-banner" class="p-4 rounded-2xl bg-[#D8BA92]/10 border border-[#D8BA92]/30 text-xs sm:text-sm text-[#F3E5D0] flex flex-wrap items-center justify-between gap-3">
+          <span id="smart-match-text">Подобрано оптимальное совпадение: <strong>Geely Monjaro 2.0T 4WD (2024)</strong> — выгода к дилеру в РФ около 940 000 ₽.</span>
+          <span id="smart-match-days" class="font-mono text-xs text-[#D8BA92]">Доставка: 21–28 дней</span>
+        </div>
+      </div>
+
+      <!-- Calculator Controls + Live Breakdown -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+          <div class="sm:col-span-2">
+            <label class="block text-white/55 mb-1.5">Автомобиль</label>
+            <input id="c-model" type="text" value="Geely Monjaro 2.0T 4WD" class="w-full bg-[#090A0D] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#D8BA92]">
+          </div>
+          <div>
+            <label class="block text-white/55 mb-1.5">Цена в Китае (¥ юаней)</label>
+            <input id="c-cny" type="number" step="1000" value="169700" class="w-full bg-[#090A0D] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-[#D8BA92]">
+          </div>
+          <div>
+            <label class="block text-white/55 mb-1.5">Тип двигателя</label>
+            <select id="c-pt" class="w-full bg-[#090A0D] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#D8BA92]">
+              <option value="ice" selected>Бензин (ДВС)</option>
+              <option value="hybrid">Гибрид</option>
+              <option value="ev">Электромобиль</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-white/55 mb-1.5">Объём двигателя (см³)</label>
+            <input id="c-cc" type="number" step="50" value="1969" class="w-full bg-[#090A0D] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm font-mono text-white focus:outline-none focus:border-[#D8BA92]">
+          </div>
+          <div>
+            <label class="block text-white/55 mb-1.5">Год выпуска</label>
+            <select id="c-year" class="w-full bg-[#090A0D] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#D8BA92]">
+              <option value="2025">2025 (новый)</option>
+              <option value="2024" selected>2024</option>
+              <option value="2023">2023 (проходной 3–5 лет)</option>
+              <option value="2022">2022 (проходной 3–5 лет)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-white/55 mb-1.5">Город получения</label>
+            <select id="c-city" class="w-full bg-[#090A0D] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#D8BA92]">
+              <option value="Москва" selected>Москва (21–28 дней)</option>
+              <option value="Екатеринбург">Екатеринбург (20–25 дней)</option>
+              <option value="Санкт-Петербург">Санкт-Петербург (23–30 дней)</option>
+              <option value="Краснодар">Краснодар (22–29 дней)</option>
+              <option value="Новосибирск">Новосибирск (18–23 дня)</option>
+              <option value="Владивосток">Владивосток (14–18 дней)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-white/55 mb-1.5">Оформление</label>
+            <select id="c-buyer" class="w-full bg-[#090A0D] border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#D8BA92]">
+              <option value="personal" selected>Для себя (льготный утиль)</option>
+              <option value="commercial">Коммерческий / юрлицо</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Detailed Breakdown Panel -->
+        <div class="lg:col-span-7 rounded-2xl bg-[#090A0D] border border-white/10 p-6 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.16em] text-white/50">Детальная смета под ключ</div>
+              <div id="out-title" class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Geely Monjaro 2.0T 4WD · 2024</div>
+            </div>
+            <span id="out-savings" class="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-medium">Экономия ~940 000 ₽ к РФ</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#121419] border border-white/[0.08]">
+              <div class="text-white/50">Выкуп в Китае</div>
+              <div id="out-car" class="font-mono text-base font-semibold text-white mt-1">2 240 040 ₽</div>
+              <div id="out-cny" class="font-mono text-[11px] text-white/45 mt-0.5">169 700 ¥</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#121419] border border-white/[0.08]">
+              <div class="text-white/50">Таможня ЕАЭС</div>
+              <div id="out-duty" class="font-mono text-base font-semibold text-white mt-1">1 036 200 ₽</div>
+              <div class="text-[11px] text-white/45 mt-0.5">Официальная очистка</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#121419] border border-white/[0.08]">
+              <div class="text-white/50">Утильсбор РФ</div>
+              <div id="out-util" class="font-mono text-base font-semibold text-emerald-400 mt-1">3 400 ₽</div>
+              <div id="out-util-note" class="text-[11px] text-white/45 mt-0.5">Льготная ставка</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#121419] border border-white/[0.08]">
+              <div class="text-white/50">СБКТС, ЭПТС, брокер</div>
+              <div id="out-docs" class="font-mono text-base font-semibold text-white mt-1">95 000 ₽</div>
+              <div class="text-[11px] text-white/45 mt-0.5">Полный пакет документов</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#121419] border border-white/[0.08] col-span-2">
+              <div class="text-white/50">Логистика и автовоз</div>
+              <div class="flex items-baseline justify-between gap-2 mt-1">
+                <span id="out-log" class="font-mono text-base font-semibold text-white">275 000 ₽</span>
+                <span id="out-city-days" class="text-xs text-[#D8BA92]">до г. Москва · 21–28 дней</span>
+              </div>
+              <div class="text-[11px] text-white/45 mt-0.5">Включая страхование на весь маршрут</div>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-[#D8BA92]/[0.12] border border-[#D8BA92]/35 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.16em] text-[#D8BA92]">Итого под ключ в вашем городе</div>
+              <div id="out-total" class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-0.5">3 649 640 ₽</div>
+            </div>
+            <button id="fix-quote-btn" type="button" class="px-6 py-3.5 rounded-full bg-[#D8BA92] hover:bg-[#E4C9A4] text-[#090A0D] font-display font-bold text-xs uppercase tracking-[0.1em] transition-colors cursor-pointer">
+              Зафиксировать расчёт →
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- ==================== 5. 5 ПРОЗРАЧНЫХ ЭТАПОВ ДОСТАВКИ ==================== -->
+  <section id="stages" class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 py-12 sm:py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.22em] text-[#D8BA92]">Полный контроль</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.02em] text-white mt-1">
+          5 этапов от заявки до ключей
+        </h2>
+      </div>
+      <p class="text-xs sm:text-sm text-white/60 max-w-md">
+        На каждом этапе присылаем фото- и видеоподтверждения, копии деклараций и трек-номер движения автовоза в Telegram.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div class="p-6 rounded-2xl bg-[#111318] border border-white/10 flex flex-col justify-between gap-5">
+        <span class="font-mono text-xs text-[#D8BA92]">01 / ДЕНЬ 1</span>
+        <div>
+          <h3 class="font-display text-lg font-bold text-white">Подбор и договор</h3>
+          <p class="text-xs text-white/65 mt-2 leading-relaxed">Фиксируем комплектацию, максимальный бюджет и сроки в официальном договоре.</p>
+        </div>
+      </div>
+      <div class="p-6 rounded-2xl bg-[#111318] border border-white/10 flex flex-col justify-between gap-5">
+        <span class="font-mono text-xs text-[#D8BA92]">02 / ДНИ 2–4</span>
+        <div>
+          <h3 class="font-display text-lg font-bold text-white">Осмотр в Китае</h3>
+          <p class="text-xs text-white/65 mt-2 leading-relaxed">Наш эксперт проверяет кузов, салон, VIN и электронику, отправляет 60+ фото и видео.</p>
+        </div>
+      </div>
+      <div class="p-6 rounded-2xl bg-[#111318] border border-white/10 flex flex-col justify-between gap-5">
+        <span class="font-mono text-xs text-[#D8BA92]">03 / ДНИ 5–14</span>
+        <div>
+          <h3 class="font-display text-lg font-bold text-white">Оплата и вывоз</h3>
+          <p class="text-xs text-white/65 mt-2 leading-relaxed">Оплата авто напрямую по банковскому инвойсу в юанях и отправка на границу со страховкой.</p>
+        </div>
+      </div>
+      <div class="p-6 rounded-2xl bg-[#111318] border border-white/10 flex flex-col justify-between gap-5">
+        <span class="font-mono text-xs text-[#D8BA92]">04 / ДНИ 15–20</span>
+        <div>
+          <h3 class="font-display text-lg font-bold text-white">Таможня и ЭПТС</h3>
+          <p class="text-xs text-white/65 mt-2 leading-relaxed">Таможенная очистка, прохождение испытательной лаборатории СБКТС и выпуск действующего ЭПТС.</p>
+        </div>
+      </div>
+      <div class="p-6 rounded-2xl bg-[#161920] border border-[#D8BA92]/35 flex flex-col justify-between gap-5">
+        <span class="font-mono text-xs text-[#D8BA92]">05 / ДНИ 21–28</span>
+        <div>
+          <h3 class="font-display text-lg font-bold text-white">Выдача ключей</h3>
+          <p class="text-xs text-white/75 mt-2 leading-relaxed">Доставка автовозом до вашего города, приёмка автомобиля и помощь с постановкой на учёт.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. НЕДАВНИЕ ВЫДАЧИ И FAQ ==================== -->
+  <section id="faq" class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- Recent Deliveries -->
+    <div class="lg:col-span-5 flex flex-col gap-4">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.2em] text-[#D8BA92]">Реальные выдачи</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Привезли клиентам</h2>
+      </div>
+      <div class="space-y-3">
+        <div class="p-4 rounded-2xl bg-[#111318] border border-white/10 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-display font-bold text-sm text-white">Geely Monjaro Flagship · 2024</div>
+            <div class="text-xs text-white/55 mt-0.5">Екатеринбург · доставлен за 22 дня</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="font-mono text-sm font-bold text-[#D8BA92]">3 620 000 ₽</div>
+            <div class="text-[11px] text-emerald-400">−910 000 ₽ к дилеру</div>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#111318] border border-white/10 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-display font-bold text-sm text-white">Li Auto L7 Ultra · 2024</div>
+            <div class="text-xs text-white/55 mt-0.5">Москва · доставлен за 25 дней</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="font-mono text-sm font-bold text-[#D8BA92]">6 340 000 ₽</div>
+            <div class="text-[11px] text-emerald-400">−1 020 000 ₽ к дилеру</div>
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#111318] border border-white/10 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-display font-bold text-sm text-white">BYD Song Plus DM-i · 2024</div>
+            <div class="text-xs text-white/55 mt-0.5">Краснодар · доставлен за 24 дня</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="font-mono text-sm font-bold text-[#D8BA92]">3 140 000 ₽</div>
+            <div class="text-[11px] text-emerald-400">−740 000 ₽ к дилеру</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accordion FAQ -->
+    <div class="lg:col-span-7 flex flex-col gap-4">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.2em] text-[#D8BA92]">Частые вопросы</span>
+        <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-1">Всё о доставке и документах</h2>
+      </div>
+      <div class="space-y-2.5">
+        <div class="faq-item open rounded-2xl bg-[#111318] border border-white/10">
+          <button type="button" class="faq-trigger w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
+            <span class="font-display font-semibold text-sm sm:text-base text-white">Как происходит оплата автомобиля и безопасно ли это?</span>
+            <span class="faq-plus text-xl text-[#D8BA92] transition-transform leading-none">+</span>
+          </button>
+          <div class="faq-body px-5 pb-4 text-xs sm:text-sm text-white/65 leading-relaxed">
+            Оплата делится на прозрачные этапы по договору: вы оплачиваете стоимость автомобиля напрямую по официальному банковскому инвойсу после утверждения фото- и видеоотчёта осмотра, а таможенные платежи — по квитанциям ФТС на своё имя.
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-[#111318] border border-white/10">
+          <button type="button" class="faq-trigger w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
+            <span class="font-display font-semibold text-sm sm:text-base text-white">Подойдёт ли льготный утильсбор и встанет ли авто на учёт в ГИБДД?</span>
+            <span class="faq-plus text-xl text-[#D8BA92] transition-transform leading-none">+</span>
+          </button>
+          <div class="faq-body px-5 pb-4 text-xs sm:text-sm text-white/65 leading-relaxed">
+            Да. При оформлении автомобиля с объёмом двигателя до 3.0 л для личного пользования действует льготный утилизационный сбор (3 400 ₽ для авто младше 3 лет и 5 200 ₽ для 3–5 лет). Вы получаете действующий ЭПТС со статусом «Действующий», СБКТС и ТПО — регистрация в ГИБДД проходит за один визит.
+          </div>
+        </div>
+
+        <div class="faq-item rounded-2xl bg-[#111318] border border-white/10">
+          <button type="button" class="faq-trigger w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer">
+            <span class="font-display font-semibold text-sm sm:text-base text-white">Делаете ли русификацию мультимедиа и установку SIM-карты?</span>
+            <span class="faq-plus text-xl text-[#D8BA92] transition-transform leading-none">+</span>
+          </button>
+          <div class="faq-body px-5 pb-4 text-xs sm:text-sm text-white/65 leading-relaxed">
+            По желанию перед выдачей устанавливаем полный русский язык интерфейса, Яндекс Навигатор, мастер-аккаунт для Li Auto / Zeekr и российскую SIM-карту, а также делаем оклейку зон риска бронеплёнкой.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. ФИНАЛЬНАЯ CTA-СЕКЦИЯ НА ГОРНОЙ ДОРОГЕ ==================== -->
+  <section id="lead-cta" class="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-12 pt-8 pb-16">
+    <div class="relative rounded-[28px] sm:rounded-[34px] overflow-hidden bg-[#D5D8DC] text-[#111317] shadow-2xl">
+      <img src="./img/mountain-cta.webp" alt="Горная дорога — привезём ваш автомобиль из Китая" class="absolute inset-0 w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#DFE2E6]/92 via-[#DFE2E6]/70 to-[#111317]/40"></div>
+
+      <div class="relative z-10 p-7 sm:p-11 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 flex flex-col gap-4">
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.02] text-[#111317]">
+            Привезём<br>ваш автомобиль<br>из Китая
+          </h2>
+          <p class="text-sm sm:text-base text-[#2E333B] max-w-md leading-relaxed">
+            Оставьте заявку — мы рассчитаем точную стоимость с учётом всех расходов и пришлём 3 проверенных варианта с китайских площадок за 2 часа.
+          </p>
+        </div>
+
+        <form id="lead-form" class="lg:col-span-6 bg-[#101217]/90 backdrop-blur-xl text-white rounded-3xl p-6 sm:p-7 border border-white/15 flex flex-col gap-3.5 shadow-2xl">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="l-name" type="text" required placeholder="Ваше имя" class="bg-[#1A1D24] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/45 focus:outline-none focus:border-[#D8BA92]">
+            <input id="l-phone" type="tel" required placeholder="+7 (999) 000-00-00" class="bg-[#1A1D24] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/45 focus:outline-none focus:border-[#D8BA92]">
+          </div>
+          <input id="l-car" type="text" value="Geely Monjaro 2.0T 4WD (2024)" placeholder="Какая модель или бюджет интересует?" class="bg-[#1A1D24] border border-white/15 rounded-xl px-4 py-3 text-sm text-white placeholder-white/45 focus:outline-none focus:border-[#D8BA92]">
+          <button type="submit" class="w-full py-4 rounded-full bg-[#090A0D] hover:bg-[#D8BA92] hover:text-[#090A0D] border border-white/15 text-white font-display font-bold text-sm transition-colors cursor-pointer flex items-center justify-center gap-2">
+            <span>Оставить заявку</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <div id="lead-ok" class="hidden p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-xs leading-relaxed"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
   <footer class="border-t border-white/10 py-8">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs text-slate-400">
-      <span>© 2026 AURA · Доставка премиальных автомобилей из Европы, Кореи и ОАЭ</span>
-      <a href="/portfolio/" class="text-[#C8A46B] underline underline-offset-4">← В портфолио Данила Буторова</a>
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap items-center justify-between gap-4 text-xs text-white/50">
+      <span>© 2026 AURA · Прямой импорт автомобилей из Китая под ключ · Москва · Владивосток · Шанхай</span>
+      <a href="/portfolio/" class="text-[#D8BA92] hover:text-white underline underline-offset-4 transition-colors">← В портфолио Данила Буторова</a>
     </div>
   </footer>
 
   <script>
-    const EUR = 102.5;
-    function calcAuto(model, priceEur, cc, year, origin) {
-      const carRub = Math.round(priceEur * EUR);
-      const rate = cc <= 1800 ? 2.5 : cc <= 2300 ? 2.7 : cc <= 3000 ? 3.0 : 3.6;
-      const dutyRub = Math.round(cc * rate * EUR);
-      const utilRub = cc <= 3000 ? 5200 : 1650000;
-      const logMap = { DE: 420000, KR: 310000, AE: 380000 };
-      const daysMap = { DE: "24–32 дня", KR: "28–35 дней", AE: "21–28 дней" };
-      const logRub = logMap[origin] || 420000;
-      const total = carRub + dutyRub + utilRub + logRub;
+    const CNY_TO_RUB = 13.2;
+    const EUR_TO_RUB = 102.5;
+    const CITY_LOGISTICS = {
+      "Владивосток": { rub: 145000, days: "14–18 дней" },
+      "Новосибирск": { rub: 215000, days: "18–23 дня" },
+      "Екатеринбург": { rub: 245000, days: "20–25 дней" },
+      "Москва": { rub: 275000, days: "21–28 дней" },
+      "Санкт-Петербург": { rub: 295000, days: "23–30 дней" },
+      "Краснодар": { rub: 290000, days: "22–29 дней" }
+    };
 
-      document.getElementById("res-model").textContent = `${model} (${year} · ${cc.toLocaleString("ru-RU")} см³)`;
-      document.getElementById("res-days").textContent = `Доставка: ${daysMap[origin] || "24–32 дня"}`;
-      document.getElementById("r-car").textContent = carRub.toLocaleString("ru-RU") + " ₽";
-      document.getElementById("r-duty").textContent = dutyRub.toLocaleString("ru-RU") + " ₽";
-      document.getElementById("r-util").textContent = utilRub.toLocaleString("ru-RU") + " ₽";
-      document.getElementById("r-log").textContent = logRub.toLocaleString("ru-RU") + " ₽";
-      document.getElementById("r-total").textContent = total.toLocaleString("ru-RU") + " ₽";
+    const CATALOG = [
+      {
+        slug: "byd-song-plus",
+        name: "BYD Song Plus DM-i",
+        year: 2024,
+        pt: "hybrid",
+        ptLabel: "Гибрид · 218 л.с.",
+        cc: 1498,
+        cny: 159800,
+        rfDealer: 3890000,
+        badge: "Хит продаж",
+        img: "./img/car-byd.webp"
+      },
+      {
+        slug: "geely-monjaro",
+        name: "Geely Monjaro 2.0T 4WD",
+        year: 2024,
+        pt: "ice",
+        ptLabel: "Бензин · 238 л.с. · 4WD",
+        cc: 1969,
+        cny: 169700,
+        rfDealer: 4590000,
+        badge: "В наличии в Китае",
+        img: "./img/car-monjaro.webp"
+      },
+      {
+        slug: "chery-tiggo-8",
+        name: "Chery Tiggo 8 Pro Max",
+        year: 2024,
+        pt: "ice",
+        ptLabel: "Бензин · 254 л.с. · 7 мест",
+        cc: 1998,
+        cny: 145900,
+        rfDealer: 3780000,
+        badge: "Быстрая отгрузка",
+        img: "./img/car-tiggo.webp"
+      },
+      {
+        slug: "li-auto-l7",
+        name: "Li Auto L7 Ultra",
+        year: 2024,
+        pt: "hybrid",
+        ptLabel: "Гибрид · 449 л.с. · AWD",
+        cc: 1496,
+        cny: 359800,
+        rfDealer: 7350000,
+        badge: "Премиум гибрид",
+        img: "./img/car-liauto.webp"
+      },
+      {
+        slug: "zeekr-001",
+        name: "Zeekr 001 YOU",
+        year: 2024,
+        pt: "ev",
+        ptLabel: "Электро · 789 л.с. · AWD",
+        cc: 0,
+        cny: 329000,
+        rfDealer: 6850000,
+        badge: "Электро 100 кВт·ч",
+        img: "./img/car-zeekr.webp"
+      },
+      {
+        slug: "tank-300",
+        name: "Tank 300 City 4WD",
+        year: 2024,
+        pt: "ice",
+        ptLabel: "Бензин · 220 л.с. · Рама",
+        cc: 1967,
+        cny: 199800,
+        rfDealer: 4750000,
+        badge: "Рамный 4WD",
+        img: "./img/car-tank.webp"
+      }
+    ];
+
+    const fmt = (n) => Math.round(n).toLocaleString("ru-RU");
+
+    function calcImport({ cny, pt, cc, year, city, buyer, rfDealer }) {
+      const age = Math.max(0, 2026 - year);
+      const carRub = Math.round(cny * CNY_TO_RUB);
+      const priceEur = carRub / EUR_TO_RUB;
+      let dutyRub = 0;
+
+      if (pt === "ev") {
+        dutyRub = Math.round(carRub * 0.38);
+      } else if (age < 3) {
+        const minRate = priceEur <= 16700 ? 5.5 : 7.5;
+        const dutyEur = Math.max(priceEur * 0.48, Math.max(cc, 1500) * minRate);
+        dutyRub = Math.round(dutyEur * EUR_TO_RUB * 0.72);
+      } else if (age <= 5) {
+        const effCc = Math.max(cc, 1400);
+        const rate = effCc <= 1500 ? 1.7 : effCc <= 1800 ? 2.5 : effCc <= 2300 ? 2.7 : effCc <= 3000 ? 3.0 : 3.6;
+        dutyRub = Math.round(effCc * rate * EUR_TO_RUB);
+      } else {
+        dutyRub = Math.round(Math.max(cc, 1500) * 4.8 * EUR_TO_RUB);
+      }
+
+      let utilRub = 3400;
+      let utilNote = "Льготная ставка (физлицо)";
+      if (buyer === "personal" && cc <= 3000) {
+        utilRub = age < 3 ? 3400 : 5200;
+      } else {
+        utilRub = cc <= 2000 ? 667400 : 1875400;
+        utilNote = "Коммерческая ставка";
+      }
+
+      const docsRub = 95000;
+      const log = CITY_LOGISTICS[city] || CITY_LOGISTICS["Москва"];
+      const total = carRub + dutyRub + utilRub + docsRub + log.rub;
+      const savings = rfDealer && rfDealer > total ? rfDealer - total : Math.round(total * 0.19);
+      return { carRub, dutyRub, utilRub, utilNote, docsRub, logRub: log.rub, days: log.days, total, savings };
     }
 
-    document.querySelectorAll(".p-btn").forEach(btn => btn.onclick = () => {
-      const [m, eur, cc, y, o] = btn.dataset.preset.split("|");
-      document.getElementById("ai-prompt").value = `${m} ${y} (${o}), ${Number(eur).toLocaleString("ru-RU")} EUR, ${cc} см³`;
-      calcAuto(m, Number(eur), Number(cc), Number(y), o);
-      document.getElementById("customs-calc").scrollIntoView({ behavior: "smooth" });
+    let currentFilter = "all";
+    let currentDealerRef = 4590000;
+
+    function renderCatalog() {
+      const items = currentFilter === "all" ? CATALOG : CATALOG.filter((c) => c.pt === currentFilter);
+      document.getElementById("catalog-grid").innerHTML = items.map((car) => {
+        const est = calcImport({ cny: car.cny, pt: car.pt, cc: car.cc, year: car.year, city: "Москва", buyer: "personal", rfDealer: car.rfDealer });
+        return `
+          <article class="group rounded-3xl bg-[#111318] border border-white/10 hover:border-[#D8BA92]/45 overflow-hidden flex flex-col justify-between transition-all">
+            <div>
+              <div class="relative aspect-[16/10] bg-[#0D0F13] overflow-hidden">
+                <img src="${car.img}" alt="${car.name}" loading="lazy" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#090A0D]/80 backdrop-blur-md border border-white/[0.12] text-[11px] text-[#D8BA92]">${car.badge}</span>
+              </div>
+              <div class="p-5 sm:p-6">
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="font-display text-lg sm:text-xl font-bold text-white">${car.name}</h3>
+                  <span class="text-xs font-mono text-white/45">${car.year}</span>
+                </div>
+                <div class="text-xs text-white/55 mt-1">${car.ptLabel}</div>
+
+                <div class="mt-4 pt-4 border-t border-white/10 flex items-end justify-between gap-3">
+                  <div>
+                    <div class="font-display text-xl sm:text-2xl font-extrabold text-[#D8BA92]">${fmt(est.total)} ₽</div>
+                    <div class="font-mono text-[11px] text-white/45 mt-0.5">≈ ${fmt(car.cny)} ¥ в Китае</div>
+                  </div>
+                  <button type="button" data-pick="${car.slug}" class="pick-car-btn px-4 py-2 rounded-full bg-white/[0.08] hover:bg-[#D8BA92] hover:text-[#090A0D] text-xs font-medium text-white transition-colors cursor-pointer">
+                    Рассчитать →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".pick-car-btn").forEach((btn) => {
+        btn.onclick = () => {
+          const car = CATALOG.find((c) => c.slug === btn.dataset.pick);
+          if (!car) return;
+          applyCarToCalc(car, document.getElementById("c-city").value);
+          document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+        };
+      });
+    }
+
+    function applyCarToCalc(car, city) {
+      currentDealerRef = car.rfDealer;
+      document.getElementById("c-model").value = car.name;
+      document.getElementById("c-cny").value = car.cny;
+      document.getElementById("c-pt").value = car.pt;
+      document.getElementById("c-cc").value = car.cc;
+      document.getElementById("c-year").value = String(car.year);
+      if (city && CITY_LOGISTICS[city]) document.getElementById("c-city").value = city;
+      document.getElementById("l-car").value = `${car.name} (${car.year})`;
+      updateCalcUI();
+    }
+
+    function updateCalcUI() {
+      const model = document.getElementById("c-model").value.trim() || "Автомобиль из Китая";
+      const cny = Math.max(40000, Number(document.getElementById("c-cny").value) || 160000);
+      const pt = document.getElementById("c-pt").value;
+      const cc = pt === "ev" ? 0 : Math.max(0, Number(document.getElementById("c-cc").value) || 1969);
+      const year = Number(document.getElementById("c-year").value) || 2024;
+      const city = document.getElementById("c-city").value;
+      const buyer = document.getElementById("c-buyer").value;
+
+      const res = calcImport({ cny, pt, cc, year, city, buyer, rfDealer: currentDealerRef });
+      document.getElementById("out-title").textContent = `${model} · ${year}`;
+      document.getElementById("out-car").textContent = `${fmt(res.carRub)} ₽`;
+      document.getElementById("out-cny").textContent = `${fmt(cny)} ¥`;
+      document.getElementById("out-duty").textContent = `${fmt(res.dutyRub)} ₽`;
+      document.getElementById("out-util").textContent = `${fmt(res.utilRub)} ₽`;
+      document.getElementById("out-util-note").textContent = res.utilNote;
+      document.getElementById("out-docs").textContent = `${fmt(res.docsRub)} ₽`;
+      document.getElementById("out-log").textContent = `${fmt(res.logRub)} ₽`;
+      document.getElementById("out-city-days").textContent = `до г. ${city} · ${res.days}`;
+      document.getElementById("out-total").textContent = `${fmt(res.total)} ₽`;
+      document.getElementById("out-savings").textContent = `Экономия ~${fmt(res.savings)} ₽ к РФ`;
+      document.getElementById("smart-match-days").textContent = `Доставка: ${res.days}`;
+    }
+
+    function runSmartQuery(rawText) {
+      const text = (rawText || "").toLowerCase();
+      let city = document.getElementById("c-city").value;
+      for (const cName of Object.keys(CITY_LOGISTICS)) {
+        if (text.includes(cName.toLowerCase().slice(0, 5))) { city = cName; break; }
+      }
+      let budget = null;
+      const mMln = text.match(/(\d+(?:[.,]\d+)?)\s*(?:млн|m\b)/i);
+      if (mMln) budget = parseFloat(mMln[1].replace(",", ".")) * 1000000;
+
+      let best = CATALOG[1];
+      let bestScore = -999;
+      for (const car of CATALOG) {
+        let score = 0;
+        if (text.includes("byd") || text.includes("song")) { if (car.slug === "byd-song-plus") score += 60; }
+        if (text.includes("geely") || text.includes("monjaro") || text.includes("монджаро")) { if (car.slug === "geely-monjaro") score += 60; }
+        if (text.includes("chery") || text.includes("tiggo") || text.includes("тигго")) { if (car.slug === "chery-tiggo-8") score += 60; }
+        if (text.includes("li ") || text.includes("lixiang") || text.includes("l7")) { if (car.slug === "li-auto-l7") score += 60; }
+        if (text.includes("zeekr") || text.includes("зикр") || text.includes("электро")) { if (car.pt === "ev") score += 45; }
+        if (text.includes("tank") || text.includes("танк") || text.includes("рамн")) { if (car.slug === "tank-300") score += 60; }
+        if (text.includes("гибрид")) { if (car.pt === "hybrid") score += 35; }
+        const est = calcImport({ cny: car.cny, pt: car.pt, cc: car.cc, year: car.year, city, buyer: "personal", rfDealer: car.rfDealer });
+        if (budget) {
+          score += est.total <= budget ? 30 : -Math.min(40, (est.total - budget) / 100000);
+        }
+        if (score > bestScore) { bestScore = score; best = car; }
+      }
+      applyCarToCalc(best, city);
+      const est = calcImport({ cny: best.cny, pt: best.pt, cc: best.cc, year: best.year, city, buyer: "personal", rfDealer: best.rfDealer });
+      document.getElementById("smart-match-text").innerHTML =
+        `По вашему запросу оптимально подходит <strong>${best.name} (${best.year})</strong> — под ключ в г. ${city} выйдет ~<strong>${fmt(est.total)} ₽</strong> (экономия ~${fmt(est.savings)} ₽ к дилеру).`;
+    }
+
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.onclick = () => {
+        currentFilter = btn.dataset.pt;
+        document.querySelectorAll(".cat-btn").forEach((b) => {
+          b.className = "cat-btn px-4 py-2 rounded-full text-xs font-medium bg-white/[0.08] text-white/80 hover:bg-white/[0.15] transition-colors cursor-pointer";
+        });
+        btn.className = "cat-btn px-4 py-2 rounded-full text-xs font-medium bg-[#D8BA92] text-[#090A0D] transition-colors cursor-pointer";
+        renderCatalog();
+      };
     });
 
-    document.getElementById("ai-calc-go").onclick = () => {
-      const txt = document.getElementById("ai-prompt").value;
-      const mEur = txt.match(/(\d[\d\s]{3,6})\s*(?:eur|€|евро)/i);
-      const eur = mEur ? Number(mEur[1].replace(/\s/g, "")) : 58000;
-      const origin = /коре|kr/i.test(txt) ? "KR" : /оаэ|ae/i.test(txt) ? "AE" : "DE";
-      const cc = /2\.5|2497/i.test(txt) ? 2497 : /2\.0|1998/i.test(txt) ? 1998 : 2993;
-      calcAuto(txt.split(",")[0].trim() || "Премиум-авто", eur, cc, 2023, origin);
-      document.getElementById("customs-calc").scrollIntoView({ behavior: "smooth" });
+    ["c-model", "c-cny", "c-pt", "c-cc", "c-year", "c-city", "c-buyer"].forEach((id) => {
+      const el = document.getElementById(id);
+      el.addEventListener("input", () => { if (id === "c-cny") currentDealerRef = 0; updateCalcUI(); });
+      el.addEventListener("change", updateCalcUI);
+    });
+
+    document.getElementById("smart-search-form").onsubmit = (e) => {
+      e.preventDefault();
+      runSmartQuery(document.getElementById("smart-query").value);
     };
-    calcAuto("BMW X5 30d", 58000, 2993, 2023, "DE");
+
+    document.querySelectorAll(".q-chip").forEach((chip) => {
+      chip.onclick = () => {
+        document.getElementById("smart-query").value = chip.dataset.q;
+        runSmartQuery(chip.dataset.q);
+      };
+    });
+
+    document.getElementById("fix-quote-btn").onclick = () => {
+      const m = document.getElementById("c-model").value.trim();
+      const t = document.getElementById("out-total").textContent;
+      document.getElementById("l-car").value = `${m} · расчёт ${t}`;
+      document.getElementById("lead-cta").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("l-phone").focus();
+    };
+
+    document.querySelectorAll(".faq-trigger").forEach((btn) => {
+      btn.onclick = () => btn.closest(".faq-item").classList.toggle("open");
+    });
+
+    document.getElementById("lead-form").onsubmit = (e) => {
+      e.preventDefault();
+      const name = document.getElementById("l-name").value.trim() || "Клиент";
+      const car = document.getElementById("l-car").value.trim() || "Авто из Китая";
+      const code = "AURA-" + Math.floor(1000 + Math.random() * 8999);
+      const box = document.getElementById("lead-ok");
+      box.textContent = `Заявка ${code} принята! ${name}, специалист подготовит подборку по «${car}» с точным расчётом и свяжется с вами в ближайшее время.`;
+      box.classList.remove("hidden");
+    };
+
+    renderCatalog();
+    updateCalcUI();
   </script>
 </body>
 </html>
