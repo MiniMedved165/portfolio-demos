@@ -1,153 +1,970 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PULSE 26 — Главный форум о продукте и технологиях · Москва</title>
+  <title>PULSE EVENTS — Ивент-агентство полного цикла и организация масштабных мероприятий</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Manrope:wght@400;500;600;700;800&family=Roboto+Slab:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#121214',
+            tile: '#1D1D20',
+            crimson: '#E50938',
+            crimsonHover: '#FF1B4B'
+          },
+          fontFamily: {
+            poster: ['"Roboto Slab"', 'Georgia', 'serif'],
+            editorial: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background: #0C0E14; color: #F5F3EE; }
-    .font-display { font-family: 'Syne', system-ui, sans-serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    body {
+      background-color: #121214;
+      color: #F4F4F6;
+      font-family: 'Manrope', system-ui, sans-serif;
+    }
+    .dot-crimson {
+      color: #E50938;
+    }
+    .poster-title {
+      font-family: 'Roboto Slab', Georgia, serif;
+      letter-spacing: -0.025em;
+    }
+    .tile-card {
+      background-color: #1D1D20;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.28s ease, border-color 0.28s ease, background-color 0.28s ease;
+    }
+    .tile-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(229, 9, 56, 0.45);
+      background-color: #222226;
+    }
+    .gallery-img {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+    }
+    .gallery-card:hover .gallery-img {
+      transform: scale(1.045);
+    }
+    .ticket-notch {
+      position: relative;
+    }
+    .ticket-notch::before,
+    .ticket-notch::after {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background-color: #121214;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+    .ticket-notch::before { left: -11px; }
+    .ticket-notch::after { right: -11px; }
   </style>
 </head>
-<body class="min-h-screen antialiased">
-  <!-- FULL-BLEED CINEMATIC CONFERENCE HALL HERO (STRIPE SESSIONS / TED MOOD) -->
-  <section class="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#0A0C12]">
-    <img src="./img/hero.webp" alt="PULSE SUMMIT — бизнес-конференция в Москве" class="absolute inset-0 w-full h-full object-cover object-center">
-    <div class="absolute inset-0 bg-gradient-to-b from-[#0A0C12]/70 via-[#0A0C12]/25 to-[#0A0C12]/92"></div>
+<body class="min-h-screen antialiased selection:bg-[#E50938] selection:text-white overflow-x-hidden">
 
-    <header class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between text-white">
-      <span class="font-display text-lg font-extrabold tracking-[0.2em] uppercase">PULSE <span class="text-[#FF5A26]">26</span></span>
-      <nav class="hidden md:flex items-center gap-9 text-xs text-white/80">
-        <a href="#forum-program" class="hover:text-white transition-colors">Программа</a>
-        <a href="#forum-program" class="hover:text-white transition-colors">Спикеры</a>
-        <a href="#register-pass" class="hover:text-white transition-colors">Билеты и QR-пропуск</a>
+  <!-- ШАПКА -->
+  <header class="sticky top-0 z-40 bg-[#121214]/90 backdrop-blur-md border-b border-white/[0.06]">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
+      <a href="#hero" class="font-poster text-base sm:text-lg font-extrabold tracking-tight text-white flex items-center gap-0.5 shrink-0">
+        PULSE EVENTS<span class="text-[#E50938]">.</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 lg:gap-9 text-[13px] font-medium text-zinc-300">
+        <a href="#hero" class="hover:text-white transition-colors">О нас</a>
+        <a href="#why-us" class="hover:text-white transition-colors">Почему мы</a>
+        <a href="#gallery" class="hover:text-white transition-colors">Галерея</a>
+        <a href="#qr-pass" class="hover:text-white transition-colors">Билеты и QR</a>
+        <a href="#contacts" class="hover:text-white transition-colors">Контакты</a>
       </nav>
-      <div class="flex items-center gap-4">
-        <a href="/portfolio/" class="text-[11px] text-white/55 hover:text-white transition-colors">← Портфолио</a>
-        <a href="#register-pass" class="px-5 py-2 rounded-full bg-[#FF5A26] hover:bg-[#FF7043] text-white text-xs font-semibold transition-colors">
-          Купить билет
+
+      <div class="flex items-center gap-3 sm:gap-4">
+        <a href="/portfolio/" class="text-xs font-medium text-zinc-400 hover:text-white transition-colors whitespace-nowrap">
+          ← Портфолио
         </a>
+        <a href="#contacts" class="hidden sm:inline-flex items-center gap-2 pl-4 pr-2 py-1.5 rounded-full bg-[#E50938] hover:bg-[#FF1B4B] text-white text-xs font-semibold transition-colors">
+          <span>Заявка</span>
+          <span class="w-5 h-5 rounded-full bg-white text-[#E50938] inline-flex items-center justify-center">
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" class="md:hidden w-9 h-9 rounded-lg bg-[#1D1D20] border border-white/10 inline-flex items-center justify-center text-white">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+        </button>
       </div>
-    </header>
+    </div>
 
-    <!-- Bottom Wide Conference Poster Layout -->
-    <div class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pb-12 pt-20 mt-auto flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-      <div class="max-w-2xl">
-        <span class="inline-block text-[11px] uppercase tracking-[0.26em] text-[#FF784E] mb-4">24–25 Ноября · Москва · Крокус Экспо</span>
-        <h1 class="font-display text-4xl sm:text-5xl lg:text-[60px] font-extrabold uppercase leading-[0.94] tracking-[-0.03em] text-white">
-          Главный форум о продукте и технологиях
-        </h1>
+    <!-- Мобильное меню -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/[0.08] bg-[#161619] px-5 py-4">
+      <nav class="flex flex-col gap-3 text-sm font-medium text-zinc-200">
+        <a href="#hero" class="py-1 hover:text-white mobile-nav-link">О нас</a>
+        <a href="#why-us" class="py-1 hover:text-white mobile-nav-link">Почему мы</a>
+        <a href="#gallery" class="py-1 hover:text-white mobile-nav-link">Галерея</a>
+        <a href="#qr-pass" class="py-1 hover:text-white mobile-nav-link">Билеты и QR</a>
+        <a href="#contacts" class="py-1 hover:text-white mobile-nav-link">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO-СЕКЦИЯ (ЖУРНАЛЬНО-ПОСТЕРНАЯ КОМПОЗИЦИЯ) -->
+    <section id="hero" class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 pt-8 sm:pt-11 pb-16 lg:pb-24">
+      <!-- Верхняя часть Hero: гигантский заголовок + редакционный слоган -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div class="lg:col-span-6 relative z-10">
+          <h1 class="poster-title text-[56px] sm:text-[78px] lg:text-[90px] xl:text-[100px] font-black uppercase leading-[0.89] text-white select-none">
+            <span class="block">PULSE</span>
+            <span class="inline-flex items-baseline">EVENTS<span class="text-[#E50938] leading-none">.</span></span>
+          </h1>
+        </div>
+
+        <div class="lg:col-span-6 lg:pt-3 flex flex-col justify-between">
+          <p class="font-editorial text-2xl sm:text-3xl lg:text-[32px] leading-[1.22] text-zinc-100">
+            Мы можем всё,<br>
+            <span class="sm:pl-12 lg:pl-16 inline-block text-white">что вы можете представить!</span>
+          </p>
+        </div>
       </div>
 
-      <div class="flex flex-col items-start lg:items-end gap-5 max-w-sm lg:text-right">
-        <p class="text-sm text-white/80 leading-relaxed font-light">
-          40 практиков из финтеха, ритейла и IT. Мгновенная регистрация и персональный QR-билет в Telegram сразу после оплаты.
-        </p>
-        <div class="flex items-center gap-3">
-          <a href="#register-pass" class="px-8 py-3.5 rounded-full bg-[#FF5A26] hover:bg-white hover:text-[#0A0C12] text-white text-xs font-bold uppercase tracking-[0.14em] transition-colors">
-            Зарегистрироваться →
+      <!-- Нижняя часть Hero: подзаголовок + pill-кнопка слева и 2 живых фото справа -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 mt-7 lg:mt-4 items-end">
+        <!-- Левая колонка: оффер + CTA -->
+        <div class="lg:col-span-3 flex flex-col items-start justify-end gap-6 pb-1 order-2 lg:order-1">
+          <p class="font-editorial text-sm sm:text-[15px] leading-relaxed text-zinc-300 max-w-[240px]">
+            Организуем для вас любое крупное мероприятие: от бизнес-форумов на 3&nbsp;000 человек до закрытых гала-вечеров.
+          </p>
+          <a href="#contacts" class="group inline-flex items-center justify-between gap-4 pl-6 pr-2.5 py-2.5 rounded-full bg-[#E50938] hover:bg-[#FF1B4B] text-white text-sm font-semibold shadow-lg shadow-[#E50938]/25 transition-all duration-200 hover:-translate-y-0.5">
+            <span>Оставить заявку</span>
+            <span class="w-8 h-8 rounded-full bg-white text-[#E50938] inline-flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
           </a>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Онлайн-регистрация и персональный QR-билет -->
-  <section id="register-pass" class="max-w-[1360px] mx-auto px-6 lg:px-12 pt-14 pb-6">
-    <div class="bg-[#141722] border border-white/15 rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-5 flex flex-col gap-3">
-        <span class="text-[11px] uppercase tracking-[0.16em] text-[#FF5A26]">Онлайн-регистрация участников</span>
-        <h2 class="font-display text-3xl font-bold text-white">Оформите именной QR-билет</h2>
-        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          Уже зарегистрировано <strong id="guest-cnt" class="text-white">1 482</strong> участника. После оформления персональный QR-пропуск мгновенно приходит в Telegram и на почту — без очередей на стойке регистрации.
+        <!-- Среднее фото: ЧБ концерт под фейерверком (аккуратный сдвиг вверх на десктопе) -->
+        <div class="lg:col-span-3 order-1 lg:order-2 lg:-mt-8">
+          <div class="relative overflow-hidden bg-[#1D1D20] aspect-square sm:aspect-[4/4.3] lg:h-[310px] lg:w-full border border-white/[0.08]">
+            <img
+              src="./img/hero-fireworks.webp"
+              alt="Зрители на масштабном шоу под вспышками фейерверка"
+              class="w-full h-full object-cover object-center grayscale contrast-125 hover:grayscale-0 transition-all duration-500"
+            >
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none"></div>
+          </div>
+        </div>
+
+        <!-- Правое широкое фото: вечерний фестиваль с тёплыми гирляндами -->
+        <div class="lg:col-span-6 order-3">
+          <div class="relative overflow-hidden bg-[#1D1D20] aspect-[16/10] lg:h-[340px] lg:w-full border border-white/[0.08]">
+            <img
+              src="./img/hero-crowd.webp"
+              alt="Атмосфера вечернего фестиваля и корпоратива с тёплыми гирляндами"
+              class="w-full h-full object-cover object-center hover:scale-[1.03] transition-transform duration-500"
+            >
+            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+              <span class="px-3 py-1 bg-[#121214]/80 backdrop-blur-sm border border-white/10 text-[11px] uppercase tracking-[0.14em] text-zinc-200">
+                Москва · Санкт-Петербург · Выездные проекты
+              </span>
+              <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 bg-[#E50938] text-white text-[11px] font-bold uppercase tracking-[0.1em]">
+                Сезон 2026 открыт
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ «ПОЧЕМУ МЫ?» (АСИММЕТРИЧНАЯ СЕТКА ИЗ ТЁМНЫХ ПЛИТОК) -->
+    <section id="why-us" class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-24 border-t border-white/[0.06]">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-10 lg:mb-12">
+        <h2 class="poster-title text-4xl sm:text-5xl lg:text-[54px] font-black uppercase leading-none text-white">
+          ПОЧЕМУ МЫ<span class="text-[#E50938]">?</span>
+        </h2>
+        <p class="font-editorial text-sm text-zinc-400 max-w-md">
+          Берём на себя режиссуру, площадку, свет, звук, кейтеринг и мгновенный проход гостей без очередей.
         </p>
       </div>
 
-      <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-        <form id="ticket-form" class="md:col-span-7 flex flex-col gap-3 text-xs">
-          <input id="p-name" type="text" value="Максим Соколов" placeholder="Имя участника" class="bg-[#0C0E14] border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[#FF5A26]">
-          <div class="grid grid-cols-2 gap-2.5">
-            <input id="p-phone" type="tel" value="+7 (912) 440-19-20" placeholder="Телефон" class="bg-[#0C0E14] border border-white/15 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-[#FF5A26]">
-            <select id="p-tier" class="bg-[#0C0E14] border border-white/15 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-[#FF5A26]">
-              <option>VIP Pass · 24 000 ₽</option>
-              <option>Business · 12 000 ₽</option>
-              <option>Online · 3 900 ₽</option>
-            </select>
+      <!-- Асимметричная 4-колоночная сетка 2x4 как на референсе -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+        <!-- Ряд 1, Кол 1: 20+ -->
+        <article class="tile-card p-6 sm:p-7 min-h-[220px] lg:min-h-[255px] flex flex-col justify-between">
+          <div class="poster-title text-5xl sm:text-[54px] font-extrabold text-white leading-none">
+            20<span class="text-[#E50938]">+</span>
           </div>
-          <button type="submit" class="w-full py-3 rounded-xl bg-[#FF5A26] hover:bg-[#FF7043] text-white font-semibold uppercase tracking-[0.12em] cursor-pointer transition-colors">
-            Получить QR-билет →
-          </button>
-        </form>
+          <p class="text-sm text-zinc-300 leading-relaxed">
+            лет опыта в продюсировании конференций, фестивалей и корпоративных шоу
+          </p>
+        </article>
 
-        <div id="pass-card" class="md:col-span-5 p-4 rounded-xl bg-[#0C0E14] border border-[#FF5A26]/40 flex flex-col gap-3">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <div class="text-[10px] font-mono uppercase text-[#FF5A26]">Именной пропуск</div>
-              <div id="pass-owner" class="text-sm font-bold text-white mt-0.5">Максим Соколов · VIP</div>
-            </div>
-            <div class="w-12 h-12 rounded-lg bg-white p-1.5 shrink-0 grid grid-cols-4 grid-rows-4 gap-0.5">
-              <span class="bg-[#0C0E14]"></span><span class="bg-[#0C0E14]"></span><span></span><span class="bg-[#0C0E14]"></span>
-              <span class="bg-[#0C0E14]"></span><span></span><span class="bg-[#0C0E14]"></span><span class="bg-[#0C0E14]"></span>
-              <span></span><span class="bg-[#0C0E14]"></span><span class="bg-[#0C0E14]"></span><span></span>
-              <span class="bg-[#0C0E14]"></span><span class="bg-[#0C0E14]"></span><span></span><span class="bg-[#0C0E14]"></span>
-            </div>
+        <!-- Ряд 1, Кол 2: Воздушная пауза (только на десктопе) -->
+        <div class="hidden lg:block" aria-hidden="true"></div>
+
+        <!-- Ряд 1, Кол 3: 1000+ -->
+        <article class="tile-card p-6 sm:p-7 min-h-[220px] lg:min-h-[255px] flex flex-col justify-between">
+          <div class="poster-title text-5xl sm:text-[54px] font-extrabold text-white leading-none">
+            1000<span class="text-[#E50938]">+</span>
           </div>
-          <div id="pass-code" class="text-[11px] font-mono text-emerald-400">PLS-841920 · Подтверждён</div>
+          <p class="text-sm text-zinc-300 leading-relaxed">
+            организованных мероприятий разного масштаба — от 50 до 15&nbsp;000 гостей
+          </p>
+        </article>
+
+        <!-- Ряд 1, Кол 4: 100% -->
+        <article class="tile-card p-6 sm:p-7 min-h-[220px] lg:min-h-[255px] flex flex-col justify-between">
+          <div class="poster-title text-5xl sm:text-[54px] font-extrabold text-white leading-none">
+            100<span class="text-[#E50938]">%</span>
+          </div>
+          <p class="text-sm text-zinc-300 leading-relaxed">
+            под ключ от и до: концепция, застройка, артисты, логистика и отчётность
+          </p>
+        </article>
+
+        <!-- Ряд 2, Кол 1: Воздушная пауза (только на десктопе) -->
+        <div class="hidden lg:block" aria-hidden="true"></div>
+
+        <!-- Ряд 2, Кол 2: 0% -->
+        <article class="tile-card p-6 sm:p-7 min-h-[220px] lg:min-h-[255px] flex flex-col justify-between">
+          <div class="poster-title text-5xl sm:text-[54px] font-extrabold text-white leading-none">
+            0<span class="text-[#E50938]">%</span>
+          </div>
+          <p class="text-sm text-zinc-300 leading-relaxed">
+            волнения — наши клиенты ни о чём не беспокоятся и отдыхают вместе с гостями
+          </p>
+        </article>
+
+        <!-- Ряд 2, Кол 3: 24/7 -->
+        <article class="tile-card p-6 sm:p-7 min-h-[220px] lg:min-h-[255px] flex flex-col justify-between">
+          <div class="poster-title text-5xl sm:text-[54px] font-extrabold text-white leading-none">
+            24<span class="text-[#E50938]">/</span>7
+          </div>
+          <p class="text-sm text-zinc-300 leading-relaxed">
+            контроль проекта на всех этапах и выделенный продюсер на связи в любой момент
+          </p>
+        </article>
+
+        <!-- Ряд 2, Кол 4: Фото-плитка -->
+        <div class="relative overflow-hidden min-h-[220px] lg:min-h-[255px] bg-[#1D1D20] border border-white/[0.08] group">
+          <img
+            src="./img/gal-3.webp"
+            alt="Масштабный open-air корпоратив под вечерними огнями"
+            class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+          >
+          <div class="absolute inset-0 bg-gradient-to-t from-[#121214]/75 via-transparent to-transparent"></div>
+          <span class="absolute bottom-4 left-4 text-xs font-semibold uppercase tracking-[0.14em] text-white">
+            Open-air · 1&nbsp;800 гостей
+          </span>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Программа и треки форума -->
-  <section id="forum-program" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-12">
-    <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
-      <div>
-        <span class="text-[11px] uppercase tracking-[0.16em] text-[#FF5A26]">24–25 Ноября · 4 сцены</span>
-        <h2 class="font-display text-3xl font-bold text-white mt-1">Ключевые треки форума</h2>
-      </div>
-      <span class="text-xs text-slate-400">Доступ к записям докладов для всех тарифов</span>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <div class="bg-[#141722] border border-white/10 rounded-2xl p-6 flex flex-col gap-3">
-        <span class="text-xs font-mono text-[#FF5A26]">Сцена A · Продукт</span>
-        <h3 class="font-display text-xl font-bold text-white">Рост и удержание в 2026</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">Разбор реальных продуктовых кейсов из e-commerce, финтеха и подписок без воды и маркетинговых слайдов.</p>
-      </div>
-      <div class="bg-[#141722] border border-white/10 rounded-2xl p-6 flex flex-col gap-3">
-        <span class="text-xs font-mono text-[#FF5A26]">Сцена B · Автоматизация</span>
-        <h3 class="font-display text-xl font-bold text-white">Операции и ИИ в бизнесе</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">Как сокращать ручную рутину в продажах, поддержке и аналитике: практика внедрения в компаниях от 20 до 500 человек.</p>
-      </div>
-      <div class="bg-[#141722] border border-white/10 rounded-2xl p-6 flex flex-col gap-3">
-        <span class="text-xs font-mono text-[#FF5A26]">Сцена C · Дизайн и бренд</span>
-        <h3 class="font-display text-xl font-bold text-white">Системы дизайна и интерфейсы</h3>
-        <p class="text-xs text-slate-300 leading-relaxed">Дизайн-лиды и арт-директора о том, как строить узнаваемый визуальный язык и ускорять запуск новых продуктов.</p>
-      </div>
-    </div>
-  </section>
+    <!-- СЕКЦИЯ «ФОТОГРАФИИ С НАШИХ МЕРОПРИЯТИЙ.» -->
+    <section id="gallery" class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-24 border-t border-white/[0.06]">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <h2 class="poster-title text-3xl sm:text-4xl lg:text-[46px] font-black uppercase leading-[1.06] text-white">
+            ФОТОГРАФИИ<br>
+            С НАШИХ МЕРОПРИЯТИЙ<span class="text-[#E50938]">.</span>
+          </h2>
+        </div>
 
-  <footer class="border-t border-white/10 py-8">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs text-slate-400">
-      <span>© 2026 PULSE 26 · Ежегодный форум о продукте и технологиях, Москва</span>
-      <a href="/portfolio/" class="text-[#FF5A26] underline underline-offset-4">← В портфолио Данила Буторова</a>
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3">
+          <!-- Фильтры галереи -->
+          <div id="gallery-filters" class="flex flex-wrap items-center gap-2 mr-1">
+            <button type="button" data-filter="all" class="gal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#E50938] text-white transition-colors cursor-pointer">
+              Все события
+            </button>
+            <button type="button" data-filter="gala" class="gal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1D1D20] text-zinc-300 border border-white/10 hover:border-white/30 transition-colors cursor-pointer">
+              Гала-вечера
+            </button>
+            <button type="button" data-filter="forum" class="gal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1D1D20] text-zinc-300 border border-white/10 hover:border-white/30 transition-colors cursor-pointer">
+              Форумы
+            </button>
+            <button type="button" data-filter="openair" class="gal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1D1D20] text-zinc-300 border border-white/10 hover:border-white/30 transition-colors cursor-pointer">
+              Open-air
+            </button>
+          </div>
+
+          <!-- Кнопки-стрелки прокрутки (как на макете) -->
+          <div class="flex items-center gap-2.5">
+            <button id="gal-prev" type="button" aria-label="Предыдущие фото" class="w-12 h-8 rounded-full border border-white/30 hover:border-[#E50938] hover:bg-[#E50938] text-white inline-flex items-center justify-center transition-colors cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+            </button>
+            <button id="gal-next" type="button" aria-label="Следующие фото" class="w-12 h-8 rounded-full border border-white/30 hover:border-[#E50938] hover:bg-[#E50938] text-white inline-flex items-center justify-center transition-colors cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-колоночная живая фотогалерея с журнальной ритмикой высот -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
+        <!-- Заполняется и обновляется скриптом (при этом начальный HTML уже содержит все 4 карточки для мгновенного рендера) -->
+        <figure class="gallery-card lg:col-span-3 relative overflow-hidden bg-[#1D1D20] border border-white/[0.07] h-[340px] sm:h-[370px] cursor-pointer" data-idx="0">
+          <img src="./img/gal-1.webp" alt="Гала-вечер и закрытый приём с серебряным декором" class="gallery-img w-full h-full object-cover object-center">
+          <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+            <span class="block text-[11px] uppercase tracking-[0.14em] text-[#E50938] font-bold">Гала-вечер</span>
+            <span class="block text-sm font-semibold text-white mt-0.5">Премия лидеров индустрии</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card lg:col-span-3 relative overflow-hidden bg-[#1D1D20] border border-white/[0.07] h-[270px] sm:h-[290px] cursor-pointer" data-idx="1">
+          <img src="./img/hero-crowd.webp" alt="Корпоративный фестиваль под тёплыми гирляндами" class="gallery-img w-full h-full object-cover object-center">
+          <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+            <span class="block text-[11px] uppercase tracking-[0.14em] text-[#E50938] font-bold">Корпоратив</span>
+            <span class="block text-sm font-semibold text-white mt-0.5">Летняя вечеринка на 600 гостей</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card lg:col-span-2 relative overflow-hidden bg-[#1D1D20] border border-white/[0.07] h-[240px] sm:h-[250px] cursor-pointer" data-idx="2">
+          <img src="./img/hero-fireworks.webp" alt="Финальное пиротехническое шоу на главной сцене" class="gallery-img w-full h-full object-cover object-center">
+          <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+            <span class="block text-[11px] uppercase tracking-[0.14em] text-[#E50938] font-bold">Шоу-финал</span>
+            <span class="block text-sm font-semibold text-white mt-0.5">Музыкальный фестиваль</span>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-card lg:col-span-4 relative overflow-hidden bg-[#1D1D20] border border-white/[0.07] h-[340px] sm:h-[370px] cursor-pointer" data-idx="3">
+          <img src="./img/gal-2.webp" alt="Масштабная бизнес-конференция с сине-фиолетовым светом" class="gallery-img w-full h-full object-cover object-center">
+          <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent">
+            <span class="block text-[11px] uppercase tracking-[0.14em] text-[#E50938] font-bold">Бизнес-форум</span>
+            <span class="block text-sm font-semibold text-white mt-0.5">Главная сцена · 2&nbsp;400 участников</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="mt-5 flex items-center justify-between text-xs text-zinc-400">
+        <span id="gallery-caption-status">Показано 4 из 5 проектов сезона · Нажмите на стрелки или выберите формат</span>
+        <span id="gallery-page-indicator" class="font-semibold text-zinc-200">01 / 05</span>
+      </div>
+    </section>
+
+    <!-- ИНТЕРАКТИВНЫЙ БЛОК: ОНЛАЙН-РЕГИСТРАЦИЯ ГОСТЕЙ И ИМЕННОЙ QR-БИЛЕТ -->
+    <section id="qr-pass" class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-24 border-t border-white/[0.06]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Левая часть: форма выбора формата и выпуска билета -->
+        <div class="lg:col-span-7">
+          <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-[#E50938] mb-3">
+            Быстрый вход без очередей
+          </span>
+          <h2 class="poster-title text-3xl sm:text-4xl lg:text-[46px] font-black uppercase leading-[1.06] text-white">
+            ОНЛАЙН-РЕГИСТРАЦИЯ<br>
+            И ИМЕННОЙ QR-БИЛЕТ<span class="text-[#E50938]">.</span>
+          </h2>
+          <p class="font-editorial text-sm sm:text-[15px] text-zinc-300 mt-4 max-w-xl leading-relaxed">
+            Протестируйте нашу систему аккредитации гостей: выберите формат ближайшего события, введите имя и телефон — персональный QR-пропуск сформируется за секунду и сразу готов к проходу на площадку.
+          </p>
+
+          <!-- Переключатель формата события -->
+          <div class="mt-7">
+            <div class="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400 mb-3">
+              1. Выберите формат мероприятия
+            </div>
+            <div id="format-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" data-format="Бизнес-форум" class="format-tab-btn px-4 py-3.5 text-left bg-[#E50938] text-white border border-[#E50938] transition-all cursor-pointer">
+                <span class="block text-sm font-bold">Бизнес-форум</span>
+                <span class="block text-[11px] text-white/85 mt-0.5">24 ноября · Крокус Холл</span>
+              </button>
+              <button type="button" data-format="Гала-ужин" class="format-tab-btn px-4 py-3.5 text-left bg-[#1D1D20] text-zinc-200 border border-white/10 hover:border-white/30 transition-all cursor-pointer">
+                <span class="block text-sm font-bold">Гала-ужин</span>
+                <span class="block text-[11px] text-zinc-400 mt-0.5">12 декабря · Метрополь</span>
+              </button>
+              <button type="button" data-format="Корпоратив" class="format-tab-btn px-4 py-3.5 text-left bg-[#1D1D20] text-zinc-200 border border-white/10 hover:border-white/30 transition-all cursor-pointer">
+                <span class="block text-sm font-bold">Корпоратив</span>
+                <span class="block text-[11px] text-zinc-400 mt-0.5">18 июня · Речной парк</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Форма данных гостя -->
+          <form id="ticket-form" class="mt-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="guest-name" class="block text-xs font-medium text-zinc-400 mb-1.5">Имя и фамилия гостя</label>
+                <input
+                  id="guest-name"
+                  type="text"
+                  required
+                  value="Александра Волкова"
+                  placeholder="Например, Максим Соколов"
+                  class="w-full bg-[#1D1D20] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#E50938] transition-colors"
+                >
+              </div>
+              <div>
+                <label for="guest-phone" class="block text-xs font-medium text-zinc-400 mb-1.5">Телефон для отправки пропуска</label>
+                <input
+                  id="guest-phone"
+                  type="tel"
+                  required
+                  value="+7 (925) 740-18-90"
+                  placeholder="+7 (900) 000-00-00"
+                  class="w-full bg-[#1D1D20] border border-white/10 px-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#E50938] transition-colors"
+                >
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+              <div>
+                <label for="guest-tier" class="block text-xs font-medium text-zinc-400 mb-1.5">Тариф участия</label>
+                <select
+                  id="guest-tier"
+                  class="w-full bg-[#1D1D20] border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#E50938] transition-colors"
+                >
+                  <option value="VIP · 35 000 ₽">VIP · 35 000 ₽ (1-й ряд + лаунж)</option>
+                  <option value="Business · 18 000 ₽" selected>Business · 18 000 ₽ (зал + нетворкинг)</option>
+                  <option value="Standard · 9 500 ₽">Standard · 9 500 ₽ (основная программа)</option>
+                  <option value="Online · 4 500 ₽">Online · 4 500 ₽ (прямая трансляция)</option>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                class="group w-full inline-flex items-center justify-between gap-3 pl-6 pr-2.5 py-2.5 rounded-full bg-[#E50938] hover:bg-[#FF1B4B] text-white text-sm font-semibold transition-all duration-200 cursor-pointer"
+              >
+                <span>Выпустить QR-билет</span>
+                <span class="w-8 h-8 rounded-full bg-white text-[#E50938] inline-flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs text-zinc-400">
+              <span>Уже оформлено пропусков сегодня: <strong id="guest-counter" class="text-white">1 482</strong></span>
+              <span id="ticket-toast" class="text-emerald-400 font-medium opacity-0 transition-opacity duration-300">
+                Именной QR-пропуск обновлён и готов к входу
+              </span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Правая часть: живой именной QR-пропуск -->
+        <div class="lg:col-span-5">
+          <div class="ticket-notch bg-[#1D1D20] border border-white/10 p-6 sm:p-7 shadow-2xl">
+            <!-- Шапка билета -->
+            <div class="flex items-start justify-between gap-4 pb-5 border-b border-dashed border-white/15">
+              <div>
+                <div class="poster-title text-lg font-black uppercase text-white tracking-tight">
+                  PULSE EVENTS<span class="text-[#E50938]">.</span>
+                </div>
+                <div id="pass-format" class="text-xs uppercase tracking-[0.16em] text-[#E50938] font-bold mt-1">
+                  Бизнес-форум
+                </div>
+                <div id="pass-venue" class="text-xs text-zinc-400 mt-1">
+                  24 ноября 2026 · Москва, Крокус Холл
+                </div>
+              </div>
+              <span class="px-2.5 py-1 bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-semibold uppercase tracking-wider shrink-0">
+                Активен
+              </span>
+            </div>
+
+            <!-- Данные гостя + SVG QR-код -->
+            <div class="py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+              <div class="space-y-3 min-w-0">
+                <div>
+                  <div class="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Владелец пропуска</div>
+                  <div id="pass-owner" class="text-lg font-bold text-white mt-0.5 truncate">Александра Волкова</div>
+                </div>
+                <div>
+                  <div class="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Телефон</div>
+                  <div id="pass-phone" class="text-sm text-zinc-300 mt-0.5">+7 (925) 740-18-90</div>
+                </div>
+                <div>
+                  <div class="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Тариф и зона</div>
+                  <div id="pass-tier" class="text-sm font-semibold text-white mt-0.5">Business · 18 000 ₽</div>
+                </div>
+              </div>
+
+              <!-- Живая SVG-матрица QR-кода -->
+              <div class="shrink-0 bg-white p-2.5 shadow-md">
+                <svg id="qr-svg" width="126" height="126" viewBox="0 0 21 21" shape-rendering="crispEdges" role="img" aria-label="Персональный QR-код пропуска"></svg>
+              </div>
+            </div>
+
+            <!-- Нижняя полоса подтверждения -->
+            <div class="pt-4 border-t border-dashed border-white/15 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Код подтверждения</div>
+                <div id="pass-code" class="text-sm font-bold tracking-[0.12em] text-white mt-0.5">
+                  PLS-841920 · 9F4C2A
+                </div>
+              </div>
+              <button
+                id="copy-pass-btn"
+                type="button"
+                class="px-3.5 py-2 bg-[#121214] hover:bg-[#E50938] border border-white/15 hover:border-[#E50938] text-xs font-semibold text-zinc-200 hover:text-white transition-colors cursor-pointer"
+              >
+                Скопировать код
+              </button>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-zinc-500 mt-3 leading-relaxed">
+            После подтверждения именной пропуск дублируется в Telegram и на электронную почту гостя. На стойке входа достаточно показать экран телефона.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕКЦИЯ «КОНТАКТЫ.» И ФОРМА ОБРАТНОЙ СВЯЗИ -->
+    <section id="contacts" class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 py-16 lg:py-24 border-t border-white/[0.06]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <!-- Левая колонка: контакты и соцсети -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-7">
+          <div>
+            <h2 class="poster-title text-4xl sm:text-5xl lg:text-[52px] font-black uppercase leading-none text-white">
+              КОНТАКТЫ<span class="text-[#E50938]">.</span>
+            </h2>
+            <p class="font-editorial text-sm sm:text-[15px] text-zinc-300 leading-relaxed mt-5 max-w-sm">
+              Успейте забронировать дату для вашего мероприятия. Свяжитесь с нами любым удобным способом или заполните форму обратной связи — подготовим концепцию и смету за 24 часа.
+            </p>
+          </div>
+
+          <div class="space-y-2 text-sm text-zinc-300">
+            <div class="font-semibold text-white text-base">+7 (495) 984-26-10</div>
+            <div>hello@pulse-events.ru</div>
+            <div class="text-zinc-400">Москва, ул. Большая Никитская, 24, стр. 2</div>
+          </div>
+
+          <!-- Иконки соцсетей как на макете -->
+          <div class="flex items-center gap-3">
+            <a href="#contacts" aria-label="Написать в Telegram" class="w-11 h-11 rounded-full bg-[#1D1D20] border border-white/10 hover:bg-[#E50938] hover:border-[#E50938] text-white inline-flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21.94 4.66a1.1 1.1 0 0 0-1.15-.16L2.76 11.45a1.12 1.12 0 0 0 .06 2.1l4.46 1.46 1.72 5.44a1 1 0 0 0 1.67.42l2.52-2.43 4.6 3.38a1.12 1.12 0 0 0 1.76-.66l2.63-15.4a1.1 1.1 0 0 0-.24-1.1Zm-4.08 4.18-7.4 6.64-.3 3.06-1.12-3.55 8.82-6.15Z"/></svg>
+            </a>
+            <a href="#contacts" aria-label="Сообщество ВКонтакте" class="w-11 h-11 rounded-full bg-[#1D1D20] border border-white/10 hover:bg-[#E50938] hover:border-[#E50938] text-white inline-flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M13.16 17.5c-5.47 0-8.6-3.75-8.73-10h2.75c.09 4.58 2.11 6.52 3.71 6.92V7.5h2.59v3.95c1.58-.17 3.24-1.97 3.8-3.95h2.59c-.43 2.44-2.23 4.24-3.51 4.98 1.28.6 3.33 2.17 4.11 5.02h-2.85c-.61-1.91-2.13-3.39-4.14-3.59v3.59h-.32Z"/></svg>
+            </a>
+            <a href="mailto:hello@pulse-events.ru" aria-label="Написать на почту" class="w-11 h-11 rounded-full bg-[#1D1D20] border border-white/10 hover:bg-[#E50938] hover:border-[#E50938] text-white inline-flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Форма обратной связи -->
+        <div class="lg:col-span-7">
+          <h3 class="font-editorial text-2xl sm:text-[28px] text-white mb-5">
+            Форма обратной связи
+          </h3>
+
+          <form id="contact-form" class="space-y-3.5">
+            <input
+              id="c-name"
+              type="text"
+              required
+              placeholder="Ваше имя"
+              class="w-full bg-[#1D1D20] border border-white/[0.08] px-4 py-3.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#E50938] transition-colors"
+            >
+            <input
+              id="c-phone"
+              type="tel"
+              required
+              placeholder="Номер телефона"
+              class="w-full bg-[#1D1D20] border border-white/[0.08] px-4 py-3.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#E50938] transition-colors"
+            >
+            <textarea
+              id="c-comment"
+              rows="4"
+              placeholder="Комментарий: формат события, ориентировочная дата и количество гостей"
+              class="w-full bg-[#1D1D20] border border-white/[0.08] px-4 py-3.5 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#E50938] transition-colors resize-none"
+            ></textarea>
+
+            <label class="flex items-start gap-2.5 text-xs text-zinc-400 cursor-pointer pt-1">
+              <input id="c-consent" type="checkbox" required checked class="mt-0.5 accent-[#E50938] w-4 h-4 shrink-0 cursor-pointer">
+              <span>Соглашаюсь с политикой конфиденциальности и даю согласие на обработку персональных данных в соответствии с 152-ФЗ.</span>
+            </label>
+
+            <button
+              type="submit"
+              class="group w-full mt-2 inline-flex items-center justify-between pl-6 pr-2.5 py-2.5 rounded-full bg-[#E50938] hover:bg-[#FF1B4B] text-white text-sm font-semibold shadow-lg shadow-[#E50938]/20 transition-all duration-200 cursor-pointer"
+            >
+              <span id="contact-btn-label">Отправить</span>
+              <span class="w-9 h-9 rounded-full bg-white text-[#E50938] inline-flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </button>
+
+            <div id="contact-success" class="hidden p-4 bg-emerald-500/10 border border-emerald-500/35 text-xs sm:text-sm text-emerald-300">
+              Заявка принята! Продюсер PULSE EVENTS свяжется с вами в течение 15 минут.
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ФУТЕР С ГИГАНТСКИМ ВОДЯНЫМ ЗНАКОМ -->
+  <footer class="relative overflow-hidden border-t border-white/[0.06] pt-10 pb-0">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 flex flex-wrap items-center justify-between gap-4 text-xs text-zinc-400 relative z-10">
+      <nav class="flex flex-wrap items-center gap-6">
+        <a href="#hero" class="hover:text-white transition-colors">О нас</a>
+        <a href="#why-us" class="hover:text-white transition-colors">Почему мы</a>
+        <a href="#gallery" class="hover:text-white transition-colors">Галерея</a>
+        <a href="#qr-pass" class="hover:text-white transition-colors">Билеты и QR</a>
+        <a href="#contacts" class="hover:text-white transition-colors">Контакты</a>
+      </nav>
+      <div class="flex flex-wrap items-center gap-6">
+        <span>Политика конфиденциальности</span>
+        <a href="/portfolio/" class="text-[#E50938] hover:text-white transition-colors font-semibold">
+          ← Вернуться в портфолио
+        </a>
+      </div>
+    </div>
+
+    <!-- Водяной знак на всю ширину как на референсе -->
+    <div class="max-w-[1280px] mx-auto px-4 pt-6 -mb-3 sm:-mb-6 lg:-mb-9 overflow-hidden select-none pointer-events-none" aria-hidden="true">
+      <div class="poster-title text-center text-[52px] sm:text-[98px] lg:text-[148px] font-black uppercase leading-[0.82] tracking-[-0.02em] text-white/[0.045] whitespace-nowrap">
+        PULSE EVENTS
+      </div>
     </div>
   </footer>
 
+  <!-- Лайтбокс для просмотра фото в галерее -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm items-center justify-center p-4">
+    <div class="relative max-w-4xl w-full bg-[#1D1D20] border border-white/15 overflow-hidden">
+      <button id="lightbox-close" type="button" aria-label="Закрыть фото" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-[#121214]/85 text-white hover:bg-[#E50938] inline-flex items-center justify-center transition-colors cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <img id="lightbox-img" src="./img/gal-1.webp" alt="Фото с мероприятия PULSE EVENTS" class="w-full max-h-[75vh] object-cover">
+      <div class="p-4 flex items-center justify-between gap-4">
+        <div>
+          <div id="lightbox-tag" class="text-[11px] uppercase tracking-[0.16em] text-[#E50938] font-bold"></div>
+          <div id="lightbox-title" class="text-base font-bold text-white mt-0.5"></div>
+        </div>
+        <span id="lightbox-meta" class="text-xs text-zinc-400"></span>
+      </div>
+    </div>
+  </div>
+
   <script>
-    let guests = 1482;
-    document.getElementById("ticket-form").onsubmit = (e) => {
-      e.preventDefault();
-      guests++;
-      const name = document.getElementById("p-name").value.trim() || "Гость форума";
-      const tier = document.getElementById("p-tier").value.split("·")[0].trim();
-      const tid = "PLS-" + Math.floor(100000 + Math.random() * 899999);
-      document.getElementById("guest-cnt").textContent = guests.toLocaleString("ru-RU");
-      document.getElementById("pass-owner").textContent = `${name} · ${tier}`;
-      document.getElementById("pass-code").textContent = `${tid} · Отправлен в Telegram`;
-    };
+    (function () {
+      // Мобильное меню
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      // Данные галереи мероприятий
+      const galleryItems = [
+        {
+          src: './img/gal-1.webp',
+          category: 'gala',
+          tag: 'Гала-вечер',
+          title: 'Премия лидеров индустрии',
+          meta: 'Москва · 420 гостей'
+        },
+        {
+          src: './img/hero-crowd.webp',
+          category: 'openair',
+          tag: 'Корпоратив',
+          title: 'Летняя вечеринка на 600 гостей',
+          meta: 'Подмосковье · Вечерний павильон'
+        },
+        {
+          src: './img/hero-fireworks.webp',
+          category: 'openair',
+          tag: 'Шоу-финал',
+          title: 'Музыкальный фестиваль под открытым небом',
+          meta: 'Санкт-Петербург · 4 500 гостей'
+        },
+        {
+          src: './img/gal-2.webp',
+          category: 'forum',
+          tag: 'Бизнес-форум',
+          title: 'Главная сцена · 2 400 участников',
+          meta: 'Крокус Холл · 4 тематических зала'
+        },
+        {
+          src: './img/gal-3.webp',
+          category: 'openair',
+          tag: 'Open-air',
+          title: 'Большой летний фестиваль компании',
+          meta: 'Речной парк · 1 800 гостей'
+        }
+      ];
+
+      const slotLayouts = [
+        'lg:col-span-3 h-[340px] sm:h-[370px]',
+        'lg:col-span-3 h-[270px] sm:h-[290px]',
+        'lg:col-span-2 h-[240px] sm:h-[250px]',
+        'lg:col-span-4 h-[340px] sm:h-[370px]'
+      ];
+
+      let activeFilter = 'all';
+      let slideOffset = 0;
+
+      const galleryGrid = document.getElementById('gallery-grid');
+      const galleryStatus = document.getElementById('gallery-caption-status');
+      const galleryIndicator = document.getElementById('gallery-page-indicator');
+
+      function getFilteredItems() {
+        if (activeFilter === 'all') return galleryItems;
+        return galleryItems.filter((item) => item.category === activeFilter);
+      }
+
+      function renderGallery() {
+        const list = getFilteredItems();
+        if (!list.length) return;
+
+        const visibleCount = Math.min(4, list.length);
+        const cardsHtml = [];
+
+        for (let i = 0; i < visibleCount; i++) {
+          const item = list[(slideOffset + i) % list.length];
+          const layout = list.length >= 4
+            ? slotLayouts[i]
+            : (list.length === 1 ? 'lg:col-span-12 h-[380px]' : list.length === 2 ? 'lg:col-span-6 h-[340px]' : 'lg:col-span-4 h-[340px]');
+
+          cardsHtml.push(`
+            <figure class="gallery-card ${layout} relative overflow-hidden bg-[#1D1D20] border border-white/[0.07] cursor-pointer" data-src="${item.src}" data-tag="${item.tag}" data-title="${item.title}" data-meta="${item.meta}">
+              <img src="${item.src}" alt="${item.title}" class="gallery-img w-full h-full object-cover object-center">
+              <figcaption class="absolute inset-x-0 bottom-0 pt-10 pb-4 px-4 bg-gradient-to-t from-[#0B0B0D]/95 via-[#0B0B0D]/75 to-transparent">
+                <span class="block text-[11px] uppercase tracking-[0.14em] text-[#FF2A57] font-bold">${item.tag}</span>
+                <span class="block text-sm font-semibold text-white mt-0.5 leading-snug">${item.title}</span>
+              </figcaption>
+            </figure>
+          `);
+        }
+
+        galleryGrid.innerHTML = cardsHtml.join('');
+        const currentNum = String((slideOffset % list.length) + 1).padStart(2, '0');
+        const totalNum = String(list.length).padStart(2, '0');
+        galleryIndicator.textContent = `${currentNum} / ${totalNum}`;
+        galleryStatus.textContent = `Показано ${visibleCount} из ${list.length} проектов · Нажмите на фото для увеличения`;
+
+        galleryGrid.querySelectorAll('.gallery-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            openLightbox(card.dataset.src, card.dataset.tag, card.dataset.title, card.dataset.meta);
+          });
+        });
+      }
+
+      document.getElementById('gal-next').addEventListener('click', () => {
+        const list = getFilteredItems();
+        slideOffset = (slideOffset + 1) % list.length;
+        renderGallery();
+      });
+
+      document.getElementById('gal-prev').addEventListener('click', () => {
+        const list = getFilteredItems();
+        slideOffset = (slideOffset - 1 + list.length) % list.length;
+        renderGallery();
+      });
+
+      document.querySelectorAll('.gal-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          slideOffset = 0;
+          document.querySelectorAll('.gal-filter-btn').forEach((b) => {
+            const active = b.dataset.filter === activeFilter;
+            b.className = active
+              ? 'gal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#E50938] text-white transition-colors cursor-pointer'
+              : 'gal-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1D1D20] text-zinc-300 border border-white/10 hover:border-white/30 transition-colors cursor-pointer';
+          });
+          renderGallery();
+        });
+      });
+
+      // Лайтбокс
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbTag = document.getElementById('lightbox-tag');
+      const lbTitle = document.getElementById('lightbox-title');
+      const lbMeta = document.getElementById('lightbox-meta');
+
+      function openLightbox(src, tag, title, meta) {
+        lbImg.src = src;
+        lbImg.alt = title;
+        lbTag.textContent = tag;
+        lbTitle.textContent = title;
+        lbMeta.textContent = meta;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      renderGallery();
+
+      // Интерактивная генерация именного QR-билета
+      const formatDetails = {
+        'Бизнес-форум': '24 ноября 2026 · Москва, Крокус Холл',
+        'Гала-ужин': '12 декабря 2026 · Москва, отель Метрополь',
+        'Корпоратив': '18 июня 2026 · Речной парк, Главный шатёр'
+      };
+
+      let selectedFormat = 'Бизнес-форум';
+      let registeredGuests = 1482;
+
+      function hashString(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function renderQrSvg(seedText) {
+        const svg = document.getElementById('qr-svg');
+        const size = 21;
+        const cells = Array.from({ length: size }, () => Array(size).fill(false));
+
+        function drawFinder(ox, oy) {
+          for (let y = 0; y < 7; y++) {
+            for (let x = 0; x < 7; x++) {
+              const border = x === 0 || x === 6 || y === 0 || y === 6;
+              const inner = x >= 2 && x <= 4 && y >= 2 && y <= 4;
+              cells[oy + y][ox + x] = border || inner;
+            }
+          }
+        }
+
+        drawFinder(0, 0);
+        drawFinder(size - 7, 0);
+        drawFinder(0, size - 7);
+
+        let state = hashString(seedText) || 1337;
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            const inTopLeft = x < 8 && y < 8;
+            const inTopRight = x >= size - 8 && y < 8;
+            const inBottomLeft = x < 8 && y >= size - 8;
+            if (inTopLeft || inTopRight || inBottomLeft) continue;
+            if (x === 6 || y === 6) {
+              cells[y][x] = (x + y) % 2 === 0;
+              continue;
+            }
+            state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+            cells[y][x] = (state & 3) !== 0 && ((state >>> 8) & 1) === 1;
+          }
+        }
+
+        let rects = '<rect width="21" height="21" fill="#FFFFFF"/>';
+        for (let y = 0; y < size; y++) {
+          for (let x = 0; x < size; x++) {
+            if (cells[y][x]) {
+              rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="#121214"/>`;
+            }
+          }
+        }
+        svg.innerHTML = rects;
+      }
+
+      function buildTicketCode(seed) {
+        const h1 = hashString(seed + '|id');
+        const h2 = hashString(seed + '|sig');
+        const num = 100000 + (h1 % 900000);
+        const check = (h2.toString(16).toUpperCase() + 'A9F2C1').slice(0, 6);
+        return `PLS-${num} · ${check}`;
+      }
+
+      function updatePassPreview(increment) {
+        const name = (document.getElementById('guest-name').value || '').trim() || 'Гость мероприятия';
+        const phone = (document.getElementById('guest-phone').value || '').trim() || '+7 (900) 000-00-00';
+        const tier = document.getElementById('guest-tier').value;
+
+        document.getElementById('pass-format').textContent = selectedFormat;
+        document.getElementById('pass-venue').textContent = formatDetails[selectedFormat];
+        document.getElementById('pass-owner').textContent = name;
+        document.getElementById('pass-phone').textContent = phone;
+        document.getElementById('pass-tier').textContent = tier;
+
+        const seed = `${selectedFormat}|${name}|${phone}|${tier}|${increment ? Date.now() : 'init'}`;
+        const code = buildTicketCode(seed);
+        document.getElementById('pass-code').textContent = code;
+        renderQrSvg(seed);
+
+        if (increment) {
+          registeredGuests += 1;
+          document.getElementById('guest-counter').textContent = registeredGuests.toLocaleString('ru-RU');
+          const toast = document.getElementById('ticket-toast');
+          toast.classList.remove('opacity-0');
+          setTimeout(() => toast.classList.add('opacity-0'), 3500);
+        }
+      }
+
+      document.querySelectorAll('.format-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedFormat = btn.dataset.format;
+          document.querySelectorAll('.format-tab-btn').forEach((b) => {
+            const active = b.dataset.format === selectedFormat;
+            b.className = active
+              ? 'format-tab-btn px-4 py-3.5 text-left bg-[#E50938] text-white border border-[#E50938] transition-all cursor-pointer'
+              : 'format-tab-btn px-4 py-3.5 text-left bg-[#1D1D20] text-zinc-200 border border-white/10 hover:border-white/30 transition-all cursor-pointer';
+            const sub = b.querySelectorAll('span')[1];
+            if (sub) {
+              sub.className = active ? 'block text-[11px] text-white/85 mt-0.5' : 'block text-[11px] text-zinc-400 mt-0.5';
+            }
+          });
+          updatePassPreview(false);
+        });
+      });
+
+      document.getElementById('ticket-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        updatePassPreview(true);
+      });
+
+      document.getElementById('copy-pass-btn').addEventListener('click', () => {
+        const code = document.getElementById('pass-code').textContent.trim();
+        const btn = document.getElementById('copy-pass-btn');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).catch(() => {});
+        }
+        const prev = btn.textContent;
+        btn.textContent = 'Скопировано ✓';
+        setTimeout(() => { btn.textContent = prev; }, 2000);
+      });
+
+      // Инициализация первого QR-билета
+      updatePassPreview(false);
+
+      // Форма обратной связи
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('c-name').value.trim();
+        const box = document.getElementById('contact-success');
+        const label = document.getElementById('contact-btn-label');
+        const reqNum = 4000 + Math.floor(Math.random() * 5000);
+        box.textContent = `${name ? name + ', спасибо!' : 'Спасибо!'} Заявка №${reqNum} принята. Продюсер PULSE EVENTS свяжется с вами в течение 15 минут.`;
+        box.classList.remove('hidden');
+        label.textContent = 'Заявка отправлена ✓';
+        setTimeout(() => {
+          label.textContent = 'Отправить';
+        }, 4000);
+      });
+    })();
   </script>
 </body>
 </html>
