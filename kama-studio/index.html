@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KAMA STUDIO — Архитектурное бюро · Кастомная тема WordPress + ACF Pro</title>
+  <title>KAMA STUDIO — Архитектурное бюро и проектирование частных домов</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
@@ -28,7 +28,7 @@
       </div>
       <nav class="hidden md:flex items-center gap-9 text-xs tracking-wide text-white/80">
         <a href="#projects" class="hover:text-white transition-colors">Проекты</a>
-        <a href="#wp-studio" class="hover:text-white transition-colors">Управление сайтом</a>
+        <a href="#studio-process" class="hover:text-white transition-colors">О бюро</a>
         <a href="#brief" class="hover:text-white transition-colors">Контакты</a>
       </nav>
       <div class="flex items-center gap-3">
@@ -66,20 +66,17 @@
           <a href="#projects" class="px-7 py-3.5 rounded-full bg-[#F5F1EA] text-[#161412] hover:bg-white text-xs font-semibold tracking-wide transition-colors">
             Смотреть 42 проекта →
           </a>
-          <button id="toggle-wp-bar" type="button" class="px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-xs font-medium transition-colors cursor-pointer">
-            Редактор сайта
-          </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Live WordPress + ACF Pro Interactive Catalog & Editor -->
-  <section id="projects" class="border-t hairline bg-[#ECE6DB]/70 py-14">
+  <!-- Projects Archive -->
+  <section id="projects" class="border-t hairline bg-[#ECE6DB]/70 py-16">
     <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-col gap-8">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8A5D3B]">GET /wp-json/kama/v1/projects</span>
+          <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8A5D3B]">Избранные работы · 2024–2026</span>
           <h2 class="font-serif text-4xl sm:text-5xl font-medium mt-1">Архив проектов бюро</h2>
         </div>
         <div class="flex flex-wrap gap-2" id="wp-filters">
@@ -94,61 +91,54 @@
     </div>
   </section>
 
-  <!-- WordPress Admin / ACF Live Sandbox -->
-  <section id="wp-studio" class="border-t hairline py-14">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-5 bg-white/75 border hairline p-6 flex flex-col gap-4">
-        <div class="flex items-center justify-between border-b hairline pb-3">
-          <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[#8A5D3B]">✦ Живая панель ACF Pro</span>
-          <span class="text-[10px] font-mono text-[#6C665E]">Transient Cache: Auto-purge</span>
-        </div>
-        <div>
-          <label class="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#6C665E] mb-1">Заголовок первого экрана (ACF Field)</label>
-          <input id="acf-hero-input" type="text" value="Архитектура тишины и света" class="w-full px-3.5 py-2.5 bg-[#F2EDE4] border hairline text-sm focus:outline-none focus:border-[#8A5D3B]">
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#6C665E] mb-1">Новый проект (Title)</label>
-            <input id="acf-new-title" type="text" placeholder="Вилла на Истре" class="w-full px-3 py-2 bg-[#F2EDE4] border hairline text-sm">
+  <!-- Studio Approach & Consultation Request -->
+  <section id="studio-process" class="border-t hairline py-16">
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-6 flex flex-col gap-6">
+        <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8A5D3B]">Подход бюро</span>
+        <h2 class="font-serif text-4xl font-medium text-[#191816] leading-tight">От первой идеи до авторского надзора на стройке</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <div class="p-5 bg-white/70 border hairline">
+            <div class="font-serif text-3xl text-[#8A5D3B]">01</div>
+            <div class="text-sm font-semibold mt-2">Концепция</div>
+            <p class="text-xs text-[#6C665E] mt-1 leading-relaxed">Анализ участка, инсоляции, сценариев жизни и планировок.</p>
           </div>
-          <div>
-            <label class="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#6C665E] mb-1">Площадь, м²</label>
-            <input id="acf-new-area" type="number" value="340" class="w-full px-3 py-2 bg-[#F2EDE4] border hairline text-sm font-mono">
+          <div class="p-5 bg-white/70 border hairline">
+            <div class="font-serif text-3xl text-[#8A5D3B]">02</div>
+            <div class="text-sm font-semibold mt-2">Рабочий проект</div>
+            <p class="text-xs text-[#6C665E] mt-1 leading-relaxed">Полный комплект чертежей, узлов, инженерии и сметы.</p>
+          </div>
+          <div class="p-5 bg-white/70 border hairline">
+            <div class="font-serif text-3xl text-[#8A5D3B]">03</div>
+            <div class="text-sm font-semibold mt-2">Реализация</div>
+            <p class="text-xs text-[#6C665E] mt-1 leading-relaxed">Комплектация натуральным камнем, деревом и авторский надзор.</p>
           </div>
         </div>
-        <button id="acf-add-btn" type="button" class="w-full py-3 bg-[#191816] hover:bg-[#8A5D3B] text-[#F2EDE4] text-[11px] font-mono uppercase tracking-[0.16em] transition-colors cursor-pointer">
-          Опубликовать в WordPress (CPT + сброс кэша)
-        </button>
-        <div id="acf-status" class="text-[11px] font-mono text-[#8A5D3B] hidden"></div>
       </div>
 
-      <div class="lg:col-span-7 bg-[#191816] text-[#E6DFD5] p-6 font-mono text-xs overflow-x-auto">
-        <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4 text-[11px]">
-          <span class="text-[#D4A97E]">backend/functions.php · Custom Post Type + WP REST API</span>
-          <span class="text-white/50">PHP 8.3 · WordPress 6.7</span>
+      <div class="lg:col-span-6 bg-white/80 border hairline p-7 flex flex-col gap-4">
+        <div class="border-b hairline pb-3">
+          <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[#8A5D3B]">Обсудить объект</span>
+          <h3 class="font-serif text-3xl font-medium mt-1">Запрос на проектирование</h3>
         </div>
-<pre class="text-[11px] leading-relaxed text-[#D8CFC3]"><code>register_rest_route('kama/v1', '/projects', [
-  'methods'             => WP_REST_Server::READABLE,
-  'permission_callback' => '__return_true',
-  'callback'            => function (WP_REST_Request $req): WP_REST_Response {
-      $cacheKey = 'kama_proj_' . md5($req->get_param('typology'));
-      if (($cached = get_transient($cacheKey)) !== false) {
-          return new WP_REST_Response($cached, 200, ['X-Kama-Cache' => 'HIT']);
-      }
-      // WP_Query по CPT kama_project + поля ACF Pro (area_sqm, materials)
-      set_transient($cacheKey, $items, 10 * MINUTE_IN_SECONDS);
-      return new WP_REST_Response($items, 200, ['X-Kama-Cache' => 'MISS']);
-  }
-]);</code></pre>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="brief-name" type="text" placeholder="Ваше имя" class="w-full px-3.5 py-2.5 bg-[#F2EDE4] border hairline text-sm">
+          <input id="brief-area" type="number" value="340" placeholder="Площадь, м²" class="w-full px-3.5 py-2.5 bg-[#F2EDE4] border hairline text-sm font-mono">
+        </div>
+        <input id="brief-phone" type="tel" placeholder="+7 (999) 000-00-00" class="w-full px-3.5 py-2.5 bg-[#F2EDE4] border hairline text-sm">
+        <button id="brief-submit-btn" type="button" class="w-full py-3 bg-[#191816] hover:bg-[#8A5D3B] text-[#F2EDE4] text-[11px] font-mono uppercase tracking-[0.16em] transition-colors cursor-pointer">
+          Отправить заявку архитектору →
+        </button>
+        <div id="brief-status" class="text-xs text-[#8A5D3B] hidden"></div>
       </div>
     </div>
   </section>
 
   <!-- Brief CTA -->
   <footer id="brief" class="border-t hairline py-10">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#6C665E]">
-      <span>© 2026 KAMA STUDIO · Демонстрация кастомной темы WordPress + ACF Pro</span>
-      <a href="/portfolio/" class="text-[#191816] underline underline-offset-4 hover:text-[#8A5D3B]">Вернуться в портфолио Данила Буторова →</a>
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap items-center justify-between gap-4 text-xs text-[#6C665E]">
+      <span>© 2026 KAMA STUDIO · Архитектура и интерьеры · Москва</span>
+      <a href="/portfolio/" class="text-[#191816] underline underline-offset-4 hover:text-[#8A5D3B]">← Вернуться в портфолио</a>
     </div>
   </footer>
 
@@ -177,7 +167,7 @@
           </div>
           <div class="flex items-center justify-between text-[11px] font-mono text-[#57524B] pt-3 border-t hairline">
             <span>${p.location}</span>
-            <span class="text-[#8A5D3B]">ACF ID #${p.id}</span>
+            <span class="text-[#8A5D3B]">Реализован</span>
           </div>
         </article>
       `).join("");
@@ -190,24 +180,12 @@
       renderGrid();
     });
 
-    const scrollEditor = () => document.getElementById("wp-studio")?.scrollIntoView({ behavior: "smooth" });
-    const wpBarBtn = document.getElementById("toggle-wp-bar");
-    if (wpBarBtn) wpBarBtn.onclick = scrollEditor;
-
-    document.getElementById("acf-hero-input").oninput = (e) => {
-      const val = e.target.value.trim() || "Архитектура тишины и света";
-      document.getElementById("hero-title").textContent = val;
-    };
-
-    document.getElementById("acf-add-btn").onclick = () => {
-      const title = document.getElementById("acf-new-title").value.trim() || "Резиденция «Лесной склон»";
-      const area = Number(document.getElementById("acf-new-area").value) || 340;
-      wpProjects.unshift({ id: 100 + wpProjects.length + 1, cat: "residential", catLabel: "Резиденция", title, area, year: 2026, location: "Москва", materials: "Травертин, дуб (добавлено через ACF)" });
-      document.getElementById("hero-caption").textContent = `${title}, ${area} м²`;
-      const st = document.getElementById("acf-status");
-      st.textContent = `✓ Опубликовано в CPT kama_project · Transient-кэш /wp-json/kama/v1/projects сброшен`;
+    document.getElementById("brief-submit-btn").onclick = () => {
+      const name = document.getElementById("brief-name").value.trim() || "Клиент";
+      const area = Number(document.getElementById("brief-area").value) || 340;
+      const st = document.getElementById("brief-status");
+      st.textContent = `Спасибо, ${name}! Заявка на проект (${area} м²) принята — ведущий архитектор свяжется с вами в течение дня.`;
       st.classList.remove("hidden");
-      renderGrid();
     };
 
     renderGrid();
