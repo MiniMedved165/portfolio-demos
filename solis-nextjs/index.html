@@ -1,180 +1,1081 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SOLIS — Дизайнерская оптика и оправы ручной работы</title>
+  <title>SOLIS — Бутиковая оптика и дизайнерские оправы</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; background: #F4F0E9; color: #141210; }
-    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    :root {
+      --solis-bg: #F5F2EC;
+      --solis-hero: #E6DFD5;
+      --solis-ink: #15221D;
+      --solis-muted: #5C564E;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--solis-bg);
+      color: var(--solis-ink);
+    }
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .font-script {
+      font-family: 'Caveat', cursive;
+    }
+    .collection-card img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .collection-card:hover img {
+      transform: scale(1.05);
+    }
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
   </style>
 </head>
-<body class="min-h-screen antialiased">
-  <!-- FULL-BLEED HIGH-FASHION EDITORIAL CAMPAIGN HERO (CELINE / GENTLE MONSTER STYLE) -->
-  <section class="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#E7DED2]">
-    <img src="./img/hero.webp" alt="SOLIS OPTICS — коллекция дизайнерских оправ ручной работы" class="absolute inset-0 w-full h-full object-cover object-left">
-    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#F4EFE6]/30 to-[#F4EFE6]/92"></div>
-    <div class="absolute inset-0 bg-gradient-to-b from-[#1A1612]/30 via-transparent to-transparent"></div>
+<body class="min-h-screen antialiased selection:bg-[#15221D] selection:text-[#F5F2EC]">
 
-    <header class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between text-[#141210]">
-      <span class="font-serif text-3xl tracking-[0.32em] uppercase font-semibold text-white drop-shadow-sm">SOLIS</span>
-      <nav class="hidden md:flex items-center gap-9 text-xs tracking-wide text-[#141210]/85">
-        <a href="#solis-config" class="hover:text-[#141210] transition-colors">Оптические оправы</a>
-        <a href="#solis-config" class="hover:text-[#141210] transition-colors">Солнцезащитные</a>
-        <a href="#boutique-order" class="hover:text-[#141210] transition-colors">Бутик в Москве</a>
+  <!-- ==================== ШАПКА ==================== -->
+  <header class="sticky top-0 z-40 bg-[#F5F2EC]/90 backdrop-blur-md border-b border-[#15221D]/[0.08]">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-4">
+      <!-- Логотип SOLIS -->
+      <a href="#top" class="flex flex-col items-center leading-none group" aria-label="SOLIS — на главную">
+        <svg class="w-8 h-4 text-[#15221D] mb-0.5 transition-transform group-hover:scale-105" viewBox="0 0 48 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="10" r="7.5"/>
+          <circle cx="36" cy="10" r="7.5"/>
+          <path d="M19.5 10c1.5-2 7.5-2 9 0"/>
+          <path d="M2 8.5h2.5M43.5 8.5H46"/>
+        </svg>
+        <span class="font-serif text-[19px] tracking-[0.26em] uppercase font-medium text-[#15221D] pl-1">SOLIS</span>
+        <span class="text-[8px] tracking-[0.34em] uppercase text-[#6B645B] mt-0.5">OPTICS</span>
+      </a>
+
+      <!-- Навигация -->
+      <nav class="hidden md:flex items-center gap-7 text-[13px] font-normal text-[#3F3B35]">
+        <a href="#top" class="text-[#15221D] font-medium border-b border-[#15221D] pb-0.5">Главная</a>
+        <a href="#collections" class="hover:text-[#15221D] transition-colors">Коллекции</a>
+        <a href="#catalog" class="hover:text-[#15221D] transition-colors">Каталог</a>
+        <a href="#about" class="hover:text-[#15221D] transition-colors">О нас</a>
+        <a href="#reviews" class="hover:text-[#15221D] transition-colors">Отзывы</a>
+        <a href="#fitting" class="hover:text-[#15221D] transition-colors">Бутик</a>
       </nav>
-      <div class="flex items-center gap-4">
-        <a href="/portfolio/" class="text-[11px] text-[#141210]/65 hover:text-[#141210] transition-colors">← Портфолио</a>
-        <button id="cart-pill" type="button" class="px-4 py-1.5 rounded-full bg-[#141210] text-[#F4F0E9] text-xs font-medium cursor-pointer">
-          Корзина (<span id="cart-qty">0</span>)
+
+      <!-- Правые действия: поиск, ссылка в портфолио, корзина -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button id="search-toggle" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-[#15221D]/80 hover:bg-[#15221D]/[0.06] hover:text-[#15221D] transition-colors cursor-pointer" aria-label="Поиск оправ">
+          <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+        </button>
+
+        <a href="/portfolio/" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[#15221D]/15 text-[12px] text-[#3F3B35] hover:border-[#15221D]/40 hover:text-[#15221D] transition-colors">
+          ← Портфолио
+        </a>
+
+        <button id="cart-open-btn" type="button" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#15221D] hover:bg-[#23352E] text-[#F5F2EC] text-[12px] font-medium transition-colors cursor-pointer" aria-label="Открыть корзину">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8h12l-1 12H7L6 8Z"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="hidden sm:inline">Корзина</span>
+          <span id="cart-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-[#D8C7AE] text-[#15221D] text-[11px] font-semibold flex items-center justify-center">0</span>
         </button>
       </div>
-    </header>
+    </div>
 
-    <!-- Right High-Fashion Editorial Copy Over Clean Sunlit Negative Space -->
-    <div class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 my-auto py-12 flex justify-end">
-      <div class="w-full max-w-md flex flex-col items-start gap-5">
-        <span class="text-[11px] uppercase tracking-[0.26em] text-[#7D5B38]">Коллекция 04 · Ручная работа</span>
-        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] leading-[0.96] font-normal text-[#141210]">
-          Оправы и очки ручной работы
-        </h1>
-        <p class="text-sm text-[#3F3A34] leading-relaxed font-light">
-          Итальянский ацетат Mazzucchelli, титановая фурнитура и установка линз по вашему рецепту за 48 часов.
+    <!-- Выпадающая строка поиска -->
+    <div id="header-search-bar" class="hidden border-t border-[#15221D]/[0.08] bg-[#FAF8F4]">
+      <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-3 flex items-center gap-3">
+        <svg class="w-4 h-4 text-[#6B645B] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+        </svg>
+        <input id="header-search-input" type="search" placeholder="Найти оправу: титан, черепаховый, UV400, SOLIS №04..." class="w-full bg-transparent text-sm text-[#15221D] placeholder:text-[#8A8277] focus:outline-none">
+        <button id="search-close" type="button" class="text-xs text-[#6B645B] hover:text-[#15221D] px-2 py-1 cursor-pointer">Закрыть</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO-СЕКЦИЯ ==================== -->
+  <section id="top" class="relative overflow-hidden bg-[#E5DDD2] border-b border-[#15221D]/[0.06]">
+    <div class="relative max-w-[1440px] mx-auto min-h-[580px] lg:min-h-[640px] flex items-center">
+      <!-- Фото девушки-модели справа на светлом кремово-бежевом фоне -->
+      <img
+        src="./img/hero.webp"
+        alt="Девушка в тонкой дизайнерской оправе SOLIS"
+        class="absolute inset-0 w-full h-full object-cover object-[72%_center] sm:object-right"
+      >
+      <!-- Мягкий бежевый градиент слева под текст, чтобы лицо и оправа справа оставались идеально чёткими -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#E8E1D6] via-[#E8E1D6]/88 sm:via-[#E8E1D6]/75 lg:via-[#E8E1D6]/45 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#E8E1D6]/50 via-transparent to-transparent sm:hidden"></div>
+
+      <!-- Контент слева -->
+      <div class="relative z-10 max-w-[1280px] w-full mx-auto px-5 sm:px-8 py-14 lg:py-16">
+        <div class="max-w-[500px]">
+          <p class="text-[11px] uppercase tracking-[0.26em] text-[#6B6155] font-medium mb-3">
+            Бутиковая оптика · Коллекция 2026
+          </p>
+          <h1 class="font-serif text-[42px] sm:text-[52px] lg:text-[58px] leading-[1.06] font-medium text-[#15221D] tracking-[-0.01em]">
+            Смотрите на мир<br>яснее
+          </h1>
+          <p class="mt-4 text-[15px] leading-relaxed text-[#3E3933] max-w-[430px]">
+            Современные линии и вневременная классика. Оправы SOLIS ручной работы дарят невесомый комфорт, точную посадку и уверенность каждый день.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3.5">
+            <a href="#collections" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#15221D] hover:bg-[#23362F] text-[#F5F2EC] text-[13px] font-medium tracking-wide transition-colors shadow-sm">
+              Выбрать оправу
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#fitting" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-[#15221D]/25 hover:border-[#15221D] text-[#15221D] text-[13px] font-medium bg-[#F5F2EC]/55 backdrop-blur-sm transition-colors">
+              Записаться в бутик
+            </a>
+          </div>
+
+          <!-- 3 преимущества с иконками как в референсе -->
+          <div class="mt-10 pt-6 border-t border-[#15221D]/15 grid grid-cols-3 gap-4 max-w-[440px]">
+            <div class="flex flex-col items-start gap-2 pr-2">
+              <svg class="w-6 h-6 text-[#15221D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/>
+                <path d="m9.5 12 1.8 1.8 3.5-3.6"/>
+              </svg>
+              <span class="text-[11px] leading-snug text-[#2E2A25] font-medium">Премиум<br>качество</span>
+            </div>
+            <div class="flex flex-col items-start gap-2 border-l border-[#15221D]/15 pl-4 pr-2">
+              <svg class="w-6 h-6 text-[#15221D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7h11v9H3z"/>
+                <path d="M14 10h4l3 3v3h-7z"/>
+                <circle cx="7.5" cy="17.5" r="1.5"/>
+                <circle cx="17.5" cy="17.5" r="1.5"/>
+              </svg>
+              <span class="text-[11px] leading-snug text-[#2E2A25] font-medium">Бесплатная<br>доставка по РФ</span>
+            </div>
+            <div class="flex flex-col items-start gap-2 border-l border-[#15221D]/15 pl-4">
+              <svg class="w-6 h-6 text-[#15221D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 12a8 8 0 0 1 13.7-5.6L20 8"/>
+                <path d="M20 4v4h-4"/>
+                <path d="M20 12a8 8 0 0 1-13.7 5.6L4 16"/>
+                <path d="M4 20v-4h4"/>
+              </svg>
+              <span class="text-[11px] leading-snug text-[#2E2A25] font-medium">14 дней<br>лёгкий обмен</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Каллиграфический акцент справа сверху на десктопе -->
+      <div class="hidden xl:flex flex-col items-center pointer-events-none select-none absolute right-10 top-16 z-10 -rotate-6 text-[#1E2B25]/80">
+        <span class="font-script text-[28px] leading-none">Ясный взгляд</span>
+        <span class="font-script text-[28px] leading-tight">Твой стиль</span>
+        <svg class="w-24 h-3 mt-1 text-[#1E2B25]/60" viewBox="0 0 100 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M4 9c28-6 64-7 92-3"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4 КАРТОЧКИ КОЛЛЕКЦИЙ (ИНТЕРАКТИВНЫЙ ФИЛЬТР) ==================== -->
+  <section id="collections" class="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 lg:py-20">
+    <div class="text-center max-w-xl mx-auto mb-10">
+      <p class="text-[11px] uppercase tracking-[0.26em] text-[#7A7165] font-medium">Наша коллекция</p>
+      <h2 class="font-serif text-3xl sm:text-[40px] leading-tight font-medium text-[#15221D] mt-2">
+        Найдите свою идеальную оправу
+      </h2>
+      <p class="text-[14px] text-[#5C564E] mt-2.5">
+        От воздушного титана до благородного итальянского ацетата — нажмите на категорию, чтобы отфильтровать каталог.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- Металлические -->
+      <button type="button" data-collection="metal" class="collection-card group relative aspect-[4/3.6] rounded-2xl overflow-hidden text-left shadow-sm border border-[#15221D]/10 cursor-pointer focus:outline-none">
+        <img src="./img/cat-metal.webp" alt="Металлические оправы SOLIS" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#121B18]/85 via-[#121B18]/20 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-2 text-[#F5F2EC]">
+          <div>
+            <h3 class="font-serif text-[20px] font-medium leading-snug">Металлические</h3>
+            <p class="text-[12px] text-[#E3DDD3]/85 mt-0.5">Тонкие. Прочные. Невесомые.</p>
+          </div>
+          <span class="w-8 h-8 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center text-sm shrink-0 transition-transform group-hover:translate-x-1">→</span>
+        </div>
+      </button>
+
+      <!-- Солнцезащитные -->
+      <button type="button" data-collection="sun" class="collection-card group relative aspect-[4/3.6] rounded-2xl overflow-hidden text-left shadow-sm border border-[#15221D]/10 cursor-pointer focus:outline-none">
+        <img src="./img/cat-sun.webp" alt="Солнцезащитные очки SOLIS" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#121B18]/85 via-[#121B18]/20 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-2 text-[#F5F2EC]">
+          <div>
+            <h3 class="font-serif text-[20px] font-medium leading-snug">Солнцезащитные</h3>
+            <p class="text-[12px] text-[#E3DDD3]/85 mt-0.5">Защита UV400 для любого солнца.</p>
+          </div>
+          <span class="w-8 h-8 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center text-sm shrink-0 transition-transform group-hover:translate-x-1">→</span>
+        </div>
+      </button>
+
+      <!-- Ацетатные -->
+      <button type="button" data-collection="acetate" class="collection-card group relative aspect-[4/3.6] rounded-2xl overflow-hidden text-left shadow-sm border border-[#15221D]/10 cursor-pointer focus:outline-none">
+        <img src="./img/cat-acetate.webp" alt="Ацетатные оправы SOLIS" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#121B18]/85 via-[#121B18]/20 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-2 text-[#F5F2EC]">
+          <div>
+            <h3 class="font-serif text-[20px] font-medium leading-snug">Ацетатные</h3>
+            <p class="text-[12px] text-[#E3DDD3]/85 mt-0.5">Выразительные. Тёплые. Классика.</p>
+          </div>
+          <span class="w-8 h-8 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center text-sm shrink-0 transition-transform group-hover:translate-x-1">→</span>
+        </div>
+      </button>
+
+      <!-- Для работы за компьютером -->
+      <button type="button" data-collection="blue-light" class="collection-card group relative aspect-[4/3.6] rounded-2xl overflow-hidden text-left shadow-sm border border-[#15221D]/10 cursor-pointer focus:outline-none">
+        <img src="./img/cat-blue.webp" alt="Очки для работы за экраном SOLIS" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#121B18]/85 via-[#121B18]/20 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-2 text-[#F5F2EC]">
+          <div>
+            <h3 class="font-serif text-[20px] font-medium leading-snug">Для экрана</h3>
+            <p class="text-[12px] text-[#E3DDD3]/85 mt-0.5">Бережная защита от синего света.</p>
+          </div>
+          <span class="w-8 h-8 rounded-full bg-white/15 backdrop-blur-sm flex items-center justify-center text-sm shrink-0 transition-transform group-hover:translate-x-1">→</span>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== КАТАЛОГ + ИНТЕРАКТИВНЫЙ КОНФИГУРАТОР ==================== -->
+  <section id="catalog" class="max-w-[1280px] mx-auto px-5 sm:px-8 pb-20">
+    <!-- Панель фильтрации каталога -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#15221D]/10">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.24em] text-[#7A7165] font-medium">Каталог оправ</p>
+        <h2 class="font-serif text-3xl font-medium text-[#15221D] mt-1">Выберите модель для настройки</h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-2" id="filter-pills">
+        <button type="button" data-filter="all" class="filter-pill px-4 py-2 rounded-full text-[12px] font-medium bg-[#15221D] text-[#F5F2EC] transition-colors cursor-pointer">Все модели</button>
+        <button type="button" data-filter="metal" class="filter-pill px-4 py-2 rounded-full text-[12px] font-medium bg-[#EAE4DA] text-[#3F3B35] hover:bg-[#DFD7CA] transition-colors cursor-pointer">Металлические</button>
+        <button type="button" data-filter="sun" class="filter-pill px-4 py-2 rounded-full text-[12px] font-medium bg-[#EAE4DA] text-[#3F3B35] hover:bg-[#DFD7CA] transition-colors cursor-pointer">Солнцезащитные</button>
+        <button type="button" data-filter="acetate" class="filter-pill px-4 py-2 rounded-full text-[12px] font-medium bg-[#EAE4DA] text-[#3F3B35] hover:bg-[#DFD7CA] transition-colors cursor-pointer">Ацетатные</button>
+        <button type="button" data-filter="blue-light" class="filter-pill px-4 py-2 rounded-full text-[12px] font-medium bg-[#EAE4DA] text-[#3F3B35] hover:bg-[#DFD7CA] transition-colors cursor-pointer">Для экрана</button>
+      </div>
+    </div>
+
+    <!-- Сетка товаров -->
+    <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8"></div>
+
+    <!-- Интерактивный конфигуратор выбранной оправы и линз -->
+    <div id="configurator" class="mt-12 rounded-3xl bg-[#FAF8F4] border border-[#15221D]/10 shadow-sm overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Левая часть: живой превью выбранной модели -->
+        <div class="lg:col-span-5 relative bg-[#EAE3D8] min-h-[300px] lg:min-h-[440px] flex flex-col justify-between p-6">
+          <img id="cfg-image" src="./img/cat-metal.webp" alt="Превью выбранной оправы SOLIS" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-[#15221D]/85 via-[#15221D]/15 to-[#15221D]/20"></div>
+
+          <div class="relative z-10 flex items-center justify-between">
+            <span id="cfg-badge" class="px-3 py-1 rounded-full bg-[#F5F2EC]/90 text-[#15221D] text-[11px] font-medium tracking-wide">
+              Хит сезона
+            </span>
+            <span id="cfg-dimensions" class="px-3 py-1 rounded-full bg-[#15221D]/70 backdrop-blur-sm text-[#F5F2EC] text-[11px]">
+              50□19–145 · 14 г
+            </span>
+          </div>
+
+          <div class="relative z-10 text-[#F5F2EC]">
+            <p id="cfg-collection-label" class="text-[11px] uppercase tracking-[0.22em] text-[#E6D9C5]">Металлические оправы</p>
+            <h3 id="cfg-title" class="font-serif text-3xl font-medium mt-1">SOLIS Aurelia 01</h3>
+            <p id="cfg-material" class="text-[13px] text-[#E6DFD5]/90 mt-1">Японский бета-титан · Ручная полировка</p>
+          </div>
+        </div>
+
+        <!-- Правая часть: настройки цвета, линз и добавление в корзину -->
+        <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#15221D]/10">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.22em] text-[#7A7165] font-medium">Индивидуальная сборка</p>
+                <h3 class="font-serif text-2xl sm:text-[28px] text-[#15221D] mt-0.5">Настройте оправу и линзы</h3>
+              </div>
+              <span class="text-[12px] text-[#5C564E]">Изготовление за 48 часов</span>
+            </div>
+
+            <!-- Оттенок оправы -->
+            <div class="mt-6">
+              <div class="flex items-center justify-between text-[13px] mb-3">
+                <span class="text-[#5C564E]">Оттенок оправы</span>
+                <strong id="cfg-color-name" class="text-[#15221D] font-medium">Матовое золото</strong>
+              </div>
+              <div id="cfg-swatches" class="flex flex-wrap items-center gap-3"></div>
+            </div>
+
+            <!-- Выбор типа линз -->
+            <div class="mt-6">
+              <div class="text-[13px] text-[#5C564E] mb-3">Тип линз</div>
+              <div id="cfg-lenses" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <!-- Чекбокс рецепта -->
+            <label class="mt-5 flex items-start gap-3 p-3.5 rounded-xl bg-[#F2EDE4] border border-[#15221D]/[0.08] cursor-pointer">
+              <input id="cfg-rx-check" type="checkbox" class="mt-0.5 w-4 h-4 rounded accent-[#15221D]">
+              <span class="text-[13px] text-[#2F2B26] leading-snug">
+                <strong>Установка линз по моему рецепту</strong>
+                <span class="block text-[12px] text-[#6B645B] mt-0.5">Рецепт можно отправить позже или пройти бесплатную диагностику в бутике.</span>
+              </span>
+            </label>
+          </div>
+
+          <!-- Итого и кнопка -->
+          <div class="pt-5 border-t border-[#15221D]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.18em] text-[#7A7165]">Итоговая стоимость</div>
+              <div class="flex items-baseline gap-2.5 mt-0.5">
+                <span id="cfg-price" class="font-serif text-3xl font-semibold text-[#15221D]">24 900 ₽</span>
+                <span class="text-[12px] text-[#5C564E]">включая футляр и доставку</span>
+              </div>
+            </div>
+            <button id="cfg-add-btn" type="button" class="px-8 py-3.5 rounded-full bg-[#15221D] hover:bg-[#23362F] text-[#F5F2EC] text-[13px] font-medium tracking-wide transition-colors cursor-pointer shrink-0">
+              Добавить в корзину →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== О БРЕНДЕ: «БОЛЬШЕ, ЧЕМ ПРОСТО ОЧКИ» ==================== -->
+  <section id="about" class="bg-[#ECE6DC] border-y border-[#15221D]/[0.08]">
+    <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <!-- Левая часть: макро-фото оправы -->
+      <div class="lg:col-span-5 relative min-h-[320px] lg:min-h-[430px] overflow-hidden">
+        <img
+          src="./img/detail-craft.webp"
+          alt="Макро-деталь металлической оправы SOLIS"
+          class="w-full h-full object-cover"
+        >
+        <div class="absolute inset-0 bg-gradient-to-t from-[#15221D]/55 via-transparent to-transparent"></div>
+        <span class="absolute left-6 bottom-5 text-[11px] uppercase tracking-[0.26em] text-[#F5F2EC] font-medium">
+          Создано для комфорта
+        </span>
+      </div>
+
+      <!-- Центр: текст о бренде -->
+      <div class="lg:col-span-4 p-8 sm:p-10 lg:p-12 flex flex-col justify-center">
+        <p class="text-[11px] uppercase tracking-[0.24em] text-[#7A7165] font-medium">О бренде SOLIS</p>
+        <h2 class="font-serif text-3xl sm:text-[36px] leading-[1.12] font-medium text-[#15221D] mt-2">
+          Больше, чем просто очки
+        </h2>
+        <p class="mt-4 text-[14px] leading-relaxed text-[#4A453E]">
+          В SOLIS мы уверены: безупречный стиль не должен требовать компромиссов в комфорте. Каждую оправу мы проектируем с учётом анатомической посадки, баланса веса и благородных материалов.
         </p>
-        <div class="flex items-center gap-4 pt-2">
-          <a href="#solis-config" class="px-8 py-3.5 bg-[#141210] hover:bg-[#7D5B38] text-[#F4F0E9] text-xs font-medium uppercase tracking-[0.16em] transition-colors">
-            Смотреть коллекцию →
+        <p class="mt-3 text-[14px] leading-relaxed text-[#4A453E]">
+          Тонкий японский титан, выдержанный итальянский ацетат и высокоточные линзы с антибликовым покрытием — для ощущения лёгкости с утра до позднего вечера.
+        </p>
+        <div class="mt-6">
+          <a href="#fitting" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#15221D] hover:bg-[#23362F] text-[#F5F2EC] text-[13px] font-medium transition-colors">
+            Записаться на примерку →
           </a>
         </div>
       </div>
-    </div>
 
-    <div class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pb-8 flex items-center justify-between text-xs text-[#141210]/70">
-      <span class="text-white/90 drop-shadow-sm">Модель на фото: SOLIS №04 · Черепаховый ацетат</span>
-      <span>от 32 900 ₽ · Примерка в бутике и доставка по РФ</span>
+      <!-- Правая колонка: 4 иконки преимуществ в кругах как в макете -->
+      <div class="lg:col-span-3 p-8 sm:p-10 lg:py-12 lg:px-8 border-t lg:border-t-0 lg:border-l border-[#15221D]/10 flex flex-col justify-center gap-5">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full border border-[#15221D]/20 bg-[#F5F2EC] flex items-center justify-center shrink-0 text-[#15221D]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 4h12l4 5-10 11L2 9l4-5Z"/>
+              <path d="M2 9h20"/>
+              <path d="m12 20-4-11 4-5 4 5-4 11Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-[13px] font-semibold text-[#15221D]">Премиум-материалы</div>
+            <div class="text-[12px] text-[#6B645B]">Долговечность и ручная отделка</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full border border-[#15221D]/20 bg-[#F5F2EC] flex items-center justify-center shrink-0 text-[#15221D]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 4c-6 0-12 4-14 12l-2 4 4-2c8-2 12-8 12-14Z"/>
+              <path d="M9 15 15 9"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-[13px] font-semibold text-[#15221D]">Лёгкая посадка</div>
+            <div class="text-[12px] text-[#6B645B]">От 14 г — комфорт на весь день</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full border border-[#15221D]/20 bg-[#F5F2EC] flex items-center justify-center shrink-0 text-[#15221D]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-[13px] font-semibold text-[#15221D]">Кристальная чёткость</div>
+            <div class="text-[12px] text-[#6B645B]">Оптические линзы с антибликом</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-full border border-[#15221D]/20 bg-[#F5F2EC] flex items-center justify-center shrink-0 text-[#15221D]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20.5s-7-4.4-9-8.8C1.5 8.5 3.8 5 7.4 5c2 0 3.6 1.1 4.6 2.6C13 6.1 14.6 5 16.6 5 20.2 5 22.5 8.5 21 11.7c-2 4.4-9 8.8-9 8.8Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-[13px] font-semibold text-[#15221D]">Стиль для каждого</div>
+            <div class="text-[12px] text-[#6B645B]">Женские, мужские и унисекс</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Interactive Frame & Lens Configurator Below Fold -->
-  <section id="solis-config" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-    <div class="lg:col-span-6">
-      <span class="text-[11px] uppercase tracking-[0.18em] text-[#8B6842]">Индивидуальная сборка · SOLIS №04</span>
-      <h2 class="font-serif text-4xl font-medium text-[#141210] mt-1">Подберите оттенок оправы и линзы</h2>
-      <p class="text-sm text-[#5C564E] mt-3 leading-relaxed">
-        Каждую оправу полируем вручную из итальянского ацетата Mazzucchelli и устанавливаем оптические, поляризационные или фотохромные линзы по вашему рецепту.
-      </p>
+  <!-- ==================== ОТЗЫВЫ КЛИЕНТОВ ==================== -->
+  <section id="reviews" class="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 lg:py-20">
+    <div class="text-center max-w-lg mx-auto mb-10">
+      <p class="text-[11px] uppercase tracking-[0.26em] text-[#7A7165] font-medium">Живые истории</p>
+      <h2 class="font-serif text-3xl sm:text-[38px] font-medium text-[#15221D] mt-2">Отзывы клиентов</h2>
     </div>
-    <div class="lg:col-span-6 bg-white/80 border border-[#141210]/12 p-6 sm:p-8 flex flex-col gap-5">
-      <div>
-        <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#6E675E] mb-2">Оттенок оправы: <strong id="frame-label" class="text-[#141210]">Янтарный черепаховый</strong></div>
-        <div class="flex gap-2.5">
-          <button data-frame="Янтарный черепаховый|34900" class="sw-btn w-8 h-8 rounded-full bg-[#6E4526] ring-2 ring-offset-2 ring-[#141210] cursor-pointer"></button>
-          <button data-frame="Чёрный обсидиан|32900" class="sw-btn w-8 h-8 rounded-full bg-[#181818] cursor-pointer"></button>
-          <button data-frame="Тёплый хрусталь|36500" class="sw-btn w-8 h-8 rounded-full bg-[#D8CBB8] border border-[#141210]/20 cursor-pointer"></button>
-        </div>
-      </div>
-      <div>
-        <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#6E675E] mb-2">Тип линз</div>
-        <div class="grid grid-cols-3 gap-2 text-[11px] font-mono">
-          <button data-lens="Optical CR-39|0" class="ln-btn py-2 border border-[#141210] bg-[#141210] text-[#F4F0E9] cursor-pointer">CR-39</button>
-          <button data-lens="Polarized UV400|4500" class="ln-btn py-2 border border-[#141210]/20 hover:border-[#141210] cursor-pointer">UV400 +4.5k</button>
-          <button data-lens="Photochromic|8900" class="ln-btn py-2 border border-[#141210]/20 hover:border-[#141210] cursor-pointer">Хамелеон +8.9k</button>
-        </div>
-      </div>
-      <div class="pt-4 border-t border-[#141210]/12 flex items-center justify-between gap-4">
-        <div id="solis-price" class="font-serif text-3xl font-semibold text-[#141210]">34 900 ₽</div>
-        <button id="add-bag-btn" type="button" class="px-7 py-3 bg-[#141210] hover:bg-[#8B6842] text-[#F4F0E9] text-xs font-mono uppercase tracking-[0.14em] transition-colors cursor-pointer">
-          Добавить в заказ →
-        </button>
-      </div>
-    </div>
-  </section>
 
-  <!-- Корзина и запись на примерку в бутике -->
-  <section id="boutique-order" class="border-t border-[#141210]/10 bg-[#ECE6DC]/60 py-14">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-6 bg-[#F4F0E9] border border-[#141210]/12 p-6 sm:p-8 flex flex-col gap-4">
-        <div class="flex items-center justify-between border-b border-[#141210]/10 pb-3">
-          <span class="text-[11px] uppercase tracking-[0.16em] text-[#8B6842]">Ваш заказ</span>
-          <span class="text-[11px] text-[#6E675E]">Доставка с примеркой по РФ</span>
-        </div>
-        <div id="bag-items" class="space-y-2.5 text-sm text-[#5C564E]">
-          <div>Выберите оттенок оправы и линзы выше — выбранные модели появятся здесь для оформления доставки или примерки.</div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-6 bg-[#141210] text-[#E6DFD5] p-6 sm:p-8 flex flex-col gap-5">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Отзыв 1 -->
+      <article class="bg-white rounded-2xl p-6 border border-[#15221D]/[0.08] shadow-sm flex flex-col justify-between gap-4">
         <div>
-          <span class="text-[11px] uppercase tracking-[0.16em] text-[#DFC4A2]">Флагманский бутик</span>
-          <h3 class="font-serif text-3xl font-normal text-white mt-1">Примерка и диагностика зрения</h3>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs text-[#CFC6BA] leading-relaxed">
-          <div class="p-4 border border-white/10">
-            <div class="text-[#DFC4A2] uppercase tracking-wider mb-1">Адрес в Москве</div>
-            <div>Малая Бронная, 24 · Ежедневно 11:00 – 21:00</div>
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-[#EAE3D8] text-[#15221D] font-serif font-semibold text-base flex items-center justify-center shrink-0">АС</div>
+            <div>
+              <h3 class="text-[14px] font-semibold text-[#15221D]">Анна Соколова</h3>
+              <div class="flex items-center gap-0.5 text-[#D49B38] text-[13px]" aria-label="Оценка 5 из 5">★★★★★</div>
+            </div>
           </div>
-          <div class="p-4 border border-white/10">
-            <div class="text-[#DFC4A2] uppercase tracking-wider mb-1">Выездная примерка</div>
-            <div>Привезём до 4 оправ в удобное время в пределах МКАД</div>
+          <p class="mt-4 text-[13.5px] leading-relaxed text-[#4A453E]">
+            «Качество оправы и посадка просто безупречные. Взяла титановую модель Aurelia с линзами от синего света — за весь день в офисе глаза перестали уставать.»
+          </p>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-[#7A7165] pt-3 border-t border-[#15221D]/[0.06]">
+          <span>Москва</span>
+          <span>SOLIS Aurelia 01</span>
+        </div>
+      </article>
+
+      <!-- Отзыв 2 -->
+      <article class="bg-white rounded-2xl p-6 border border-[#15221D]/[0.08] shadow-sm flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-[#E3EBE6] text-[#15221D] font-serif font-semibold text-base flex items-center justify-center shrink-0">ЕМ</div>
+            <div>
+              <h3 class="text-[14px] font-semibold text-[#15221D]">Екатерина Морозова</h3>
+              <div class="flex items-center gap-0.5 text-[#D49B38] text-[13px]" aria-label="Оценка 5 из 5">★★★★★</div>
+            </div>
+          </div>
+          <p class="mt-4 text-[13.5px] leading-relaxed text-[#4A453E]">
+            «Очень стильные, комфортные и удивительно лёгкие! Записалась на примерку в бутик на Малой Бронной, сразу проверили зрение и через два дня забрала готовые очки.»
+          </p>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-[#7A7165] pt-3 border-t border-[#15221D]/[0.06]">
+          <span>Санкт-Петербург</span>
+          <span>SOLIS Atelier 04</span>
+        </div>
+      </article>
+
+      <!-- Отзыв 3 -->
+      <article class="bg-white rounded-2xl p-6 border border-[#15221D]/[0.08] shadow-sm flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-[#EDE5DC] text-[#15221D] font-serif font-semibold text-base flex items-center justify-center shrink-0">МВ</div>
+            <div>
+              <h3 class="text-[14px] font-semibold text-[#15221D]">Марина Волкова</h3>
+              <div class="flex items-center gap-0.5 text-[#D49B38] text-[13px]" aria-label="Оценка 5 из 5">★★★★★</div>
+            </div>
+          </div>
+          <p class="mt-4 text-[13.5px] leading-relaxed text-[#4A453E]">
+            «Наконец-то нашла солнцезащитные очки, которые смотрятся дорого и совершенно не давят на переносицу. Поляризация за рулём работает идеально. Рекомендую!»
+          </p>
+        </div>
+        <div class="flex items-center justify-between text-[11px] text-[#7A7165] pt-3 border-t border-[#15221D]/[0.06]">
+          <span>Казань</span>
+          <span>SOLIS Riviera UV</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== ФИНАЛЬНЫЙ ТЁМНО-ЗЕЛЁНЫЙ БАННЕР + ЗАПИСЬ НА ПРИМЕРКУ ==================== -->
+  <section id="fitting" class="bg-[#141F1B] text-[#F5F2EC] relative overflow-hidden">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Левая колонка: редакционный визуал и информация о бутике -->
+      <div class="lg:col-span-6 flex flex-col gap-6">
+        <div class="flex items-center gap-4">
+          <span class="text-[11px] uppercase tracking-[0.26em] text-[#C9B79C]">Флагманский бутик и выездная примерка</span>
+        </div>
+        <h2 class="font-serif text-3xl sm:text-[42px] leading-[1.1] font-normal text-white">
+          Ваша идеальная пара — на расстоянии одного клика
+        </h2>
+        <p class="text-[14.5px] text-[#CFC9BE] leading-relaxed max-w-lg">
+          Приходите на персональный подбор и бесплатную проверку зрения на Малой Бронной или закажите доставку до четырёх оправ на дом в удобное время.
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-4 flex items-center gap-3.5">
+            <img src="./img/cat-acetate.webp" alt="Примерка в бутике SOLIS" class="w-16 h-16 rounded-xl object-cover shrink-0">
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.16em] text-[#C9B79C]">Бутик в Москве</div>
+              <div class="text-[13px] font-medium text-white mt-0.5">Малая Бронная, 24</div>
+              <div class="text-[12px] text-[#B7B0A4]">Ежедневно 11:00 – 21:00</div>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-white/[0.06] border border-white/10 p-4 flex items-center gap-3.5">
+            <img src="./img/cat-sun.webp" alt="Выездная примерка SOLIS" class="w-16 h-16 rounded-xl object-cover shrink-0">
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.16em] text-[#C9B79C]">Доставка с примеркой</div>
+              <div class="text-[13px] font-medium text-white mt-0.5">До 4 оправ бесплатно</div>
+              <div class="text-[12px] text-[#B7B0A4]">По Москве и всей России</div>
+            </div>
           </div>
         </div>
-        <div class="text-xs text-[#A39A8E]">
-          Бесплатная проверка зрения оптометристом и ультразвуковая чистка оправ для всех клиентов SOLIS.
+
+        <div class="hidden sm:flex items-center gap-3 pt-1 text-[#D8C7AE]/80">
+          <span class="font-script text-[26px] leading-none">Ясный взгляд · Лучшая версия тебя</span>
         </div>
+      </div>
+
+      <!-- Правая колонка: интерактивная форма записи -->
+      <div class="lg:col-span-6">
+        <form id="fitting-form" class="rounded-3xl bg-white/[0.07] border border-white/10 p-6 sm:p-8 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-serif text-2xl text-white">Запись на примерку</h3>
+            <span class="text-[12px] text-[#C9B79C]">Ответим за 15 минут</span>
+          </div>
+
+          <div id="fitting-selected-summary" class="hidden rounded-xl bg-white/[0.08] border border-white/10 px-4 py-2.5 text-[12px] text-[#E6DFD5]"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="fit-name" class="block text-[12px] text-[#CFC9BE] mb-1.5">Ваше имя</label>
+              <input id="fit-name" name="name" type="text" required placeholder="Например, Анна" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-[14px] text-white placeholder:text-[#9FA8A3] focus:outline-none focus:border-[#D8C7AE]">
+            </div>
+            <div>
+              <label for="fit-phone" class="block text-[12px] text-[#CFC9BE] mb-1.5">Телефон</label>
+              <input id="fit-phone" name="phone" type="tel" required placeholder="+7 (999) 123-45-67" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-[14px] text-white placeholder:text-[#9FA8A3] focus:outline-none focus:border-[#D8C7AE]">
+            </div>
+          </div>
+
+          <div>
+            <span class="block text-[12px] text-[#CFC9BE] mb-1.5">Формат примерки</span>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="format" value="boutique" checked class="peer sr-only">
+                <span class="block text-center py-2.5 px-3 rounded-xl border border-white/15 bg-white/[0.06] text-[13px] text-[#D7D2C8] peer-checked:bg-[#F5F2EC] peer-checked:text-[#141F1B] peer-checked:font-medium transition-colors">
+                  В бутике (Москва)
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="format" value="home-delivery" class="peer sr-only">
+                <span class="block text-center py-2.5 px-3 rounded-xl border border-white/15 bg-white/[0.06] text-[13px] text-[#D7D2C8] peer-checked:bg-[#F5F2EC] peer-checked:text-[#141F1B] peer-checked:font-medium transition-colors">
+                  Выездная примерка
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2.5 text-[13px] text-[#D7D2C8] cursor-pointer pt-1">
+            <input id="fit-vision-check" type="checkbox" checked class="w-4 h-4 rounded accent-[#D8C7AE]">
+            <span>Добавить бесплатную диагностику зрения оптометристом</span>
+          </label>
+
+          <button type="submit" class="mt-2 w-full py-3.5 px-6 rounded-full bg-[#F5F2EC] hover:bg-white text-[#141F1B] text-[13px] font-semibold tracking-wide transition-colors cursor-pointer">
+            Записаться на примерку →
+          </button>
+
+          <div id="fitting-feedback" class="hidden rounded-xl bg-[#22382F] border border-[#6EA38B]/40 px-4 py-3 text-[13px] text-[#E6F4EC]"></div>
+        </form>
       </div>
     </div>
   </section>
 
-  <footer class="border-t border-[#141210]/10 py-8">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs text-[#6E675E]">
-      <span>© 2026 SOLIS · Дизайнерская оптика ручной работы</span>
-      <a href="/portfolio/" class="text-[#141210] underline underline-offset-4">← В портфолио Данила Буторова</a>
+  <!-- ==================== ФУТЕР ==================== -->
+  <footer class="bg-[#0F1714] border-t border-white/10 text-[#B7B0A4]">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 py-9 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col items-center md:items-start leading-none">
+        <div class="flex items-center gap-2 text-[#F5F2EC]">
+          <svg class="w-7 h-3.5" viewBox="0 0 48 20" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="10" r="7.5"/>
+            <circle cx="36" cy="10" r="7.5"/>
+            <path d="M19.5 10c1.5-2 7.5-2 9 0"/>
+          </svg>
+          <span class="font-serif text-[18px] tracking-[0.26em] uppercase font-medium">SOLIS</span>
+        </div>
+        <span class="text-[11px] text-[#8E9691] mt-1.5">Бутиковая оптика ручной работы</span>
+      </div>
+
+      <nav class="flex flex-wrap justify-center gap-6 text-[12.5px]">
+        <a href="#top" class="hover:text-white transition-colors">Главная</a>
+        <a href="#collections" class="hover:text-white transition-colors">Коллекции</a>
+        <a href="#catalog" class="hover:text-white transition-colors">Каталог</a>
+        <a href="#about" class="hover:text-white transition-colors">О нас</a>
+        <a href="#reviews" class="hover:text-white transition-colors">Отзывы</a>
+        <a href="#fitting" class="hover:text-white transition-colors">Бутик</a>
+      </nav>
+
+      <div class="flex flex-col items-center md:items-end gap-1.5 text-[12px]">
+        <a href="/portfolio/" class="text-[#F5F2EC] underline underline-offset-4 hover:text-[#D8C7AE] transition-colors">
+          ← В портфолио Данила Буторова
+        </a>
+        <span class="text-[#7D8580]">© 2026 SOLIS Optics · Все права защищены</span>
+      </div>
     </div>
   </footer>
 
-  <script>
-    let frameName = "Янтарный черепаховый", framePrice = 34900;
-    let lensName = "Optical CR-39", lensPrice = 0;
-    const bag = [];
+  <!-- ==================== ВЫДВИЖНАЯ КОРЗИНА ==================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 pointer-events-none" aria-hidden="true">
+    <div id="cart-backdrop" class="drawer-backdrop absolute inset-0 bg-[#141F1B]/50 opacity-0"></div>
+    <aside id="cart-panel" class="drawer-panel absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#F5F2EC] text-[#15221D] shadow-2xl translate-x-full flex flex-col">
+      <div class="px-6 py-5 border-b border-[#15221D]/10 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl font-medium">Ваша корзина</h3>
+          <p class="text-[12px] text-[#6B645B]">Бесплатная доставка и примерка от 15 000 ₽</p>
+        </div>
+        <button id="cart-close-btn" type="button" class="w-9 h-9 rounded-full hover:bg-[#15221D]/[0.08] flex items-center justify-center text-lg cursor-pointer" aria-label="Закрыть корзину">✕</button>
+      </div>
 
-    function updatePrice() {
-      document.getElementById("frame-label").textContent = frameName;
-      document.getElementById("solis-price").textContent = (framePrice + lensPrice).toLocaleString("ru-RU") + " ₽";
+      <div id="cart-items-list" class="flex-1 overflow-y-auto p-6 space-y-3.5"></div>
+
+      <div class="p-6 border-t border-[#15221D]/10 bg-[#FAF8F4] space-y-3">
+        <div class="flex items-center justify-between text-[13px] text-[#5C564E]">
+          <span>Доставка с примеркой</span>
+          <span id="cart-delivery">Бесплатно</span>
+        </div>
+        <div class="flex items-center justify-between text-[16px] font-semibold text-[#15221D]">
+          <span>Итого</span>
+          <span id="cart-total" class="font-serif text-2xl">0 ₽</span>
+        </div>
+        <button id="cart-checkout-btn" type="button" class="w-full py-3.5 rounded-full bg-[#15221D] hover:bg-[#23362F] text-[#F5F2EC] text-[13px] font-medium transition-colors cursor-pointer">
+          Оформить заказ или примерку →
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Всплывающее уведомление о добавлении -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-[#15221D] text-[#F5F2EC] text-[13px] shadow-lg opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+  <script>
+    const LENS_OPTIONS = [
+      { code: "optical-cr39", label: "Оптические CR-39", note: "Антиблик и защита от царапин", price: 0 },
+      { code: "blue-block", label: "Защита от синего света", note: "Комфорт при работе за экраном", price: 3200 },
+      { code: "polarized-uv400", label: "Поляризация UV400", note: "Гасит блики на солнце и за рулём", price: 4500 },
+      { code: "photochromic", label: "Фотохромные «Хамелеон»", note: "Темнеют на улице, прозрачные дома", price: 8900 }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: "aurelia-01",
+        name: "SOLIS Aurelia 01",
+        collection: "metal",
+        collectionLabel: "Металлические оправы",
+        badge: "Хит сезона",
+        material: "Японский бета-титан · Ручная полировка",
+        dimensions: "50□19–145 · 14 г",
+        image: "./img/cat-metal.webp",
+        defaultLens: "optical-cr39",
+        variants: [
+          { color: "Матовое золото", hex: "#C8A97E", price: 24900, sku: "SOL-AUR-GLD" },
+          { color: "Серебристый титан", hex: "#B9BDC0", price: 24900, sku: "SOL-AUR-SLV" },
+          { color: "Тёмная бронза", hex: "#5A4638", price: 26400, sku: "SOL-AUR-BRZ" }
+        ]
+      },
+      {
+        id: "atelier-04",
+        name: "SOLIS Atelier 04",
+        collection: "acetate",
+        collectionLabel: "Ацетатные оправы",
+        badge: "Ручная работа",
+        material: "Итальянский ацетат Mazzucchelli · Титановые шарниры",
+        dimensions: "49□21–145 · 21 г",
+        image: "./img/cat-acetate.webp",
+        defaultLens: "optical-cr39",
+        variants: [
+          { color: "Янтарный черепаховый", hex: "#764B2A", price: 28900, sku: "SOL-ATL-TRT" },
+          { color: "Чёрный обсидиан", hex: "#1B1B1B", price: 27900, sku: "SOL-ATL-BLK" },
+          { color: "Тёплый коньяк", hex: "#A36B3F", price: 29500, sku: "SOL-ATL-COG" }
+        ]
+      },
+      {
+        id: "riviera-uv",
+        name: "SOLIS Riviera UV",
+        collection: "sun",
+        collectionLabel: "Солнцезащитные очки",
+        badge: "UV400",
+        material: "Плотный ацетат премиум-класса · Фильтр категории 3",
+        dimensions: "52□20–145 · 24 г",
+        image: "./img/cat-sun.webp",
+        defaultLens: "polarized-uv400",
+        variants: [
+          { color: "Глубокий графит", hex: "#232629", price: 26500, sku: "SOL-RIV-GRF" },
+          { color: "Тёмный эспрессо", hex: "#3D2B22", price: 27500, sku: "SOL-RIV-ESP" },
+          { color: "Песочный дым", hex: "#B9A892", price: 28200, sku: "SOL-RIV-SND" }
+        ]
+      },
+      {
+        id: "lumina-screen",
+        name: "SOLIS Lumina Clear",
+        collection: "blue-light",
+        collectionLabel: "Для работы за экраном",
+        badge: "Для экрана",
+        material: "Прозрачный био-ацетат · Облегчённые заушники",
+        dimensions: "51□18–142 · 17 г",
+        image: "./img/cat-blue.webp",
+        defaultLens: "blue-block",
+        variants: [
+          { color: "Чистый хрусталь", hex: "#E5DFD5", price: 22900, sku: "SOL-LUM-CLR" },
+          { color: "Дымчатый кварц", hex: "#A9A39A", price: 23500, sku: "SOL-LUM-SMK" },
+          { color: "Тёплый шампань", hex: "#DFC8A6", price: 23900, sku: "SOL-LUM-CHP" }
+        ]
+      },
+      {
+        id: "linea-air",
+        name: "SOLIS Linea Air",
+        collection: "metal",
+        collectionLabel: "Металлические оправы",
+        badge: "Ультралёгкие",
+        material: "Сверхтонкий титан 0.8 мм · Силиконовые носоупоры",
+        dimensions: "48□20–145 · 12 г",
+        image: "./img/detail-craft.webp",
+        defaultLens: "optical-cr39",
+        variants: [
+          { color: "Холодный графит", hex: "#4D5255", price: 25900, sku: "SOL-LIN-GRY" },
+          { color: "Шампань золото", hex: "#D2B892", price: 26900, sku: "SOL-LIN-GLD" }
+        ]
+      },
+      {
+        id: "monaco-07",
+        name: "SOLIS Monaco 07",
+        collection: "acetate",
+        collectionLabel: "Ацетатные оправы",
+        badge: "Новая серия",
+        material: "Выдержанный ацетат · Скрытый титановый стержень",
+        dimensions: "50□20–145 · 20 г",
+        image: "./img/hero.webp",
+        defaultLens: "optical-cr39",
+        variants: [
+          { color: "Медовый черепаховый", hex: "#8B5E34", price: 29900, sku: "SOL-MON-HNY" },
+          { color: "Глубокий оливковый", hex: "#38463C", price: 30400, sku: "SOL-MON-OLV" }
+        ]
+      }
+    ];
+
+    let activeFilter = "all";
+    let searchQuery = "";
+    let selectedProduct = PRODUCTS[0];
+    let selectedVariantIndex = 0;
+    let selectedLensCode = PRODUCTS[0].defaultLens;
+    const cart = [];
+
+    const fmtRub = (n) => Number(n).toLocaleString("ru-RU") + " ₽";
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2400);
     }
 
-    document.querySelectorAll(".sw-btn").forEach(btn => btn.onclick = () => {
-      const [n, p] = btn.dataset.frame.split("|");
-      frameName = n; framePrice = Number(p);
-      document.querySelectorAll(".sw-btn").forEach(b => b.classList.remove("ring-2", "ring-offset-2", "ring-[#141210]"));
-      btn.classList.add("ring-2", "ring-offset-2", "ring-[#141210]");
-      updatePrice();
-    });
+    function renderCatalog() {
+      const grid = document.getElementById("catalog-grid");
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = activeFilter === "all" || p.collection === activeFilter;
+        const matchQ = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.collectionLabel.toLowerCase().includes(q) ||
+          p.material.toLowerCase().includes(q) ||
+          p.variants.some((v) => v.color.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
 
-    document.querySelectorAll(".ln-btn").forEach(btn => btn.onclick = () => {
-      const [n, p] = btn.dataset.lens.split("|");
-      lensName = n; lensPrice = Number(p);
-      document.querySelectorAll(".ln-btn").forEach(b => b.className = "ln-btn py-2 border border-[#141210]/20 hover:border-[#141210] cursor-pointer");
-      btn.className = "ln-btn py-2 border border-[#141210] bg-[#141210] text-[#F4F0E9] cursor-pointer";
-      updatePrice();
-    });
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-[#FAF8F4] rounded-2xl border border-[#15221D]/10">
+            <p class="font-serif text-xl text-[#15221D]">По вашему запросу модели не найдены</p>
+            <button type="button" onclick="resetFilters()" class="mt-3 px-5 py-2 rounded-full bg-[#15221D] text-[#F5F2EC] text-xs cursor-pointer">Показать все оправы</button>
+          </div>`;
+        return;
+      }
 
-    document.getElementById("add-bag-btn").onclick = () => {
-      bag.unshift({ title: `SOLIS №04 · ${frameName}`, lens: lensName, price: framePrice + lensPrice });
-      document.getElementById("cart-qty").textContent = bag.length;
-      document.getElementById("bag-items").innerHTML = bag.map(i => `
-        <div class="p-3 bg-white border border-[#141210]/10 flex justify-between items-center">
-          <div><div class="font-semibold text-[#141210]">${i.title}</div><div class="text-[11px] font-mono text-[#6E675E]">Линзы: ${i.lens}</div></div>
-          <div class="font-mono font-bold text-[#141210]">${i.price.toLocaleString("ru-RU")} ₽</div>
+      grid.innerHTML = filtered.map((p) => {
+        const minPrice = Math.min(...p.variants.map((v) => v.price));
+        const isSelected = p.id === selectedProduct.id;
+        return `
+          <article class="group bg-[#FAF8F4] rounded-2xl overflow-hidden border ${isSelected ? "border-[#15221D] ring-1 ring-[#15221D]/20" : "border-[#15221D]/10"} transition-all hover:shadow-md flex flex-col">
+            <div class="relative aspect-[4/3] overflow-hidden bg-[#EAE3D8]">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#F5F2EC]/90 text-[#15221D] text-[11px] font-medium">${p.badge}</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="text-[11px] uppercase tracking-[0.16em] text-[#7A7165]">${p.collectionLabel}</div>
+                <h3 class="font-serif text-[21px] font-medium text-[#15221D] mt-0.5">${p.name}</h3>
+                <p class="text-[12.5px] text-[#5C564E] mt-1">${p.material}</p>
+                <div class="flex items-center gap-1.5 mt-3">
+                  ${p.variants.map((v) => `<span title="${v.color}" class="w-4 h-4 rounded-full border border-[#15221D]/20" style="background:${v.hex}"></span>`).join("")}
+                  <span class="text-[11px] text-[#7A7165] ml-1">${p.variants.length} оттенка</span>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-[#15221D]/[0.08] flex items-center justify-between gap-2">
+                <span class="font-serif text-[20px] font-semibold text-[#15221D]">от ${fmtRub(minPrice)}</span>
+                <button type="button" onclick="selectForConfigurator('${p.id}')" class="px-4 py-2 rounded-full ${isSelected ? "bg-[#15221D] text-[#F5F2EC]" : "bg-[#EAE4DA] text-[#15221D] hover:bg-[#15221D] hover:text-[#F5F2EC]"} text-[12px] font-medium transition-colors cursor-pointer">
+                  ${isSelected ? "Выбрано ✓" : "Настроить →"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderConfigurator() {
+      const variant = selectedProduct.variants[selectedVariantIndex] || selectedProduct.variants[0];
+      const lens = LENS_OPTIONS.find((l) => l.code === selectedLensCode) || LENS_OPTIONS[0];
+
+      document.getElementById("cfg-image").src = selectedProduct.image;
+      document.getElementById("cfg-badge").textContent = selectedProduct.badge;
+      document.getElementById("cfg-dimensions").textContent = selectedProduct.dimensions;
+      document.getElementById("cfg-collection-label").textContent = selectedProduct.collectionLabel;
+      document.getElementById("cfg-title").textContent = selectedProduct.name;
+      document.getElementById("cfg-material").textContent = selectedProduct.material;
+      document.getElementById("cfg-color-name").textContent = variant.color;
+      document.getElementById("cfg-price").textContent = fmtRub(variant.price + lens.price);
+
+      document.getElementById("cfg-swatches").innerHTML = selectedProduct.variants.map((v, idx) => `
+        <button type="button" onclick="pickVariant(${idx})" class="flex items-center gap-2 px-3 py-1.5 rounded-full border text-[12px] transition-all cursor-pointer ${idx === selectedVariantIndex ? "border-[#15221D] bg-[#15221D] text-[#F5F2EC]" : "border-[#15221D]/15 bg-white text-[#3F3B35] hover:border-[#15221D]/50"}">
+          <span class="w-4 h-4 rounded-full border border-black/20 shrink-0" style="background:${v.hex}"></span>
+          <span>${v.color}</span>
+        </button>
+      `).join("");
+
+      document.getElementById("cfg-lenses").innerHTML = LENS_OPTIONS.map((l) => {
+        const active = l.code === selectedLensCode;
+        return `
+          <button type="button" onclick="pickLens('${l.code}')" class="text-left p-3.5 rounded-xl border transition-all cursor-pointer ${active ? "border-[#15221D] bg-[#15221D] text-[#F5F2EC]" : "border-[#15221D]/15 bg-white text-[#15221D] hover:border-[#15221D]/45"}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[13px] font-medium">${l.label}</span>
+              <span class="text-[12px] ${active ? "text-[#D8C7AE]" : "text-[#6B645B]"}">${l.price === 0 ? "Включено" : "+" + fmtRub(l.price)}</span>
+            </div>
+            <div class="text-[11.5px] mt-1 ${active ? "text-[#D7D2C8]" : "text-[#6B645B]"}">${l.note}</div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function updateFilterUI() {
+      document.querySelectorAll(".filter-pill").forEach((btn) => {
+        const active = btn.dataset.filter === activeFilter;
+        btn.className = active
+          ? "filter-pill px-4 py-2 rounded-full text-[12px] font-medium bg-[#15221D] text-[#F5F2EC] transition-colors cursor-pointer"
+          : "filter-pill px-4 py-2 rounded-full text-[12px] font-medium bg-[#EAE4DA] text-[#3F3B35] hover:bg-[#DFD7CA] transition-colors cursor-pointer";
+      });
+      document.querySelectorAll(".collection-card").forEach((card) => {
+        const active = card.dataset.collection === activeFilter;
+        card.classList.toggle("ring-2", active);
+        card.classList.toggle("ring-[#15221D]", active);
+        card.classList.toggle("ring-offset-2", active);
+        card.classList.toggle("ring-offset-[#F5F2EC]", active);
+      });
+    }
+
+    function setFilter(cat) {
+      activeFilter = cat;
+      updateFilterUI();
+      renderCatalog();
+    }
+
+    window.resetFilters = function () {
+      searchQuery = "";
+      document.getElementById("header-search-input").value = "";
+      setFilter("all");
+    };
+
+    window.selectForConfigurator = function (productId) {
+      const found = PRODUCTS.find((p) => p.id === productId);
+      if (!found) return;
+      selectedProduct = found;
+      selectedVariantIndex = 0;
+      selectedLensCode = found.defaultLens;
+      renderCatalog();
+      renderConfigurator();
+      document.getElementById("configurator").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    window.pickVariant = function (idx) {
+      selectedVariantIndex = idx;
+      renderConfigurator();
+    };
+
+    window.pickLens = function (code) {
+      selectedLensCode = code;
+      renderConfigurator();
+    };
+
+    function renderCart() {
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      const delivery = subtotal === 0 || subtotal >= 15000 ? 0 : 650;
+
+      document.getElementById("cart-badge").textContent = totalQty;
+      document.getElementById("cart-delivery").textContent = delivery === 0 ? "Бесплатно" : fmtRub(delivery);
+      document.getElementById("cart-total").textContent = fmtRub(subtotal + delivery);
+
+      const listEl = document.getElementById("cart-items-list");
+      const summaryEl = document.getElementById("fitting-selected-summary");
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-[#6B645B]">
+            <p class="font-serif text-xl text-[#15221D]">Корзина пока пуста</p>
+            <p class="text-[13px] mt-1.5 max-w-xs">Выберите оправу и тип линз в конфигураторе — она появится здесь.</p>
+          </div>`;
+        summaryEl.classList.add("hidden");
+        return;
+      }
+
+      listEl.innerHTML = cart.map((item, idx) => `
+        <div class="p-3.5 rounded-2xl bg-white border border-[#15221D]/10 flex gap-3.5 items-center">
+          <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+          <div class="flex-1 min-w-0">
+            <div class="text-[14px] font-semibold text-[#15221D] truncate">${item.name}</div>
+            <div class="text-[12px] text-[#5C564E]">${item.color} · ${item.lensLabel}</div>
+            ${item.rx ? '<div class="text-[11px] text-[#2F684E] font-medium mt-0.5">+ Установка по рецепту</div>' : ""}
+            <div class="mt-2 flex items-center justify-between">
+              <div class="inline-flex items-center gap-2 border border-[#15221D]/15 rounded-full px-2 py-0.5 text-[12px]">
+                <button type="button" onclick="changeCartQty(${idx}, -1)" class="px-1 cursor-pointer">−</button>
+                <span>${item.qty}</span>
+                <button type="button" onclick="changeCartQty(${idx}, 1)" class="px-1 cursor-pointer">+</button>
+              </div>
+              <span class="font-semibold text-[14px] text-[#15221D]">${fmtRub(item.price * item.qty)}</span>
+            </div>
+          </div>
         </div>
       `).join("");
-      document.getElementById("boutique-order").scrollIntoView({ behavior: "smooth" });
+
+      summaryEl.textContent = "К примерке добавлено: " + cart.map((i) => `${i.name} (${i.color}) ×${i.qty}`).join(", ");
+      summaryEl.classList.remove("hidden");
+    }
+
+    window.changeCartQty = function (idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCart();
     };
-    document.getElementById("cart-pill").onclick = () => {
-      document.getElementById("boutique-order").scrollIntoView({ behavior: "smooth" });
-    };
+
+    function openCart() {
+      const drawer = document.getElementById("cart-drawer");
+      drawer.classList.remove("pointer-events-none");
+      drawer.setAttribute("aria-hidden", "false");
+      document.getElementById("cart-backdrop").classList.add("opacity-100");
+      document.getElementById("cart-panel").classList.remove("translate-x-full");
+    }
+
+    function closeCart() {
+      const drawer = document.getElementById("cart-drawer");
+      document.getElementById("cart-backdrop").classList.remove("opacity-100");
+      document.getElementById("cart-panel").classList.add("translate-x-full");
+      drawer.setAttribute("aria-hidden", "true");
+      setTimeout(() => drawer.classList.add("pointer-events-none"), 280);
+    }
+
+    document.getElementById("cfg-add-btn").addEventListener("click", () => {
+      const variant = selectedProduct.variants[selectedVariantIndex] || selectedProduct.variants[0];
+      const lens = LENS_OPTIONS.find((l) => l.code === selectedLensCode) || LENS_OPTIONS[0];
+      const rx = document.getElementById("cfg-rx-check").checked;
+      const key = `${variant.sku}_${lens.code}_${rx ? "rx" : "std"}`;
+      const existing = cart.find((item) => item.key === key);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.unshift({
+          key,
+          name: selectedProduct.name,
+          color: variant.color,
+          lensLabel: lens.label,
+          rx,
+          image: selectedProduct.image,
+          price: variant.price + lens.price,
+          qty: 1
+        });
+      }
+      renderCart();
+      openCart();
+      showToast(`${selectedProduct.name} добавлена в корзину`);
+    });
+
+    document.getElementById("cart-open-btn").addEventListener("click", openCart);
+    document.getElementById("cart-close-btn").addEventListener("click", closeCart);
+    document.getElementById("cart-backdrop").addEventListener("click", closeCart);
+    document.getElementById("cart-checkout-btn").addEventListener("click", () => {
+      closeCart();
+      document.getElementById("fitting").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("fit-name").focus();
+    });
+
+    document.querySelectorAll(".filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => setFilter(btn.dataset.filter));
+    });
+    document.querySelectorAll(".collection-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const nextCat = activeFilter === card.dataset.collection ? "all" : card.dataset.collection;
+        setFilter(nextCat);
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    const searchBar = document.getElementById("header-search-bar");
+    const searchInput = document.getElementById("header-search-input");
+    document.getElementById("search-toggle").addEventListener("click", () => {
+      searchBar.classList.toggle("hidden");
+      if (!searchBar.classList.contains("hidden")) searchInput.focus();
+    });
+    document.getElementById("search-close").addEventListener("click", () => {
+      searchBar.classList.add("hidden");
+      searchQuery = "";
+      searchInput.value = "";
+      renderCatalog();
+    });
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById("fitting-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fit-name").value.trim();
+      const format = document.querySelector('input[name="format"]:checked')?.value || "boutique";
+      const feedback = document.getElementById("fitting-feedback");
+      const bookingCode = "SL-" + Math.floor(1000 + Math.random() * 9000);
+      feedback.textContent = format === "boutique"
+        ? `Заявка ${bookingCode} принята, ${name}! Ждём вас в бутике на Малой Бронной, 24 — администратор подтвердит удобное время в ближайшие 15 минут.`
+        : `Заявка ${bookingCode} принята, ${name}! Курьер-стилист свяжется с вами для согласования времени выездной примерки.`;
+      feedback.classList.remove("hidden");
+      e.target.reset();
+    });
+
+    renderCatalog();
+    renderConfigurator();
+    renderCart();
   </script>
 </body>
 </html>
