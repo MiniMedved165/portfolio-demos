@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinFlow Hub — Шина синхронизации Сайт ↔ 1С ↔ Битрикс24</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F1F5F9; color: #0F172A; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="bg-[#0F172A] text-white px-4 sm:px-8 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <a href="/portfolio/" class="text-xs font-mono text-blue-400 hover:text-white transition-colors">← В портфолио</a>
+      <span class="text-white/20">|</span>
+      <span class="text-sm font-bold tracking-tight">FINFLOW HUB <span class="text-blue-400 font-mono text-xs">1C · BITRIX24 · WEBHOOKS</span></span>
+    </div>
+    <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">● 3 412 событий / сутки · 0 ошибок</span>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-8 py-7 flex flex-col gap-6 flex-1">
+    <!-- Architecture Flow -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-widest text-blue-600">Интеграционная шина B2B</span>
+          <h1 class="text-2xl font-extrabold text-slate-900 mt-0.5">Синхронизация сайта, 1С:Управление торговлей и Битрикс24</h1>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button data-sim="order" class="sim-btn px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer transition-colors">+ Заказ с сайта</button>
+          <button data-sim="stock" class="sim-btn px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer transition-colors">↻ Остатки из 1С</button>
+          <button data-sim="invoice" class="sim-btn px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer transition-colors">✓ Счёт и отчёт TG</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[10px] font-mono uppercase text-slate-500">Источник 01</div>
+          <div class="text-sm font-bold text-slate-900 mt-1">Корпоративный сайт / B2B</div>
+          <div class="text-xs text-slate-600 mt-1">Заявки, корзина, статусы оплаты</div>
+        </div>
+        <div class="p-4 rounded-xl bg-blue-50 border-2 border-blue-500 text-center">
+          <div class="text-[10px] font-mono uppercase text-blue-600 font-bold">FINFLOW API GATEWAY</div>
+          <div class="text-sm font-extrabold text-slate-900 mt-1">Очередь Redis + Retry</div>
+          <div class="text-xs font-mono text-blue-700 mt-1">Latency: <span id="hub-ms">42</span> ms · HTTP 200</div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[10px] font-mono uppercase text-slate-500">Приёмники 02 / 03</div>
+          <div class="text-sm font-bold text-slate-900 mt-1">1С REST + Битрикс24 + TG</div>
+          <div class="text-xs text-slate-600 mt-1">Сделки, резерв товара, счета PDF</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Webhook Table & Payload -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+          <span class="text-xs font-mono font-bold uppercase text-slate-700">Журнал обмена событиями</span>
+          <span class="text-[11px] font-mono text-emerald-600">Экономия: 40+ ч/мес</span>
+        </div>
+        <div id="events-list" class="divide-y divide-slate-100 text-xs"></div>
+      </section>
+
+      <section class="lg:col-span-5 bg-[#0F172A] text-slate-200 rounded-2xl p-5 font-mono text-xs flex flex-col gap-3">
+        <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+          <span class="text-blue-400">Последний JSON Payload</span>
+          <span class="text-emerald-400">200 OK</span>
+        </div>
+        <pre id="payload-view" class="text-[11px] leading-relaxed text-slate-300 overflow-x-auto"></pre>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const events = [
+      { time: "08:14:02", route: "SITE → 1C + Bitrix24", title: "Заказ #B2B-9041 (ООО «СтройЛогистик», 184 500 ₽)", ms: 46, payload: { event: "order.created", order_id: "B2B-9041", amount: 184500, bitrix_deal: 7712, onec_reserve: "OK" } },
+      { time: "08:10:00", route: "1C → SITE", title: "Синхронизация остатков: обновлено 1 240 позиций", ms: 118, payload: { event: "stock.sync", updated_sku: 1240, warehouse: "MSK-North", errors: 0 } },
+      { time: "08:05:19", route: "1C → Telegram", title: "Счёт №412 сформирован и отправлен клиенту + собственнику", ms: 38, payload: { event: "invoice.pdf", invoice_no: 412, delivered: ["email", "telegram"] } }
+    ];
+
+    function renderEvents() {
+      document.getElementById("events-list").innerHTML = events.slice(0, 7).map((ev, idx) => `
+        <div data-ev="${idx}" class="px-5 py-3.5 hover:bg-slate-50 cursor-pointer flex items-center justify-between gap-3">
+          <div>
+            <div class="font-semibold text-slate-900">${ev.title}</div>
+            <div class="text-[11px] font-mono text-slate-500 mt-0.5">${ev.time} · ${ev.route}</div>
+          </div>
+          <span class="shrink-0 px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-mono text-[10px] font-bold">200 · ${ev.ms}ms</span>
+        </div>
+      `).join("");
+      document.getElementById("payload-view").textContent = JSON.stringify(events[0].payload, null, 2);
+      document.getElementById("hub-ms").textContent = events[0].ms;
+      document.querySelectorAll("[data-ev]").forEach(el => el.onclick = () => {
+        const ev = events[Number(el.dataset.ev)];
+        document.getElementById("payload-view").textContent = JSON.stringify(ev.payload, null, 2);
+      });
+    }
+
+    document.querySelectorAll(".sim-btn").forEach(btn => btn.onclick = () => {
+      const t = new Date().toTimeString().slice(0, 8);
+      const kind = btn.dataset.sim;
+      if (kind === "order") {
+        const num = Math.floor(9050 + Math.random() * 90);
+        events.unshift({ time: t, route: "SITE → 1C + Bitrix24", title: `Заказ #B2B-${num} (ООО «НордТранс», 246 000 ₽)`, ms: 41, payload: { event: "order.created", order_id: `B2B-${num}`, amount: 246000, bitrix_deal: num - 1000, onec_reserve: "OK" } });
+      } else if (kind === "stock") {
+        events.unshift({ time: t, route: "1C → SITE", title: "Синхронизация остатков 1С: обновлено 860 SKU", ms: 94, payload: { event: "stock.sync", updated_sku: 860, warehouse: "SPB-Main", errors: 0 } });
+      } else {
+        const inv = Math.floor(420 + Math.random() * 50);
+        events.unshift({ time: t, route: "1C → Telegram", title: `Счёт №${inv} сгенерирован и отправлен в Telegram`, ms: 34, payload: { event: "invoice.pdf", invoice_no: inv, status: "SENT_TO_OWNER" } });
+      }
+      renderEvents();
+    });
+
+    renderEvents();
+  </script>
+</body>
+</html>
