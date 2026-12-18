@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AURA AUTO — Привоз премиум-авто · FastAPI + AI-агент и расчёт таможни РФ</title>
+  <title>AURA — Привоз премиальных автомобилей под заказ из Европы и Кореи</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
@@ -22,13 +22,13 @@
     <header class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between text-white">
       <span class="font-display text-lg font-bold tracking-[0.28em] uppercase">AURA</span>
       <nav class="hidden md:flex items-center gap-9 text-xs text-white/75">
-        <a href="#customs-ai" class="hover:text-white transition-colors">Калькулятор доставки</a>
-        <a href="#customs-ai" class="hover:text-white transition-colors">Европа и Корея</a>
-        <a href="#customs-ai" class="hover:text-white transition-colors">Договор и гарантии</a>
+        <a href="#customs-calc" class="hover:text-white transition-colors">Калькулятор доставки</a>
+        <a href="#customs-calc" class="hover:text-white transition-colors">Европа и Корея</a>
+        <a href="#delivery-steps" class="hover:text-white transition-colors">Договор и гарантии</a>
       </nav>
       <div class="flex items-center gap-4">
         <a href="/portfolio/" class="text-[11px] text-white/55 hover:text-white transition-colors">← Портфолио</a>
-        <a href="#customs-ai" class="px-5 py-2 rounded-full border border-white/25 hover:bg-white hover:text-[#07080A] text-xs font-medium transition-all">
+        <a href="#customs-calc" class="px-5 py-2 rounded-full border border-white/25 hover:bg-white hover:text-[#07080A] text-xs font-medium transition-all">
           Подобрать авто
         </a>
       </div>
@@ -63,15 +63,15 @@
     </div>
   </section>
 
-  <!-- FastAPI Customs Breakdown + Code -->
-  <section id="customs-ai" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <!-- Детальный расчёт стоимости и этапы работы -->
+  <section id="customs-calc" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
     <div class="lg:col-span-7 bg-[#0E1117] border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col gap-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
         <div>
-          <span class="text-[10.5px] font-mono uppercase tracking-[0.16em] text-[#C8A46B]">POST /api/v1/ai-concierge/estimate</span>
-          <h2 id="res-model" class="font-display text-2xl sm:text-3xl font-bold text-white mt-0.5">BMW X5 30d (2023 · 2 993 см³)</h2>
+          <span class="text-[11px] uppercase tracking-[0.16em] text-[#C8A46B]">Предварительный расчёт под ключ</span>
+          <h2 id="res-model" class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">BMW X5 30d (2023 · 2 993 см³)</h2>
         </div>
-        <span id="res-days" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 font-mono text-xs">Доставка: 24–32 дня</span>
+        <span id="res-days" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 text-xs">Доставка: 24–32 дня</span>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono">
@@ -95,32 +95,42 @@
 
       <div class="p-4 rounded-xl bg-[#C8A46B]/10 border border-[#C8A46B]/35 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#C8A46B]">AI-вердикт под ключ в Москве</div>
-          <div id="r-verdict" class="text-xs text-slate-200 mt-1">Оптимальный проходной сценарий 3–5 лет с льготным утильсбором 5 200 ₽.</div>
+          <div class="text-[11px] uppercase tracking-[0.14em] text-[#C8A46B]">Итоговая стоимость в Москве</div>
+          <div id="r-verdict" class="text-xs text-slate-200 mt-1">Проходной автомобиль 3–5 лет с льготным утильсбором 5 200 ₽ и полным пакетом документов ЭПТС.</div>
         </div>
         <div id="r-total" class="font-display text-3xl font-bold text-[#C8A46B]">7 290 548 ₽</div>
       </div>
     </div>
 
-    <div class="lg:col-span-5 bg-[#0A0C10] border border-white/10 rounded-2xl p-6 font-mono text-xs overflow-x-auto">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4 text-[11px]">
-        <span class="text-[#C8A46B]">backend/app.py · FastAPI + Pydantic v2</span>
-        <span class="text-emerald-400">Async Python 3.12</span>
+    <div id="delivery-steps" class="lg:col-span-5 bg-[#0E1117] border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col gap-5">
+      <div>
+        <span class="text-[11px] uppercase tracking-[0.16em] text-[#C8A46B]">Прозрачная схема сделки</span>
+        <h3 class="font-display text-2xl font-bold text-white mt-1">Этапы доставки и гарантии</h3>
       </div>
-<pre class="text-[11px] leading-relaxed text-slate-300"><code>@app.post("/api/v1/ai-concierge/estimate", response_model=CustomsBreakdown)
-async def estimate_turnkey_import(req: CustomsCalcRequest):
-    age = datetime.now().year - req.year
-    # Проходные авто 3-5 лет: ставка ЕТТ ЕАЭС по объёму ДВС
-    rate = Decimal("3.0") if req.engine_cc &lt;= 3000 else Decimal("3.6")
-    duty_rub = int(Decimal(req.engine_cc) * rate * EUR_TO_RUB)
-    util_rub = 5200 if (req.buyer_type == "personal" and req.engine_cc &lt;= 3000) else 1_279_000
-    return CustomsBreakdown(total_turnkey_rub=car_rub + duty_rub + util_rub + log_rub)</code></pre>
+      <ol class="space-y-3.5 text-sm text-slate-300 leading-relaxed">
+        <li class="flex items-start gap-3">
+          <span class="text-[#C8A46B] font-mono text-xs mt-1">01</span>
+          <span>Подбор по дилерским базам Германии и Кореи, полная проверка ЛКП и истории обслуживания на месте.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="text-[#C8A46B] font-mono text-xs mt-1">02</span>
+          <span>Официальный договор с фиксацией конечной суммы и страхованием груза на весь маршрут автовоза.</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="text-[#C8A46B] font-mono text-xs mt-1">03</span>
+          <span>Таможенная очистка, лаборатория СБКТС, действующий ЭПТС и выдача автомобиля в Москве или вашем городе.</span>
+        </li>
+      </ol>
+      <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3 text-xs text-slate-400">
+        <span>Офис в Москве · Пресненская наб., 12</span>
+        <span class="text-[#C8A46B]">+7 (495) 000-24-80</span>
+      </div>
     </div>
   </section>
 
   <footer class="border-t border-white/10 py-8">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs font-mono text-slate-400">
-      <span>© 2026 AURA AUTO · Демонстрация FastAPI + AI-агента расчёта импорта</span>
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs text-slate-400">
+      <span>© 2026 AURA · Доставка премиальных автомобилей из Европы, Кореи и ОАЭ</span>
       <a href="/portfolio/" class="text-[#C8A46B] underline underline-offset-4">← В портфолио Данила Буторова</a>
     </div>
   </footer>
@@ -150,7 +160,7 @@ async def estimate_turnkey_import(req: CustomsCalcRequest):
       const [m, eur, cc, y, o] = btn.dataset.preset.split("|");
       document.getElementById("ai-prompt").value = `${m} ${y} (${o}), ${Number(eur).toLocaleString("ru-RU")} EUR, ${cc} см³`;
       calcAuto(m, Number(eur), Number(cc), Number(y), o);
-      document.getElementById("customs-ai").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("customs-calc").scrollIntoView({ behavior: "smooth" });
     });
 
     document.getElementById("ai-calc-go").onclick = () => {
@@ -160,7 +170,7 @@ async def estimate_turnkey_import(req: CustomsCalcRequest):
       const origin = /коре|kr/i.test(txt) ? "KR" : /оаэ|ae/i.test(txt) ? "AE" : "DE";
       const cc = /2\.5|2497/i.test(txt) ? 2497 : /2\.0|1998/i.test(txt) ? 1998 : 2993;
       calcAuto(txt.split(",")[0].trim() || "Премиум-авто", eur, cc, 2023, origin);
-      document.getElementById("customs-ai").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("customs-calc").scrollIntoView({ behavior: "smooth" });
     };
     calcAuto("BMW X5 30d", 58000, 2993, 2023, "DE");
   </script>
