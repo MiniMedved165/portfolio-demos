@@ -1,137 +1,1238 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VELA CLINIC — Эстетическая стоматология в Москве</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ocean: {
+              950: '#071420',
+              900: '#0B1D2C',
+              800: '#122B3F',
+              700: '#1B3D57'
+            },
+            mist: '#EDF2F5',
+            cream: {
+              DEFAULT: '#EADAC3',
+              light: '#F4E9D8',
+              dark: '#D7C0A0'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Manrope"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    body { font-family: 'Manrope', system-ui, sans-serif; background: #F8F6F1; color: #162822; }
-    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    body {
+      font-family: 'Manrope', system-ui, sans-serif;
+      background-color: #071420;
+      color: #0B1D2C;
+    }
+    .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .glass-orb {
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.03) 62%, rgba(255, 255, 255, 0.08) 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 24px 60px rgba(4, 12, 20, 0.35);
+    }
+    .fade-swap {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
   </style>
 </head>
-<body class="min-h-screen antialiased">
-  <!-- FULL-BLEED SERENE ARCHITECTURAL CLINIC HERO (ZERO FORMS, ZERO TECH SLOP) -->
-  <section class="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#ECE7DE]">
-    <img src="./img/hero.webp" alt="VELA CLINIC — интерьер клиники эстетической стоматологии" class="absolute inset-0 w-full h-full object-cover object-center">
-    <div class="absolute inset-0 bg-gradient-to-b from-[#172822]/45 via-transparent to-[#15241E]/75"></div>
+<body class="min-h-screen antialiased selection:bg-[#EADAC3] selection:text-[#0B1D2C]">
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-3 sm:py-5 space-y-5">
 
-    <header class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between text-white">
-      <span class="font-serif text-2xl tracking-[0.2em] uppercase font-medium">VELA</span>
-      <nav class="hidden md:flex items-center gap-9 text-xs text-white/90">
-        <a href="#booking-form" class="hover:text-white transition-colors">Виниры и эстетика</a>
-        <a href="#booking-form" class="hover:text-white transition-colors">Имплантация</a>
-        <a href="#clinic-team" class="hover:text-white transition-colors">Врачи клиники</a>
-      </nav>
-      <div class="flex items-center gap-4">
-        <a href="/portfolio/" class="text-[11px] text-white/65 hover:text-white transition-colors">← Портфолио</a>
-        <a href="#booking-form" class="px-5 py-2 rounded-full bg-white text-[#162822] hover:bg-[#F3ECE0] text-xs font-semibold transition-colors">
-          Записаться
+    <!-- ==================== СЕКЦИЯ 01: HERO ==================== -->
+    <section id="top" class="relative rounded-[28px] overflow-hidden bg-[#0B1D2C] text-white min-h-[700px] lg:min-h-[768px] flex flex-col justify-between border border-white/10 shadow-2xl">
+      <!-- Фоновое фото -->
+      <img
+        src="./img/hero.webp"
+        alt="VELA CLINIC — эстетическая стоматология в Москве"
+        class="absolute inset-0 w-full h-full object-cover object-right lg:object-center scale-[1.01]"
+      >
+      <!-- Деликатное затемнение слева под типографику (лицо справа остаётся светлым и сияющим) -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0B1D2C]/95 via-[#0B1D2C]/50 via-45% to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0B1D2C]/60 via-transparent to-[#0B1D2C]/40"></div>
+
+      <!-- Декоративные стеклянные блики как в макете -->
+      <div class="pointer-events-none hidden lg:block absolute -top-20 left-1/4 w-[380px] h-[380px] rounded-full border border-white/10 bg-white/[0.02] backdrop-blur-[1px]"></div>
+      <div class="pointer-events-none hidden lg:block absolute -bottom-24 left-[36%] w-[320px] h-[320px] rounded-full border border-white/20 bg-white/[0.04] backdrop-blur-[2px]"></div>
+
+      <!-- Шапка -->
+      <header class="relative z-20 px-6 sm:px-10 lg:px-12 pt-6 sm:pt-7 pb-4 flex items-center justify-between gap-4">
+        <a href="#top" class="flex flex-col leading-none group">
+          <span class="font-serif text-2xl sm:text-[28px] tracking-[0.22em] font-medium text-white">VELA CLINIC</span>
+          <span class="text-[9px] uppercase tracking-[0.34em] text-white/60 mt-1">Эстетическая стоматология</span>
         </a>
-      </div>
-    </header>
 
-    <!-- Lower-Left Clean Serene Editorial Statement -->
-    <div class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pb-12 lg:pb-16 pt-24 mt-auto flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-      <div class="max-w-xl">
-        <span class="block text-[11px] uppercase tracking-[0.24em] text-[#EAE2D3] mb-3">Клиника в Хамовниках · С 2016 года</span>
-        <h1 class="font-serif text-5xl sm:text-6xl lg:text-[72px] leading-[0.95] font-normal text-white">
-          Эстетическая стоматология в Москве
-        </h1>
-        <p class="text-sm sm:text-[15px] text-white/85 leading-relaxed mt-4 max-w-md font-light">
-          Виниры E-max, имплантация и лечение под микроскопом в спокойной обстановке без спешки и очередей.
-        </p>
-      </div>
+        <nav class="hidden lg:flex items-center gap-8 text-[13px] text-white/80 font-light">
+          <a href="#solutions" class="hover:text-white transition-colors">Направления</a>
+          <a href="#clinic-about" class="hover:text-white transition-colors">О клинике</a>
+          <a href="#team" class="hover:text-white transition-colors">Врачи</a>
+          <a href="#booking" class="hover:text-white transition-colors">Онлайн-запись</a>
+          <a href="#reviews" class="hover:text-white transition-colors">Отзывы</a>
+        </nav>
 
-      <div class="flex flex-col items-start lg:items-end gap-4">
-        <div class="text-white/90 text-xs flex items-center gap-6">
-          <span>Рейтинг Яндекс <strong class="font-serif text-xl ml-1">4.98 ★</strong></span>
-          <span class="hidden sm:inline text-white/50">|</span>
-          <span class="hidden sm:inline">+7 (495) 842-10-20</span>
+        <div class="flex items-center gap-3 sm:gap-4">
+          <a href="/portfolio/" class="text-xs text-white/70 hover:text-white transition-colors whitespace-nowrap">
+            ← Портфолио
+          </a>
+          <a href="#booking" class="inline-flex items-center gap-3 pl-5 pr-1.5 py-1.5 rounded-full bg-white text-[#0B1D2C] hover:bg-[#EADAC3] transition-colors text-[11px] font-semibold uppercase tracking-[0.12em] shadow-lg">
+            <span class="hidden sm:inline">Записаться на приём</span>
+            <span class="sm:hidden">Записаться</span>
+            <span class="w-8 h-8 rounded-full bg-[#0B1D2C] text-white flex items-center justify-center">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </a>
         </div>
-        <a href="#booking-form" class="px-8 py-3.5 rounded-full bg-[#F8F6F1] hover:bg-white text-[#162822] text-xs font-semibold tracking-wide transition-colors">
-          Записаться на консультацию →
-        </a>
-      </div>
-    </div>
-  </section>
+      </header>
 
-  <!-- Online Appointment Form -->
-  <section id="booking-form" class="max-w-[1340px] mx-auto px-6 lg:px-12 pt-16 pb-8">
-    <div class="bg-[#172E26] text-[#F8F6F1] rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <div class="lg:col-span-5">
-        <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#C49B6C]">Запись на приём</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-medium mt-2">Составить план лечения</h2>
-        <p class="text-xs sm:text-sm text-[#C8D5CF] mt-3 leading-relaxed font-light">
-          Выберите направление и врача — координатор клиники свяжется с вами в течение 15 минут и подберёт удобное время.
+      <!-- Основной контент Hero -->
+      <div class="relative z-20 px-6 sm:px-10 lg:px-12 pt-10 lg:pt-12 pb-8 sm:pb-10 flex-1 flex flex-col justify-between">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto">
+          <!-- Левая колонка -->
+          <div class="lg:col-span-7 max-w-[600px]">
+            <div class="flex items-center gap-4 text-[11px] uppercase tracking-[0.24em] text-white/75 mb-5">
+              <span id="hero-num" class="font-medium text-[#EADAC3]">01</span>
+              <span class="w-10 h-px bg-white/30"></span>
+              <span id="hero-kicker">ЭСТЕТИКА · ЗДОРОВЬЕ · ПРОФИЛАКТИКА</span>
+            </div>
+
+            <h1 id="hero-title" class="fade-swap font-serif text-5xl sm:text-6xl lg:text-[74px] leading-[0.94] font-medium tracking-[-0.01em] text-white">
+              Больше, чем<br><span class="italic font-normal text-[#F4E9D8]">просто улыбка.</span>
+            </h1>
+
+            <p id="hero-subtitle" class="fade-swap text-sm sm:text-base text-white/80 leading-relaxed mt-5 max-w-[440px] font-light">
+              Забота, эстетика и деликатные технологии для здоровья и естественной красоты вашей улыбки — сегодня и на долгие годы.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4 sm:gap-6">
+              <a href="#booking" class="inline-flex items-center gap-3.5 pl-6 pr-1.5 py-1.5 rounded-full bg-[#EADAC3] hover:bg-[#F4E9D8] text-[#0B1D2C] transition-colors text-[11px] font-semibold uppercase tracking-[0.14em] shadow-xl">
+                <span>Записаться на приём</span>
+                <span class="w-9 h-9 rounded-full bg-[#0B1D2C] text-white flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </span>
+              </a>
+              <a href="#clinic-about" class="text-[11px] uppercase tracking-[0.18em] text-white/90 hover:text-[#EADAC3] transition-colors py-2 border-b border-white/25 hover:border-[#EADAC3]">
+                Познакомиться с клиникой
+              </a>
+            </div>
+          </div>
+
+          <!-- Правая стеклянная сфера (десктоп, сдвинута к правому краю чтобы не перекрывать улыбку) -->
+          <div class="hidden xl:flex lg:col-span-5 justify-end items-center -mr-6">
+            <a href="#solutions" class="glass-orb group w-[184px] h-[184px] rounded-full border border-white/25 backdrop-blur-md p-5 flex flex-col items-center justify-center text-center transition-transform duration-300 hover:scale-[1.03]">
+              <span class="text-xs leading-snug text-white/95 font-light">
+                Персональный подход к каждой улыбке.
+              </span>
+              <span class="mt-3.5 w-8 h-8 rounded-full border border-white/40 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[#0B1D2C] transition-colors">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Нижняя панель Hero: 3 переключателя слайдов + стеклянная карточка клиники -->
+        <div class="mt-8 pt-4 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <!-- 3 переключателя акцентов -->
+          <div class="flex items-center gap-6" role="tablist" aria-label="Ключевые акценты клиники">
+            <button type="button" data-slide="0" class="hero-tab text-xs tracking-[0.16em] pb-2 border-b-2 border-[#EADAC3] text-white font-semibold transition-colors cursor-pointer">
+              01
+            </button>
+            <button type="button" data-slide="1" class="hero-tab text-xs tracking-[0.16em] pb-2 border-b-2 border-transparent text-white/60 hover:text-white transition-colors cursor-pointer">
+              02
+            </button>
+            <button type="button" data-slide="2" class="hero-tab text-xs tracking-[0.16em] pb-2 border-b-2 border-transparent text-white/60 hover:text-white transition-colors cursor-pointer">
+              03
+            </button>
+            <span class="hidden sm:inline-block text-[11px] text-white/60 pl-2">Хамовники · Ежедневно 09:00–21:00</span>
+          </div>
+
+          <!-- Стеклянная карточка клиники -->
+          <a href="#clinic-about" class="group inline-flex items-center gap-3.5 p-2 pr-4 rounded-2xl bg-white/[0.15] hover:bg-white/20 backdrop-blur-md border border-white/25 transition-all max-w-sm">
+            <img
+              src="./img/clinic-interior.webp"
+              alt="Интерьер клиники VELA CLINIC"
+              class="w-24 h-16 rounded-xl object-cover shrink-0 border border-white/20"
+            >
+            <div class="text-left">
+              <div class="text-[10px] uppercase tracking-[0.16em] text-[#EADAC3]">Рейтинг 4.98 ★</div>
+              <div class="text-xs sm:text-[13px] text-white font-medium leading-snug mt-0.5">
+                Заглянуть в интерьер клиники
+              </div>
+            </div>
+            <span class="w-8 h-8 rounded-full border border-white/40 flex items-center justify-center text-white shrink-0 group-hover:bg-white group-hover:text-[#0B1D2C] transition-colors">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ 02: РЕШЕНИЯ ДЛЯ КАЖДОЙ ЗАДАЧИ ==================== -->
+    <section id="solutions" class="relative rounded-[28px] overflow-hidden bg-[#EDF2F5] text-[#0B1D2C] px-6 sm:px-10 lg:px-12 py-10 sm:py-14 border border-white/60 shadow-xl">
+      <!-- Деликатный мягкий блик на светлом фоне -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-[420px] h-[420px] rounded-full bg-white/75 blur-2xl"></div>
+
+      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
+        <!-- Левая колонка заголовка -->
+        <div class="lg:col-span-4 flex flex-col justify-between h-full">
+          <div>
+            <div class="flex items-center gap-4 text-[11px] uppercase tracking-[0.22em] text-[#52697B] mb-5">
+              <span class="font-semibold text-[#0B1D2C]">02</span>
+              <span class="w-10 h-px bg-[#0B1D2C]/25"></span>
+              <span>ПЕРСОНАЛЬНЫЕ РЕШЕНИЯ</span>
+            </div>
+
+            <h2 class="font-serif text-4xl sm:text-5xl lg:text-[54px] leading-[0.96] font-medium text-[#0B1D2C]">
+              Решения<br><span class="italic font-normal">для каждой задачи.</span>
+            </h2>
+
+            <p class="text-sm text-[#496173] leading-relaxed mt-5 max-w-xs">
+              От бережной профилактики до эстетической реабилитации. Выберите направление, чтобы сразу увидеть ориентировочный план и стоимость лечения.
+            </p>
+          </div>
+
+          <div class="mt-7">
+            <a href="#booking" class="inline-flex items-center gap-3.5 pl-6 pr-1.5 py-1.5 rounded-full bg-[#EADAC3] hover:bg-[#DFC9AA] text-[#0B1D2C] transition-colors text-[11px] font-semibold uppercase tracking-[0.14em] shadow-sm">
+              <span>Подобрать план лечения</span>
+              <span class="w-8 h-8 rounded-full bg-[#0B1D2C] text-white flex items-center justify-center">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 интерактивные карточки направлений -->
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+          <!-- Карточка 1: Эстетика -->
+          <button type="button" data-service-card="estetica" class="service-card group text-left rounded-[22px] bg-white/90 hover:bg-white p-2.5 border-2 border-[#0B1D2C] shadow-md transition-all flex flex-col justify-between cursor-pointer">
+            <div>
+              <div class="relative rounded-[16px] overflow-hidden aspect-[4/3] bg-[#DCE5EB]">
+                <img src="./img/srv-estetica.webp" alt="Эстетическая стоматология" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="px-2 pt-3.5 pb-2">
+                <div class="text-[11px] uppercase tracking-[0.14em] font-bold text-[#0B1D2C]">Эстетика улыбки</div>
+                <ul class="mt-2 space-y-1 text-xs text-[#52697B] leading-snug">
+                  <li>Керамические виниры E-max</li>
+                  <li>Отбеливание Zoom 4</li>
+                  <li>Реставрация формы</li>
+                </ul>
+              </div>
+            </div>
+            <div class="px-2 pt-2 pb-1 flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#0B1D2C]">от 185 000 ₽</span>
+              <span class="card-arrow w-8 h-8 rounded-full bg-[#0B1D2C] text-white flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+          </button>
+
+          <!-- Карточка 2: Имплантация -->
+          <button type="button" data-service-card="implant" class="service-card group text-left rounded-[22px] bg-white/75 hover:bg-white p-2.5 border-2 border-transparent hover:border-[#0B1D2C]/25 shadow-sm transition-all flex flex-col justify-between cursor-pointer">
+            <div>
+              <div class="relative rounded-[16px] overflow-hidden aspect-[4/3] bg-[#DCE5EB]">
+                <img src="./img/srv-implant.webp" alt="Имплантация зубов" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="px-2 pt-3.5 pb-2">
+                <div class="text-[11px] uppercase tracking-[0.14em] font-bold text-[#0B1D2C]">Имплантология</div>
+                <ul class="mt-2 space-y-1 text-xs text-[#52697B] leading-snug">
+                  <li>Импланты Straumann</li>
+                  <li>All-on-4 и All-on-6</li>
+                  <li>3D-навигация без боли</li>
+                </ul>
+              </div>
+            </div>
+            <div class="px-2 pt-2 pb-1 flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#0B1D2C]">от 95 000 ₽</span>
+              <span class="card-arrow w-8 h-8 rounded-full bg-[#0B1D2C]/10 text-[#0B1D2C] group-hover:bg-[#0B1D2C] group-hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+          </button>
+
+          <!-- Карточка 3: Ортодонтия -->
+          <button type="button" data-service-card="ortho" class="service-card group text-left rounded-[22px] bg-white/75 hover:bg-white p-2.5 border-2 border-transparent hover:border-[#0B1D2C]/25 shadow-sm transition-all flex flex-col justify-between cursor-pointer">
+            <div>
+              <div class="relative rounded-[16px] overflow-hidden aspect-[4/3] bg-[#DCE5EB]">
+                <img src="./img/srv-ortho.webp" alt="Ортодонтия и элайнеры" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="px-2 pt-3.5 pb-2">
+                <div class="text-[11px] uppercase tracking-[0.14em] font-bold text-[#0B1D2C]">Ортодонтия</div>
+                <ul class="mt-2 space-y-1 text-xs text-[#52697B] leading-snug">
+                  <li>Прозрачные элайнеры</li>
+                  <li>3D-прогноз результата</li>
+                  <li>Комфортная коррекция</li>
+                </ul>
+              </div>
+            </div>
+            <div class="px-2 pt-2 pb-1 flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#0B1D2C]">от 220 000 ₽</span>
+              <span class="card-arrow w-8 h-8 rounded-full bg-[#0B1D2C]/10 text-[#0B1D2C] group-hover:bg-[#0B1D2C] group-hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+          </button>
+
+          <!-- Карточка 4: Профилактика -->
+          <button type="button" data-service-card="hygiene" class="service-card group text-left rounded-[22px] bg-white/75 hover:bg-white p-2.5 border-2 border-transparent hover:border-[#0B1D2C]/25 shadow-sm transition-all flex flex-col justify-between cursor-pointer">
+            <div>
+              <div class="relative rounded-[16px] overflow-hidden aspect-[4/3] bg-[#DCE5EB]">
+                <img src="./img/srv-hygiene.webp" alt="Профессиональная гигиена" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="px-2 pt-3.5 pb-2">
+                <div class="text-[11px] uppercase tracking-[0.14em] font-bold text-[#0B1D2C]">Профилактика</div>
+                <ul class="mt-2 space-y-1 text-xs text-[#52697B] leading-snug">
+                  <li>Бережная гигиена GBT</li>
+                  <li>Диагностика 3D-КТ</li>
+                  <li>Долгосрочная защита</li>
+                </ul>
+              </div>
+            </div>
+            <div class="px-2 pt-2 pb-1 flex items-center justify-between">
+              <span class="text-xs font-semibold text-[#0B1D2C]">от 12 500 ₽</span>
+              <span class="card-arrow w-8 h-8 rounded-full bg-[#0B1D2C]/10 text-[#0B1D2C] group-hover:bg-[#0B1D2C] group-hover:text-white flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Интерактивная панель ориентировочного плана лечения -->
+      <div id="plan-preview" class="relative z-10 mt-8 rounded-[22px] bg-white border border-[#0B1D2C]/10 p-5 sm:p-7 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#EADAC3]/70 text-[#0B1D2C] text-[10px] font-bold uppercase tracking-[0.14em]">
+                Ориентировочный план
+              </span>
+              <span id="plan-duration" class="text-xs text-[#52697B]">2–3 визита · 10–14 дней</span>
+              <span class="text-xs text-[#52697B]">·</span>
+              <span id="plan-doctor-badge" class="text-xs font-medium text-[#0B1D2C]">Ведущий врач: Анна Соколова</span>
+            </div>
+            <h3 id="plan-title" class="font-serif text-2xl sm:text-3xl font-semibold text-[#0B1D2C] mt-2">
+              Эстетическая стоматология — виниры E-max и дизайн улыбки
+            </h3>
+            <div id="plan-steps" class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+              <!-- Заполняется скриптом -->
+            </div>
+          </div>
+
+          <div class="lg:w-[260px] shrink-0 rounded-2xl bg-[#EDF2F5] p-5 flex flex-col justify-between gap-4 border border-[#0B1D2C]/10">
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.14em] text-[#52697B]">Ориентировочная цена</div>
+              <div id="plan-price" class="font-serif text-3xl font-semibold text-[#0B1D2C] mt-1">от 185 000 ₽</div>
+              <div class="text-[11px] text-[#52697B] mt-1">Точная смета фиксируется до старта лечения</div>
+            </div>
+            <a href="#booking" id="plan-cta" class="w-full inline-flex items-center justify-between pl-5 pr-1.5 py-1.5 rounded-full bg-[#0B1D2C] hover:bg-[#163650] text-white text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors">
+              <span>Выбрать для записи</span>
+              <span class="w-8 h-8 rounded-full bg-[#EADAC3] text-[#0B1D2C] flex items-center justify-center">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ 03: ОПЫТ ЗАБОТЫ И КОМФОРТА ==================== -->
+    <section id="clinic-about" class="relative rounded-[28px] overflow-hidden bg-[#0B1D2C] text-white border border-white/10 shadow-2xl">
+      <!-- Верхняя часть: контент слева + фото клиники справа -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 relative">
+        <!-- Левая текстовая колонка -->
+        <div class="lg:col-span-5 relative z-20 px-6 sm:px-10 lg:px-12 py-10 sm:py-14 flex flex-col justify-between bg-[#0B1D2C] lg:bg-gradient-to-r lg:from-[#0B1D2C] lg:via-[#0B1D2C] lg:to-[#0B1D2C]/90">
+          <div>
+            <div class="flex items-center gap-4 text-[11px] uppercase tracking-[0.22em] text-white/70 mb-5">
+              <span class="font-medium text-[#EADAC3]">03</span>
+              <span class="w-10 h-px bg-white/30"></span>
+              <span>О КЛИНИКЕ</span>
+            </div>
+
+            <h2 class="font-serif text-4xl sm:text-5xl lg:text-[54px] leading-[0.96] font-medium text-white">
+              Опыт заботы<br><span class="italic font-normal text-[#F4E9D8]">и комфорта.</span>
+            </h2>
+
+            <p class="text-sm text-white/75 leading-relaxed mt-4 max-w-sm font-light">
+              Передовое оборудование, тихие кабинеты и команда врачей, которая бережно сопровождает вас на каждом шаге лечения.
+            </p>
+
+            <!-- 3 преимущества с иконками -->
+            <div class="mt-8 space-y-5">
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-full border border-white/25 bg-white/[0.06] flex items-center justify-center shrink-0 text-[#EADAC3]">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-white">Точная цифровая диагностика</div>
+                  <p class="text-xs text-white/70 mt-1 leading-relaxed">
+                    3D-сканирование без слепков и лечение под дентальным микроскопом с минимальным вмешательством.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-full border border-white/25 bg-white/[0.06] flex items-center justify-center shrink-0 text-[#EADAC3]">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-white">Команда профильных врачей</div>
+                  <p class="text-xs text-white/70 mt-1 leading-relaxed">
+                    Совместное планирование ортопеда, имплантолога и ортодонта — единый результат без лишних визитов.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-full border border-white/25 bg-white/[0.06] flex items-center justify-center shrink-0 text-[#EADAC3]">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-white">Спокойная обстановка без стресса</div>
+                  <p class="text-xs text-white/70 mt-1 leading-relaxed">
+                    Бережная анестезия, отдельный координатор лечения и комфортная лаунж-зона без очередей.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-9">
+            <a href="#booking" class="inline-flex items-center gap-3.5 pl-6 pr-1.5 py-1.5 rounded-full bg-[#EADAC3] hover:bg-[#F4E9D8] text-[#0B1D2C] transition-colors text-[11px] font-semibold uppercase tracking-[0.14em] shadow-lg">
+              <span>Записаться на визит</span>
+              <span class="w-8 h-8 rounded-full bg-[#0B1D2C] text-white flex items-center justify-center">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Правая колонка с фото интерьера и цитатой -->
+        <div class="lg:col-span-7 relative min-h-[380px] sm:min-h-[480px] lg:min-h-[560px]">
+          <img
+            src="./img/clinic-interior.webp"
+            alt="Ресепшен и интерьер клиники VELA CLINIC"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+          >
+          <div class="hidden lg:block absolute inset-y-0 left-0 w-36 bg-gradient-to-r from-[#0B1D2C] via-[#0B1D2C]/60 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0B1D2C]/80 via-transparent to-[#0B1D2C]/20"></div>
+
+          <!-- Цитата как на макете справа сверху -->
+          <div class="relative z-10 h-full p-6 sm:p-8 flex flex-col justify-between items-end">
+            <blockquote class="max-w-[260px] rounded-2xl bg-[#EDF2F5]/90 backdrop-blur-md text-[#0B1D2C] px-5 py-4 border border-white/70 shadow-lg">
+              <p class="font-serif italic text-xl sm:text-2xl leading-snug">
+                «Забота, точность и искреннее внимание к каждому.»
+              </p>
+              <footer class="text-[11px] uppercase tracking-[0.14em] text-[#52697B] mt-2 not-italic">
+                Философия VELA CLINIC
+              </footer>
+            </blockquote>
+
+            <!-- Стеклянная плашка внизу справа -->
+            <div class="rounded-2xl bg-[#0B1D2C]/75 backdrop-blur-md border border-white/20 px-5 py-3.5 max-w-xs text-right">
+              <div class="text-[11px] uppercase tracking-[0.16em] text-[#EADAC3]">Хамовники · Москва</div>
+              <div class="text-xs text-white/90 mt-1">ул. Малая Пироговская, 18 · Собственная парковка для пациентов</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Нижняя полоса цифр и CTA (как в референсе) -->
+      <div class="relative z-20 border-t border-white/20 bg-white/[0.06] backdrop-blur-md px-6 sm:px-10 lg:px-12 py-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-3 flex items-center gap-4 lg:border-r lg:border-white/20 lg:pr-6">
+            <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-[#EADAC3] shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10Z"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>
+            </div>
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-medium leading-none text-white">2 500+</div>
+              <div class="text-[10px] uppercase tracking-[0.18em] text-white/70 mt-1">Пациентов</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-3 flex items-center gap-4 lg:border-r lg:border-white/20 lg:pr-6">
+            <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-[#EADAC3] shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-medium leading-none text-white">98%</div>
+              <div class="text-[10px] uppercase tracking-[0.18em] text-white/70 mt-1">Довольных</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-[#EADAC3] shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            </div>
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-medium leading-none text-white">15+</div>
+              <div class="text-[10px] uppercase tracking-[0.18em] text-white/70 mt-1">Лет опыта</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4">
+            <a href="#booking" class="group w-full rounded-2xl bg-[#EDF2F5] hover:bg-[#EADAC3] text-[#0B1D2C] px-5 py-3.5 flex items-center justify-between gap-4 transition-colors shadow-lg">
+              <div class="flex items-center gap-3.5">
+                <span class="w-9 h-9 rounded-full border border-[#0B1D2C]/20 flex items-center justify-center text-[#0B1D2C] shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                </span>
+                <div>
+                  <div class="text-sm font-semibold leading-tight">Записаться на визит</div>
+                  <div class="text-[11px] text-[#496173] mt-0.5">Начните путь к здоровой улыбке</div>
+                </div>
+              </div>
+              <span class="w-9 h-9 rounded-full bg-[#0B1D2C] text-white flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ 04: ВРАЧИ КЛИНИКИ + ОНЛАЙН-ЗАПИСЬ ==================== -->
+    <section id="team" class="rounded-[28px] bg-[#EDF2F5] text-[#0B1D2C] px-6 sm:px-10 lg:px-12 py-10 sm:py-14 border border-white/60 shadow-xl">
+      <!-- Заголовок врачей -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <div class="flex items-center gap-4 text-[11px] uppercase tracking-[0.22em] text-[#52697B] mb-4">
+            <span class="font-semibold text-[#0B1D2C]">04</span>
+            <span class="w-10 h-px bg-[#0B1D2C]/25"></span>
+            <span>КОМАНДА И ОНЛАЙН-ЗАПИСЬ</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl leading-[0.98] font-medium text-[#0B1D2C]">
+            Врачи клиники <span class="italic font-normal">VELA CLINIC.</span>
+          </h2>
+        </div>
+        <p class="text-sm text-[#496173] max-w-md">
+          Нажмите «Выбрать врача» на карточке специалиста — его профиль и направление сразу подставятся в форму записи ниже.
         </p>
       </div>
-      <form id="clinic-form" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <select id="f-service" class="bg-[#1E3B31] border border-white/15 rounded-xl px-3.5 py-3 text-xs text-white focus:outline-none focus:border-[#C49B6C]">
-          <option value="Виниры E-max|180000">Виниры E-max · от 180 тыс. ₽</option>
-          <option value="Имплантация Straumann|95000">Имплантация · от 95 тыс. ₽</option>
-          <option value="Элайнеры 3D|220000">Элайнеры 3D · от 220 тыс. ₽</option>
-          <option value="Диагностика КТ + план|6500">Диагностика КТ · 6 500 ₽</option>
-        </select>
-        <select id="f-doctor" class="bg-[#1E3B31] border border-white/15 rounded-xl px-3.5 py-3 text-xs text-white focus:outline-none focus:border-[#C49B6C]">
-          <option>Д-р А. Соколова</option>
-          <option>Д-р М. Громов</option>
-          <option>Дежурный координатор</option>
-        </select>
-        <input id="f-name" type="text" value="Екатерина Орлова" placeholder="Ваше имя" class="bg-[#1E3B31] border border-white/15 rounded-xl px-3.5 py-3 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#C49B6C]">
-        <input id="f-phone" type="tel" value="+7 (926) 412-88-10" placeholder="+7 (999) ..." class="bg-[#1E3B31] border border-white/15 rounded-xl px-3.5 py-3 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#C49B6C]">
-        <button type="submit" class="sm:col-span-2 py-3.5 rounded-xl bg-[#C49B6C] hover:bg-[#D5AE80] text-[#162822] font-semibold text-xs uppercase tracking-[0.14em] transition-colors cursor-pointer">
-          Записаться на консультацию →
-        </button>
-        <div id="clinic-confirm" class="hidden sm:col-span-2 text-xs text-[#DFC19D] pt-1"></div>
-      </form>
-    </div>
-  </section>
 
-  <!-- Clinic Doctors & Services -->
-  <section id="clinic-team" class="max-w-[1340px] mx-auto px-6 lg:px-12 py-12">
-    <div class="mb-8">
-      <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E6F4E]">Команда врачей</span>
-      <h2 class="font-serif text-4xl font-medium text-[#162822] mt-1">Ведущие специалисты клиники</h2>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white rounded-2xl p-6 border border-[#162822]/10">
-        <div class="text-xs font-mono text-[#8E6F4E]">Стаж 14 лет · Ортопед</div>
-        <h3 class="font-serif text-2xl font-semibold text-[#162822] mt-2">Анна Соколова</h3>
-        <p class="text-xs text-[#4C5E57] mt-2 leading-relaxed">Эстетическая реабилитация, керамические виниры E-max, цифровое моделирование улыбки.</p>
-      </div>
-      <div class="bg-white rounded-2xl p-6 border border-[#162822]/10">
-        <div class="text-xs font-mono text-[#8E6F4E]">Стаж 16 лет · Хирург-имплантолог</div>
-        <h3 class="font-serif text-2xl font-semibold text-[#162822] mt-2">Михаил Громов</h3>
-        <p class="text-xs text-[#4C5E57] mt-2 leading-relaxed">Одномоментная имплантация Straumann и Nobel Biocare по навигационным шаблонам.</p>
-      </div>
-      <div class="bg-white rounded-2xl p-6 border border-[#162822]/10">
-        <div class="text-xs font-mono text-[#8E6F4E]">Стаж 11 лет · Ортодонт</div>
-        <h3 class="font-serif text-2xl font-semibold text-[#162822] mt-2">Елена Сафонова</h3>
-        <p class="text-xs text-[#4C5E57] mt-2 leading-relaxed">Исправление прикуса на прозрачных элайнерах с прогнозированием результата в 3D.</p>
-      </div>
-    </div>
-  </section>
+      <!-- Сетка врачей -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <article class="rounded-[22px] bg-white p-5 border border-[#0B1D2C]/10 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#0B1D2C] text-[#EADAC3] font-serif text-xl flex items-center justify-center font-semibold">АС</div>
+              <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#EDF2F5] text-[#496173] font-medium">Стаж 14 лет</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-[#0B1D2C] mt-4">Анна Соколова</h3>
+            <div class="text-[11px] uppercase tracking-[0.14em] text-[#52697B] mt-1">Главный врач · Ортопед</div>
+            <p class="text-xs text-[#496173] mt-3 leading-relaxed">
+              Эстетическая реабилитация, ультратонкие керамические виниры E-max, цифровое моделирование улыбки.
+            </p>
+          </div>
+          <button type="button" data-pick-doctor="Анна Соколова" data-pick-service="estetica" class="pick-doctor-btn mt-5 w-full py-2.5 px-4 rounded-full border border-[#0B1D2C]/20 hover:bg-[#0B1D2C] hover:text-white text-xs font-semibold text-[#0B1D2C] transition-colors cursor-pointer">
+            Выбрать врача →
+          </button>
+        </article>
 
-  <footer class="border-t border-[#162822]/10 py-8 mt-4">
-    <div class="max-w-[1340px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs text-[#5B6D66]">
-      <span>© 2026 VELA CLINIC · Москва, ул. Малая Пироговская, 18</span>
-      <a href="/portfolio/" class="text-[#162822] underline underline-offset-4">← В портфолио</a>
-    </div>
-  </footer>
+        <article class="rounded-[22px] bg-white p-5 border border-[#0B1D2C]/10 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#0B1D2C] text-[#EADAC3] font-serif text-xl flex items-center justify-center font-semibold">МГ</div>
+              <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#EDF2F5] text-[#496173] font-medium">Стаж 16 лет</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-[#0B1D2C] mt-4">Михаил Громов</h3>
+            <div class="text-[11px] uppercase tracking-[0.14em] text-[#52697B] mt-1">Хирург-имплантолог</div>
+            <p class="text-xs text-[#496173] mt-3 leading-relaxed">
+              Имплантация Straumann и Nobel Biocare по 3D-навигационным шаблонам, одномоментное восстановление зубов.
+            </p>
+          </div>
+          <button type="button" data-pick-doctor="Михаил Громов" data-pick-service="implant" class="pick-doctor-btn mt-5 w-full py-2.5 px-4 rounded-full border border-[#0B1D2C]/20 hover:bg-[#0B1D2C] hover:text-white text-xs font-semibold text-[#0B1D2C] transition-colors cursor-pointer">
+            Выбрать врача →
+          </button>
+        </article>
+
+        <article class="rounded-[22px] bg-white p-5 border border-[#0B1D2C]/10 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#0B1D2C] text-[#EADAC3] font-serif text-xl flex items-center justify-center font-semibold">ЕС</div>
+              <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#EDF2F5] text-[#496173] font-medium">Стаж 11 лет</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-[#0B1D2C] mt-4">Елена Сафонова</h3>
+            <div class="text-[11px] uppercase tracking-[0.14em] text-[#52697B] mt-1">Врач-ортодонт</div>
+            <p class="text-xs text-[#496173] mt-3 leading-relaxed">
+              Бережная коррекция прикуса прозрачными элайнерами с точным 3D-прогнозом каждого этапа лечения.
+            </p>
+          </div>
+          <button type="button" data-pick-doctor="Елена Сафонова" data-pick-service="ortho" class="pick-doctor-btn mt-5 w-full py-2.5 px-4 rounded-full border border-[#0B1D2C]/20 hover:bg-[#0B1D2C] hover:text-white text-xs font-semibold text-[#0B1D2C] transition-colors cursor-pointer">
+            Выбрать врача →
+          </button>
+        </article>
+
+        <article class="rounded-[22px] bg-white p-5 border border-[#0B1D2C]/10 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-[#0B1D2C] text-[#EADAC3] font-serif text-xl flex items-center justify-center font-semibold">ДВ</div>
+              <span class="text-[11px] px-2.5 py-1 rounded-full bg-[#EDF2F5] text-[#496173] font-medium">Стаж 9 лет</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-[#0B1D2C] mt-4">Дарья Волкова</h3>
+            <div class="text-[11px] uppercase tracking-[0.14em] text-[#52697B] mt-1">Терапевт · Гигиенист</div>
+            <p class="text-xs text-[#496173] mt-3 leading-relaxed">
+              Швейцарский протокол профгигиены GBT, реминерализация эмали и лечение под микроскопом без боли.
+            </p>
+          </div>
+          <button type="button" data-pick-doctor="Дарья Волкова" data-pick-service="hygiene" class="pick-doctor-btn mt-5 w-full py-2.5 px-4 rounded-full border border-[#0B1D2C]/20 hover:bg-[#0B1D2C] hover:text-white text-xs font-semibold text-[#0B1D2C] transition-colors cursor-pointer">
+            Выбрать врача →
+          </button>
+        </article>
+      </div>
+
+      <!-- Интерактивная онлайн-запись -->
+      <div id="booking" class="rounded-[24px] bg-[#0B1D2C] text-white p-6 sm:p-8 lg:p-10 shadow-xl border border-white/10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <!-- Левая колонка: живая сводка визита -->
+          <div class="lg:col-span-5 flex flex-col justify-between h-full">
+            <div>
+              <span class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-[#EADAC3]">
+                <span class="w-2 h-2 rounded-full bg-[#EADAC3]"></span>
+                Онлайн-запись в клинику
+              </span>
+              <h3 class="font-serif text-3xl sm:text-4xl font-medium mt-2 leading-tight">
+                Забронируйте <span class="italic font-normal text-[#F4E9D8]">удобное время.</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-white/70 mt-3 leading-relaxed font-light">
+                Выберите направление, врача и удобный слот — координатор клиники перезвонит в течение 15 минут и подтвердит запись.
+              </p>
+
+              <!-- Живая карточка резюме выбора -->
+              <div class="mt-6 rounded-2xl bg-white/[0.06] border border-white/20 p-5 space-y-3 text-xs">
+                <div class="text-[10px] uppercase tracking-[0.18em] text-[#EADAC3] pb-2 border-b border-white/10">
+                  Параметры вашего визита
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span class="text-white/60">Направление</span>
+                  <span id="summary-service" class="font-medium text-right text-white">Эстетика улыбки</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span class="text-white/60">Ориентир</span>
+                  <span id="summary-price" class="font-medium text-right text-[#EADAC3]">от 185 000 ₽</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span class="text-white/60">Специалист</span>
+                  <span id="summary-doctor" class="font-medium text-right text-white">Анна Соколова</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span class="text-white/60">Дата и время</span>
+                  <span id="summary-slot" class="font-medium text-right text-white">Завтра · 11:30</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-center gap-3 text-xs text-white/70">
+              <span class="w-8 h-8 rounded-full border border-white/20 flex items-center justify-center text-[#EADAC3] shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <span>Или позвоните напрямую: <strong class="text-white font-medium">+7 (495) 842-10-20</strong></span>
+            </div>
+          </div>
+
+          <!-- Правая колонка: интерактивная форма -->
+          <div class="lg:col-span-7">
+            <form id="booking-form" class="space-y-4">
+              <!-- Направление и Врач -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="f-service" class="block text-[11px] uppercase tracking-[0.14em] text-white/70 mb-2">Направление</label>
+                  <select id="f-service" class="w-full rounded-xl bg-[#122B3F] border border-white/20 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#EADAC3]">
+                    <option value="estetica">Эстетика улыбки · от 185 000 ₽</option>
+                    <option value="implant">Имплантология · от 95 000 ₽</option>
+                    <option value="ortho">Ортодонтия (элайнеры) · от 220 000 ₽</option>
+                    <option value="hygiene">Профгигиена и КТ · от 12 500 ₽</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="f-doctor" class="block text-[11px] uppercase tracking-[0.14em] text-white/70 mb-2">Врач клиники</label>
+                  <select id="f-doctor" class="w-full rounded-xl bg-[#122B3F] border border-white/20 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#EADAC3]">
+                    <option value="Анна Соколова">Анна Соколова (Ортопед)</option>
+                    <option value="Михаил Громов">Михаил Громов (Имплантолог)</option>
+                    <option value="Елена Сафонова">Елена Сафонова (Ортодонт)</option>
+                    <option value="Дарья Волкова">Дарья Волкова (Гигиенист)</option>
+                    <option value="Дежурный координатор">Подобрать с координатором</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Выбор дня -->
+              <div>
+                <span class="block text-[11px] uppercase tracking-[0.14em] text-white/70 mb-2">Удобный день</span>
+                <div id="date-buttons" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <!-- Заполняется скриптом -->
+                </div>
+              </div>
+
+              <!-- Выбор временного слота -->
+              <div>
+                <span class="block text-[11px] uppercase tracking-[0.14em] text-white/70 mb-2">Свободное время</span>
+                <div id="slot-buttons" class="flex flex-wrap gap-2">
+                  <button type="button" data-slot="10:00" class="slot-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/[0.06] border border-white/20 text-white/80 hover:border-[#EADAC3] transition-colors cursor-pointer">10:00</button>
+                  <button type="button" data-slot="11:30" class="slot-btn px-4 py-2 rounded-xl text-xs font-semibold bg-[#EADAC3] border border-[#EADAC3] text-[#0B1D2C] transition-colors cursor-pointer">11:30</button>
+                  <button type="button" data-slot="14:00" class="slot-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/[0.06] border border-white/20 text-white/80 hover:border-[#EADAC3] transition-colors cursor-pointer">14:00</button>
+                  <button type="button" data-slot="16:30" class="slot-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/[0.06] border border-white/20 text-white/80 hover:border-[#EADAC3] transition-colors cursor-pointer">16:30</button>
+                  <button type="button" data-slot="18:30" class="slot-btn px-4 py-2 rounded-xl text-xs font-medium bg-white/[0.06] border border-white/20 text-white/80 hover:border-[#EADAC3] transition-colors cursor-pointer">18:30</button>
+                </div>
+              </div>
+
+              <!-- Имя и Телефон -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                <div>
+                  <label for="f-name" class="block text-[11px] uppercase tracking-[0.14em] text-white/70 mb-2">Ваше имя</label>
+                  <input id="f-name" type="text" required placeholder="Например, Екатерина Орлова" value="Екатерина Орлова" class="w-full rounded-xl bg-[#122B3F] border border-white/20 px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#EADAC3]">
+                </div>
+                <div>
+                  <label for="f-phone" class="block text-[11px] uppercase tracking-[0.14em] text-white/70 mb-2">Телефон для связи</label>
+                  <input id="f-phone" type="tel" required placeholder="+7 (999) 000-00-00" value="+7 (926) 412-88-10" class="w-full rounded-xl bg-[#122B3F] border border-white/20 px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-[#EADAC3]">
+                </div>
+              </div>
+
+              <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <button type="submit" class="inline-flex items-center justify-center gap-3.5 pl-7 pr-2 py-2 rounded-full bg-[#EADAC3] hover:bg-[#F4E9D8] text-[#0B1D2C] text-xs font-semibold uppercase tracking-[0.14em] transition-colors shadow-lg cursor-pointer whitespace-nowrap shrink-0">
+                  <span>Подтвердить запись</span>
+                  <span class="w-9 h-9 rounded-full bg-[#0B1D2C] text-white flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </span>
+                </button>
+                <span class="text-[11px] text-white/50">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</span>
+              </div>
+            </form>
+
+            <!-- Карточка живого подтверждения записи -->
+            <div id="booking-confirm" class="hidden rounded-2xl bg-[#122B3F] border border-[#EADAC3]/50 p-6 sm:p-7 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="inline-flex items-center gap-2.5 text-[#EADAC3]">
+                  <span class="w-8 h-8 rounded-full bg-[#EADAC3] text-[#0B1D2C] flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <span class="text-xs font-semibold uppercase tracking-[0.16em]">Запись предварительно подтверждена</span>
+                </div>
+                <span id="confirm-code" class="px-3.5 py-1 rounded-full bg-[#0B1D2C] border border-[#EADAC3]/40 text-xs font-semibold tracking-[0.12em] text-[#EADAC3]">
+                  Визит № VL-4821
+                </span>
+              </div>
+
+              <h4 id="confirm-greeting" class="font-serif text-3xl text-white font-medium">
+                Екатерина, ждём вас в VELA CLINIC!
+              </h4>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#0B1D2C]/70 rounded-xl p-4 border border-white/10">
+                <div>
+                  <span class="text-white/60 block">Направление</span>
+                  <span id="confirm-service" class="text-white font-medium mt-0.5 block">Эстетика улыбки</span>
+                </div>
+                <div>
+                  <span class="text-white/60 block">Врач клиники</span>
+                  <span id="confirm-doctor" class="text-white font-medium mt-0.5 block">Анна Соколова</span>
+                </div>
+                <div>
+                  <span class="text-white/60 block">Выбранное время</span>
+                  <span id="confirm-slot" class="text-white font-medium mt-0.5 block">Завтра · 11:30</span>
+                </div>
+                <div>
+                  <span class="text-white/60 block">Звонок координатора</span>
+                  <span id="confirm-callback" class="text-[#EADAC3] font-semibold mt-0.5 block">До 19:40 (в течение 15 мин)</span>
+                </div>
+              </div>
+
+              <p id="confirm-phone-note" class="text-xs text-white/75 leading-relaxed">
+                Координатор перезвонит на номер +7 (926) 412-88-10, подтвердит выбранный слот и отправит удобный маршрут до клиники.
+              </p>
+
+              <button type="button" id="booking-reset" class="text-xs uppercase tracking-[0.14em] text-[#EADAC3] hover:text-white underline underline-offset-4 cursor-pointer">
+                Изменить время или оформить новую запись
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ 05: ОТЗЫВЫ, FAQ И ФУТЕР ==================== -->
+    <section id="reviews" class="rounded-[28px] bg-[#0B1D2C] text-white px-6 sm:px-10 lg:px-12 pt-10 sm:pt-14 pb-8 border border-white/10 shadow-2xl">
+      <!-- Отзывы -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div>
+          <div class="flex items-center gap-4 text-[11px] uppercase tracking-[0.22em] text-white/70 mb-4">
+            <span class="font-medium text-[#EADAC3]">05</span>
+            <span class="w-10 h-px bg-white/30"></span>
+            <span>ОТЗЫВЫ И ЧАСТЫЕ ВОПРОСЫ</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl leading-[0.98] font-medium text-white">
+            Истории наших <span class="italic font-normal text-[#F4E9D8]">пациентов.</span>
+          </h2>
+        </div>
+
+        <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-white/[0.06] border border-white/10 text-xs">
+          <span class="text-[#EADAC3] text-base">★★★★★</span>
+          <span class="font-semibold text-white">4.98</span>
+          <span class="text-white/60">· 340+ подтверждённых отзывов</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+        <article class="rounded-[22px] bg-white/[0.05] border border-white/10 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs text-[#EADAC3] mb-3">
+              <span>★★★★★</span>
+              <span class="text-white/50">Виниры E-max</span>
+            </div>
+            <p class="text-sm text-white/90 leading-relaxed font-light">
+              «Долго боялась искусственного эффекта, но Анна Соколова сделала примерку будущей улыбки заранее. Виниры выглядят абсолютно естественно, даже близкие не догадались — просто заметили, как посвежел взгляд.»
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="font-semibold text-white">Мария К.</span>
+            <span class="text-white/50">Октябрь 2026</span>
+          </div>
+        </article>
+
+        <article class="rounded-[22px] bg-white/[0.05] border border-white/10 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs text-[#EADAC3] mb-3">
+              <span>★★★★★</span>
+              <span class="text-white/50">Имплантация</span>
+            </div>
+            <p class="text-sm text-white/90 leading-relaxed font-light">
+              «Проходил имплантацию у Михаила Громова. Больше всего впечатлило спокойствие в клинике: всё расписано по минутам, сама процедура прошла абсолютно без боли, а координатор оставалась на связи на следующий день.»
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="font-semibold text-white">Алексей Р.</span>
+            <span class="text-white/50">Сентябрь 2026</span>
+          </div>
+        </article>
+
+        <article class="rounded-[22px] bg-white/[0.05] border border-white/10 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs text-[#EADAC3] mb-3">
+              <span>★★★★★</span>
+              <span class="text-white/50">Элайнеры и гигиена</span>
+            </div>
+            <p class="text-sm text-white/90 leading-relaxed font-light">
+              «Прошла курс на прозрачных элайнерах у Елены Сафоновой за 11 месяцев. Каппы совсем не заметны на встречах, а результат совпал с 3D-моделью до миллиметра. Теперь хожу сюда только на гигиену.»
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+            <span class="font-semibold text-white">Ольга Н.</span>
+            <span class="text-white/50">Август 2026</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- FAQ -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-white/10">
+        <div class="lg:col-span-4">
+          <span class="text-[11px] uppercase tracking-[0.2em] text-[#EADAC3]">Частые вопросы</span>
+          <h3 class="font-serif text-3xl sm:text-4xl font-medium mt-2 leading-tight">
+            Всё, что важно знать <span class="italic font-normal text-[#F4E9D8]">перед визитом.</span>
+          </h3>
+          <p class="text-xs sm:text-sm text-white/70 mt-3 leading-relaxed font-light">
+            Если у вас остался личный вопрос, просто укажите его в комментарии при звонке координатора — врач подготовит ответ к встрече.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 space-y-3" id="faq-list">
+          <div class="faq-item rounded-2xl bg-white/[0.05] border border-white/10 overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer" aria-expanded="true">
+              <span class="text-sm font-medium text-white">Больно ли проходить лечение и имплантацию?</span>
+              <span class="faq-icon w-7 h-7 rounded-full border border-white/25 flex items-center justify-center text-[#EADAC3] shrink-0 transition-transform rotate-45">+</span>
+            </button>
+            <div class="faq-body px-5 pb-4 text-xs sm:text-sm text-white/70 leading-relaxed font-light">
+              Мы применяем двухэтапную компьютерную анестезию и при желании мягкую седацию. Большинство пациентов отмечают, что процедура проходит спокойно и совершенно не ощущается.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-white/[0.05] border border-white/10 overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer" aria-expanded="false">
+              <span class="text-sm font-medium text-white">Можно ли увидеть будущую улыбку до начала лечения?</span>
+              <span class="faq-icon w-7 h-7 rounded-full border border-white/25 flex items-center justify-center text-[#EADAC3] shrink-0 transition-transform">+</span>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-white/70 leading-relaxed font-light">
+              Да. Перед установкой виниров или началом курса элайнеров мы делаем цифровое 3D-сканирование и создаём наглядную модель будущего результата, которую вы утверждаете вместе с врачом.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-white/[0.05] border border-white/10 overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer" aria-expanded="false">
+              <span class="text-sm font-medium text-white">Как проходит первичная консультация?</span>
+              <span class="faq-icon w-7 h-7 rounded-full border border-white/25 flex items-center justify-center text-[#EADAC3] shrink-0 transition-transform">+</span>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-white/70 leading-relaxed font-light">
+              Встреча длится 45–60 минут: врач проводит осмотр, 3D-диагностику КТ, отвечает на все вопросы и составляет понятный пошаговый план с фиксированной стоимостью и сроками.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl bg-white/[0.05] border border-white/10 overflow-hidden">
+            <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer" aria-expanded="false">
+              <span class="text-sm font-medium text-white">Предоставляете ли вы гарантию на виниры и импланты?</span>
+              <span class="faq-icon w-7 h-7 rounded-full border border-white/25 flex items-center justify-center text-[#EADAC3] shrink-0 transition-transform">+</span>
+            </button>
+            <div class="faq-body hidden px-5 pb-4 text-xs sm:text-sm text-white/70 leading-relaxed font-light">
+              На все виды ортопедических конструкций и имплантационные системы действует расширенная гарантия клиники и пожизненная гарантия производителя имплантов Straumann.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Футер -->
+      <footer class="pt-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 text-xs text-white/60">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+          <span class="font-serif text-xl tracking-[0.2em] text-white">VELA CLINIC</span>
+          <span>Москва, ул. Малая Пироговская, 18 · Ежедневно 09:00–21:00</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="tel:+74958421020" class="text-white hover:text-[#EADAC3] transition-colors font-medium">+7 (495) 842-10-20</a>
+          <a href="#solutions" class="hover:text-white transition-colors">Направления</a>
+          <a href="#team" class="hover:text-white transition-colors">Врачи</a>
+          <a href="#booking" class="hover:text-white transition-colors">Запись</a>
+          <a href="/portfolio/" class="text-[#EADAC3] hover:text-white underline underline-offset-4 transition-colors">← Вернуться в портфолио</a>
+        </div>
+      </footer>
+    </section>
+
+  </div>
 
   <script>
-    document.getElementById("clinic-form").onsubmit = (e) => {
-      e.preventDefault();
-      const [service] = document.getElementById("f-service").value.split("|");
-      const doctor = document.getElementById("f-doctor").value;
-      const name = document.getElementById("f-name").value.trim() || "Пациент";
-      const out = document.getElementById("clinic-confirm");
-      out.textContent = `✓ ${name}, ваша заявка на «${service}» (${doctor}) принята. Координатор перезвонит в течение 15 минут.`;
-      out.classList.remove("hidden");
-    };
+    (() => {
+      // 1. Данные 3 слайдов Hero
+      const heroSlides = [
+        {
+          num: '01',
+          kicker: 'ЭСТЕТИКА · ЗДОРОВЬЕ · ПРОФИЛАКТИКА',
+          titleHtml: 'Больше, чем<br><span class="italic font-normal text-[#F4E9D8]">просто улыбка.</span>',
+          subtitle: 'Забота, эстетика и деликатные технологии для здоровья и естественной красоты вашей улыбки — сегодня и на долгие годы.'
+        },
+        {
+          num: '02',
+          kicker: 'ЦИФРОВАЯ ДИАГНОСТИКА · МИКРОСКОП',
+          titleHtml: 'Точность<br><span class="italic font-normal text-[#F4E9D8]">в каждом миллиметре.</span>',
+          subtitle: '3D-сканирование, навигационная имплантация и прогнозируемый дизайн улыбки ещё до начала первого этапа лечения.'
+        },
+        {
+          num: '03',
+          kicker: 'ХАМОВНИКИ · БЕЗ СПЕШКИ И ОЧЕРЕДЕЙ',
+          titleHtml: 'Спокойствие<br><span class="italic font-normal text-[#F4E9D8]">с первой минуты.</span>',
+          subtitle: 'Тихие кабинеты, персональный координатор и бережная анестезия, чтобы каждый визит к стоматологу стал комфортным.'
+        }
+      ];
+
+      const heroNum = document.getElementById('hero-num');
+      const heroKicker = document.getElementById('hero-kicker');
+      const heroTitle = document.getElementById('hero-title');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      const heroTabs = document.querySelectorAll('.hero-tab');
+
+      function setHeroSlide(idx) {
+        const s = heroSlides[idx] || heroSlides[0];
+        heroTitle.style.opacity = '0';
+        heroSubtitle.style.opacity = '0';
+        setTimeout(() => {
+          heroNum.textContent = s.num;
+          heroKicker.textContent = s.kicker;
+          heroTitle.innerHTML = s.titleHtml;
+          heroSubtitle.textContent = s.subtitle;
+          heroTitle.style.opacity = '1';
+          heroSubtitle.style.opacity = '1';
+        }, 140);
+
+        heroTabs.forEach((btn, i) => {
+          const active = i === idx;
+          btn.classList.toggle('border-[#EADAC3]', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('font-semibold', active);
+          btn.classList.toggle('border-transparent', !active);
+          btn.classList.toggle('text-white/60', !active);
+        });
+      }
+
+      heroTabs.forEach((btn) => {
+        btn.addEventListener('click', () => setHeroSlide(Number(btn.dataset.slide)));
+      });
+
+      // 2. Справочник направлений и планов лечения
+      const services = {
+        estetica: {
+          shortName: 'Эстетика улыбки',
+          planTitle: 'Эстетическая стоматология — виниры E-max и дизайн улыбки',
+          price: 'от 185 000 ₽',
+          duration: '2–3 визита · 10–14 дней',
+          doctor: 'Анна Соколова',
+          steps: [
+            ['Шаг 01 · 3D-сканирование', 'Фотопротокол и цифровое моделирование будущей формы зубов.'],
+            ['Шаг 02 · Примерка макета', 'Тест-драйв улыбки в полости рта и согласование естественного оттенка.'],
+            ['Шаг 03 · Фиксация E-max', 'Бережная установка ультратонкой керамики под дентальным микроскопом.']
+          ]
+        },
+        implant: {
+          shortName: 'Имплантология',
+          planTitle: 'Имплантация Straumann по 3D-навигационному шаблону',
+          price: 'от 95 000 ₽',
+          duration: '1 визит установки · 45 минут',
+          doctor: 'Михаил Громов',
+          steps: [
+            ['Шаг 01 · КТ-диагностика', 'Точное планирование позиции импланта и печать индивидуального шаблона.'],
+            ['Шаг 02 · Установка без боли', 'Малоинвазивная установка швейцарского импланта за один спокойный визит.'],
+            ['Шаг 03 · Керамическая коронка', 'Эстетичное восстановление зуба с полным совпадением по цвету и прикусу.']
+          ]
+        },
+        ortho: {
+          shortName: 'Ортодонтия (элайнеры)',
+          planTitle: 'Исправление прикуса на прозрачных элайнерах с 3D-прогнозом',
+          price: 'от 220 000 ₽',
+          duration: '8–14 месяцев · контроль раз в 6 недель',
+          doctor: 'Елена Сафонова',
+          steps: [
+            ['Шаг 01 · Цифровой расчёт', '3D-скан и виртуальный прогноз перемещения каждого зуба до миллиметра.'],
+            ['Шаг 02 · Индивидуальные каппы', 'Комплект невидимых элайнеров, не мешающих речи и деловым встречам.'],
+            ['Шаг 03 · Закрепление результата', 'Ретенционный этап для стабильной, гармоничной и здоровой улыбки.']
+          ]
+        },
+        hygiene: {
+          shortName: 'Профгигиена и КТ',
+          planTitle: 'Швейцарская профгигиена GBT и полная диагностика полости рта',
+          price: 'от 12 500 ₽',
+          duration: '1 визит · 60 минут',
+          doctor: 'Дарья Волкова',
+          steps: [
+            ['Шаг 01 · Индикация и 3D-КТ', 'Деликатная проверка состояния эмали, дёсен и скрытых участков.'],
+            ['Шаг 02 · Протокол AirFlow GBT', 'Тёплая вода и мягкий порошок без травмы эмали и чувствительности.'],
+            ['Шаг 03 · Укрепление и план', 'Реминерализация эмали и персональные рекомендации по домашнему уходу.']
+          ]
+        }
+      };
+
+      const serviceCards = document.querySelectorAll('[data-service-card]');
+      const planTitle = document.getElementById('plan-title');
+      const planPrice = document.getElementById('plan-price');
+      const planDuration = document.getElementById('plan-duration');
+      const planDoctorBadge = document.getElementById('plan-doctor-badge');
+      const planSteps = document.getElementById('plan-steps');
+
+      const fService = document.getElementById('f-service');
+      const fDoctor = document.getElementById('f-doctor');
+      const summaryService = document.getElementById('summary-service');
+      const summaryPrice = document.getElementById('summary-price');
+      const summaryDoctor = document.getElementById('summary-doctor');
+      const summarySlot = document.getElementById('summary-slot');
+
+      let selectedDateLabel = 'Завтра';
+      let selectedSlot = '11:30';
+
+      function renderPlan(key, syncForm = true) {
+        const item = services[key] || services.estetica;
+        planTitle.textContent = item.planTitle;
+        planPrice.textContent = item.price;
+        planDuration.textContent = item.duration;
+        planDoctorBadge.textContent = `Ведущий врач: ${item.doctor}`;
+
+        planSteps.innerHTML = item.steps.map(([head, desc]) => `
+          <div class="rounded-xl bg-[#EDF2F5]/80 px-4 py-3 border border-[#0B1D2C]/5">
+            <div class="text-[11px] font-bold uppercase tracking-[0.1em] text-[#0B1D2C]">${head}</div>
+            <p class="text-xs text-[#496173] mt-1 leading-relaxed">${desc}</p>
+          </div>
+        `).join('');
+
+        serviceCards.forEach((card) => {
+          const isSelected = card.dataset.serviceCard === key;
+          card.classList.toggle('border-[#0B1D2C]', isSelected);
+          card.classList.toggle('bg-white', isSelected);
+          card.classList.toggle('shadow-md', isSelected);
+          card.classList.toggle('border-transparent', !isSelected);
+          card.classList.toggle('bg-white/75', !isSelected);
+
+          const arrow = card.querySelector('.card-arrow');
+          if (arrow) {
+            arrow.classList.toggle('bg-[#0B1D2C]', isSelected);
+            arrow.classList.toggle('text-white', isSelected);
+            arrow.classList.toggle('bg-[#0B1D2C]/10', !isSelected);
+            arrow.classList.toggle('text-[#0B1D2C]', !isSelected);
+          }
+        });
+
+        if (syncForm) {
+          fService.value = key;
+          fDoctor.value = item.doctor;
+          updateSummary();
+        }
+      }
+
+      function updateSummary() {
+        const item = services[fService.value] || services.estetica;
+        summaryService.textContent = item.shortName;
+        summaryPrice.textContent = item.price;
+        summaryDoctor.textContent = fDoctor.value;
+        summarySlot.textContent = `${selectedDateLabel} · ${selectedSlot}`;
+      }
+
+      serviceCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          renderPlan(card.dataset.serviceCard, true);
+        });
+      });
+
+      fService.addEventListener('change', () => {
+        renderPlan(fService.value, false);
+        updateSummary();
+      });
+
+      fDoctor.addEventListener('change', updateSummary);
+
+      // 3. Кнопки выбора врача из Секции 04
+      document.querySelectorAll('.pick-doctor-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const doc = btn.dataset.pickDoctor;
+          const srv = btn.dataset.pickService;
+          renderPlan(srv, false);
+          fService.value = srv;
+          fDoctor.value = doc;
+          updateSummary();
+          document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      });
+
+      // 4. Генерация 4 ближайших дат для записи
+      const dateContainer = document.getElementById('date-buttons');
+      const months = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+      const daysOfWeek = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+      const dateItems = [0, 1, 2, 3].map((offset) => {
+        const d = new Date();
+        d.setDate(d.getDate() + offset);
+        const topLabel = offset === 0 ? 'Сегодня' : offset === 1 ? 'Завтра' : daysOfWeek[d.getDay()];
+        const numLabel = `${d.getDate()} ${months[d.getMonth()]}`;
+        return {
+          top: topLabel,
+          sub: numLabel,
+          full: offset <= 1 ? `${topLabel} (${numLabel})` : `${topLabel}, ${numLabel}`
+        };
+      });
+
+      selectedDateLabel = dateItems[1].full;
+
+      dateContainer.innerHTML = dateItems.map((d, idx) => `
+        <button type="button" data-date-idx="${idx}" class="date-btn rounded-xl px-3 py-2.5 text-left border transition-colors cursor-pointer ${
+          idx === 1
+            ? 'bg-[#EADAC3] border-[#EADAC3] text-[#0B1D2C]'
+            : 'bg-white/[0.06] border-white/20 text-white hover:border-[#EADAC3]'
+        }">
+          <span class="block text-xs font-semibold">${d.top}</span>
+          <span class="block text-[11px] opacity-75 mt-0.5">${d.sub}</span>
+        </button>
+      `).join('');
+
+      dateContainer.querySelectorAll('.date-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.dateIdx);
+          selectedDateLabel = dateItems[idx].full;
+          dateContainer.querySelectorAll('.date-btn').forEach((b, i) => {
+            const active = i === idx;
+            b.classList.toggle('bg-[#EADAC3]', active);
+            b.classList.toggle('border-[#EADAC3]', active);
+            b.classList.toggle('text-[#0B1D2C]', active);
+            b.classList.toggle('bg-white/[0.06]', !active);
+            b.classList.toggle('border-white/20', !active);
+            b.classList.toggle('text-white', !active);
+          });
+          updateSummary();
+        });
+      });
+
+      // 5. Выбор временного слота
+      const slotButtons = document.querySelectorAll('.slot-btn');
+      slotButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedSlot = btn.dataset.slot;
+          slotButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-[#EADAC3]', active);
+            b.classList.toggle('border-[#EADAC3]', active);
+            b.classList.toggle('text-[#0B1D2C]', active);
+            b.classList.toggle('font-semibold', active);
+            b.classList.toggle('bg-white/[0.06]', !active);
+            b.classList.toggle('border-white/20', !active);
+            b.classList.toggle('text-white/80', !active);
+            b.classList.toggle('font-medium', !active);
+          });
+          updateSummary();
+        });
+      });
+
+      // 6. Отправка формы и живое подтверждение с номером визита и временем перезвона +15 мин
+      const bookingForm = document.getElementById('booking-form');
+      const bookingConfirm = document.getElementById('booking-confirm');
+      const bookingReset = document.getElementById('booking-reset');
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = (document.getElementById('f-name').value || '').trim() || 'Пациент';
+        const phone = (document.getElementById('f-phone').value || '').trim() || '+7 (926) 412-88-10';
+        const item = services[fService.value] || services.estetica;
+        const doctor = fDoctor.value;
+
+        const visitNumber = 'VL-' + String(Math.floor(1000 + Math.random() * 9000));
+        const callbackTime = new Date(Date.now() + 15 * 60 * 1000);
+        const hh = String(callbackTime.getHours()).padStart(2, '0');
+        const mm = String(callbackTime.getMinutes()).padStart(2, '0');
+
+        const firstName = name.split(/\s+/)[0];
+        document.getElementById('confirm-code').textContent = `Визит № ${visitNumber}`;
+        document.getElementById('confirm-greeting').textContent = `${firstName}, ждём вас в VELA CLINIC!`;
+        document.getElementById('confirm-service').textContent = `${item.shortName} (${item.price})`;
+        document.getElementById('confirm-doctor').textContent = doctor;
+        document.getElementById('confirm-slot').textContent = `${selectedDateLabel} · ${selectedSlot}`;
+        document.getElementById('confirm-callback').textContent = `До ${hh}:${mm} (в течение 15 мин)`;
+        document.getElementById('confirm-phone-note').textContent =
+          `Координатор клиники перезвонит на номер ${phone}, подтвердит запись № ${visitNumber} и отправит памятку перед визитом.`;
+
+        bookingForm.classList.add('hidden');
+        bookingConfirm.classList.remove('hidden');
+      });
+
+      bookingReset.addEventListener('click', () => {
+        bookingConfirm.classList.add('hidden');
+        bookingForm.classList.remove('hidden');
+      });
+
+      // 7. Интерактивный FAQ аккордеон
+      document.querySelectorAll('.faq-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const body = item.querySelector('.faq-body');
+          const icon = item.querySelector('.faq-icon');
+          const isOpen = !body.classList.contains('hidden');
+
+          document.querySelectorAll('.faq-item').forEach((other) => {
+            other.querySelector('.faq-body').classList.add('hidden');
+            other.querySelector('.faq-icon').classList.remove('rotate-45');
+            other.querySelector('.faq-toggle').setAttribute('aria-expanded', 'false');
+          });
+
+          if (!isOpen) {
+            body.classList.remove('hidden');
+            icon.classList.add('rotate-45');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // Инициализация начального состояния
+      renderPlan('estetica', true);
+    })();
   </script>
 </body>
 </html>
