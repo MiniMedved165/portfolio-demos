@@ -3,173 +3,838 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NORDWOOD OPT — Термодревесина B2B · Интеграция 1С:Управление торговлей</title>
+  <title>NORDWOOD — Фасадная термодревесина оптом со складов РФ</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            surface: '#F2F3F5',
+            ink: '#111316',
+            accent: '#F2711C',
+            accentHover: '#D95F10',
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #EAE4DA; color: #1E2621; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #F2F3F5;
+      color: #111316;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Manrope', 'Inter', system-ui, sans-serif;
+    }
+    input[type="range"].nw-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      background: #E2E5EB;
+      outline: none;
+    }
+    input[type="range"].nw-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #F2711C;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(242, 113, 28, 0.45);
+      cursor: pointer;
+    }
+    input[type="range"].nw-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: #F2711C;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(242, 113, 28, 0.45);
+      cursor: pointer;
+    }
   </style>
 </head>
-<body class="min-h-screen antialiased">
-  <!-- FULL-BLEED TACTILE NORDIC TIMBER HERO -->
-  <section class="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#181D19] text-[#F5F1EA]">
-    <img src="./img/hero.webp" alt="NORDWOOD — фасадная термодревесина оптом" class="absolute inset-0 w-full h-full object-cover object-center">
-    <div class="absolute inset-0 bg-gradient-to-b from-[#161B17]/75 via-[#161B17]/35 to-[#161B17]/90"></div>
+<body class="bg-[#F2F3F5] text-[#111316] antialiased selection:bg-[#F2711C]/20 selection:text-[#111316]">
 
-    <header class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between text-white">
-      <span class="font-extrabold tracking-[0.22em] uppercase text-base">NORDWOOD</span>
-      <nav class="hidden md:flex items-center gap-9 text-xs text-white/80">
-        <a href="#onec-calc" class="hover:text-white transition-colors">Каталог и прайс</a>
-        <a href="#onec-calc" class="hover:text-white transition-colors">Склады РФ</a>
-        <a href="#onec-calc" class="hover:text-white transition-colors">Оптовым клиентам</a>
+  <!-- HERO + NAVIGATION -->
+  <div class="relative overflow-hidden bg-[#EFEFF1]">
+    <!-- Full-bleed Studio Product Photo -->
+    <img
+      src="./img/hero.webp"
+      alt="NORDWOOD — архитектурные профили фасадного термоясеня и планкена"
+      class="absolute inset-0 w-full h-full object-cover object-right pointer-events-none select-none"
+    >
+    <!-- Soft Left Readability Veil (keeps right studio composition crisp) -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#F2F3F5] via-[#F2F3F5]/90 lg:via-[#F2F3F5]/75 to-transparent pointer-events-none"></div>
+    <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F2F3F5] to-transparent pointer-events-none"></div>
+
+    <!-- Header -->
+    <header class="relative z-20 max-w-[1280px] mx-auto px-6 lg:px-10 pt-6 pb-4 flex items-center justify-between gap-4">
+      <a href="#top" class="flex flex-col leading-none group">
+        <span class="font-display font-extrabold text-xl tracking-[0.14em] text-[#111316]">NORDWOOD</span>
+        <span class="text-[9px] font-semibold tracking-[0.34em] text-[#6B7280] mt-1">THERMO TIMBER</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium text-[#555B66]">
+        <a href="#specs" class="text-[#111316] font-semibold relative after:content-[''] after:block after:w-1 after:h-1 after:rounded-full after:bg-[#F2711C] after:mx-auto after:mt-1">Профили</a>
+        <a href="#specs" class="hover:text-[#111316] transition-colors">Характеристики</a>
+        <a href="#calculator" class="hover:text-[#111316] transition-colors">Калькулятор</a>
+        <a href="#applications" class="hover:text-[#111316] transition-colors">Применение</a>
+        <a href="#cta" class="hover:text-[#111316] transition-colors">Склады</a>
       </nav>
-      <div class="flex items-center gap-4">
-        <a href="/portfolio/" class="text-[11px] text-white/60 hover:text-white transition-colors">← Портфолио</a>
-        <a href="#onec-calc" class="px-5 py-2 rounded-full bg-[#F5F1EA] text-[#181D19] hover:bg-white text-xs font-semibold transition-colors">
-          Запросить счёт
+
+      <div class="flex items-center gap-3 sm:gap-5">
+        <a href="/portfolio/" class="text-xs font-medium text-[#5E6470] hover:text-[#111316] transition-colors whitespace-nowrap">
+          ← Портфолио
+        </a>
+        <a href="#calculator" class="inline-flex items-center gap-2.5 pl-4 pr-1.5 py-1.5 rounded-full bg-[#111316] hover:bg-[#23272E] text-white text-xs font-semibold transition-colors shadow-sm">
+          <span>Запросить счёт</span>
+          <span class="w-7 h-7 rounded-full bg-[#F2711C] flex items-center justify-center text-white">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
         </a>
       </div>
     </header>
 
-    <!-- Bottom Wide Nordic Statement -->
-    <div class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pb-12 pt-20 mt-auto flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-      <div class="max-w-2xl">
-        <span class="block text-[11px] uppercase tracking-[0.22em] text-[#E6C39C] mb-3">Прямые поставки с завода · Москва · СПб · Екатеринбург</span>
-        <h1 class="text-5xl sm:text-6xl lg:text-[68px] font-bold tracking-[-0.03em] leading-[0.96] text-white">
-          Фасадная термодревесина оптом со складов
-        </h1>
-        <p class="text-sm sm:text-[15px] text-white/80 leading-relaxed mt-4 max-w-lg font-light">
-          Термоясень, термососна и канадский кедр сорта Экстра. Актуальные остатки в наличии, оптовые скидки от 50 м² и отгрузка в день оплаты.
-        </p>
-      </div>
+    <!-- Hero Content -->
+    <section id="top" class="relative z-10 max-w-[1280px] mx-auto px-6 lg:px-10 pt-10 pb-14 lg:pt-14 lg:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 xl:col-span-6">
+          <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2711C] mb-4">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#F2711C]"></span>
+            NORDWOOD THERMO · ОПТ
+          </div>
 
-      <div class="flex flex-col items-start lg:items-end gap-4">
-        <div class="flex items-center gap-6 text-xs text-white/85 bg-[#161B17]/65 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/15">
-          <div><span class="block text-[10px] text-white/55">МОСКВА</span><strong>4 820 м²</strong></div>
-          <div class="h-6 w-[1px] bg-white/15"></div>
-          <div><span class="block text-[10px] text-white/55">СПБ</span><strong>2 190 м²</strong></div>
-          <div class="h-6 w-[1px] bg-white/15"></div>
-          <div><span class="block text-[10px] text-white/55">ЕКБ</span><strong>1 640 м²</strong></div>
+          <h1 class="font-display font-extrabold uppercase text-4xl sm:text-5xl lg:text-[56px] leading-[1.02] tracking-[-0.03em] text-[#111316]">
+            ТЕРМОДРЕВЕСИНА<br>ДЛЯ МАСШТАБНЫХ<br>ОБЪЕКТОВ
+          </h1>
+
+          <p class="mt-5 text-[15px] leading-relaxed text-[#4E5561] max-w-[490px]">
+            Фасадный планкен и террасная доска из отборного термоясеня сорта Экстра. Заводская геометрия с допуском ±0.3 мм, прямые отгрузки со складов и полный пакет документов с НДС 20%.
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3.5">
+            <a href="#calculator" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#F2711C] hover:bg-[#D95F10] text-white text-[13px] font-semibold transition-colors shadow-[0_10px_24px_rgba(242,113,28,0.28)]">
+              <span>Рассчитать партию</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#calculator" onclick="document.getElementById('nw-wh-bar').scrollIntoView({behavior:'smooth', block:'center'})" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/90 hover:bg-white border border-[#D7DBE2] text-[#111316] text-[13px] font-semibold transition-colors">
+              <span>Наличие на складах</span>
+              <svg class="w-3.5 h-3.5 text-[#5E6470]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+
+          <!-- Developer Partners Strip -->
+          <div class="mt-12 pt-6 border-t border-[#111316]/10">
+            <div class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#848B97] mb-3.5">
+              Поставляем на объекты ведущих девелоперов и архбюро
+            </div>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-display font-extrabold tracking-[0.14em] text-[#8E95A1] uppercase whitespace-nowrap">
+              <span>MONOLITH STROY</span>
+              <span class="text-[#3C424D]">NORDIC DOM</span>
+              <span>URAL DEV</span>
+              <span>NEVA FASAD</span>
+              <span>ARX GROUP</span>
+            </div>
+          </div>
         </div>
-        <a href="#onec-calc" class="px-8 py-3.5 rounded-full bg-[#E6C39C] hover:bg-white text-[#181D19] text-xs font-bold tracking-wide transition-colors">
-          Рассчитать партию и получить счёт →
-        </a>
-      </div>
-    </div>
-  </section>
 
-  <!-- B2B Calculator + Invoice by INN -->
-  <section id="onec-calc" class="max-w-[1360px] mx-auto px-6 lg:px-12 py-14 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-    <div class="lg:col-span-8 bg-[#F4F0E8] border border-[#1E2621]/15 rounded-2xl p-6 sm:p-8 flex flex-col gap-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#1E2621]/12">
+        <!-- Right-side 3 Technical Callout Tags (like Aurel Robotics right arc) -->
+        <div class="lg:col-span-5 xl:col-span-6 flex lg:justify-end items-center">
+          <div class="flex flex-row lg:flex-col flex-wrap gap-3 lg:gap-4 lg:pr-2">
+            <div class="bg-white/85 backdrop-blur-md border border-white/90 rounded-2xl px-4 py-3 shadow-[0_8px_24px_rgba(17,19,22,0.06)] flex items-start gap-2.5 min-w-[172px]">
+              <span class="w-2 h-2 rounded-full bg-[#F2711C] mt-1.5 shrink-0"></span>
+              <div>
+                <div class="font-display font-extrabold text-[11px] tracking-[0.12em] text-[#111316] uppercase">215°C</div>
+                <div class="text-[10px] font-semibold tracking-[0.1em] text-[#5E6470] uppercase mt-0.5">Термообработка</div>
+              </div>
+            </div>
+            <div class="bg-white/85 backdrop-blur-md border border-white/90 rounded-2xl px-4 py-3 shadow-[0_8px_24px_rgba(17,19,22,0.06)] flex items-start gap-2.5 min-w-[172px]">
+              <span class="w-2 h-2 rounded-full bg-[#111316]/30 mt-1.5 shrink-0"></span>
+              <div>
+                <div class="font-display font-extrabold text-[11px] tracking-[0.12em] text-[#111316] uppercase">Влажность 4–6%</div>
+                <div class="text-[10px] font-semibold tracking-[0.1em] text-[#5E6470] uppercase mt-0.5">Стабильный массив</div>
+              </div>
+            </div>
+            <div class="bg-white/85 backdrop-blur-md border border-white/90 rounded-2xl px-4 py-3 shadow-[0_8px_24px_rgba(17,19,22,0.06)] flex items-start gap-2.5 min-w-[172px]">
+              <span class="w-2 h-2 rounded-full bg-[#111316]/30 mt-1.5 shrink-0"></span>
+              <div>
+                <div class="font-display font-extrabold text-[11px] tracking-[0.12em] text-[#111316] uppercase">3 склада РФ</div>
+                <div class="text-[10px] font-semibold tracking-[0.1em] text-[#5E6470] uppercase mt-0.5">МСК · СПБ · ЕКБ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-[1280px] mx-auto px-6 lg:px-10 pb-14 space-y-6">
+
+    <!-- 5 KEY FEATURES STRIP (White Card) -->
+    <section class="bg-white rounded-[22px] border border-[#E6E8EC] shadow-[0_10px_30px_rgba(17,19,22,0.03)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#ECEEF2]">
+      <div class="p-6 text-center flex flex-col items-center">
+        <div class="w-10 h-10 rounded-xl bg-[#F6F7F9] text-[#111316] flex items-center justify-center mb-3.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-[14px] text-[#111316]">Геометрия ±0.3 мм</h3>
+        <p class="text-[12px] text-[#6B7280] leading-snug mt-1.5 max-w-[190px]">Четырёхсторонняя калибровка каждого профиля на линии Weinig</p>
+      </div>
+
+      <div class="p-6 text-center flex flex-col items-center">
+        <div class="w-10 h-10 rounded-xl bg-[#F6F7F9] text-[#111316] flex items-center justify-center mb-3.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-[14px] text-[#111316]">Срок службы 35+ лет</h3>
+        <p class="text-[12px] text-[#6B7280] leading-snug mt-1.5 max-w-[190px]">Не подвержен гниению, грибку и сезонным деформациям</p>
+      </div>
+
+      <div class="p-6 text-center flex flex-col items-center">
+        <div class="w-10 h-10 rounded-xl bg-[#F6F7F9] text-[#111316] flex items-center justify-center mb-3.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-[14px] text-[#111316]">Класс стойкости 1</h3>
+        <p class="text-[12px] text-[#6B7280] leading-snug mt-1.5 max-w-[190px]">Высшая категория биостойкости по европейскому стандарту EN 350</p>
+      </div>
+
+      <div class="p-6 text-center flex flex-col items-center">
+        <div class="w-10 h-10 rounded-xl bg-[#F6F7F9] text-[#111316] flex items-center justify-center mb-3.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-[14px] text-[#111316]">Отгрузка за 24 ч</h3>
+        <p class="text-[12px] text-[#6B7280] leading-snug mt-1.5 max-w-[190px]">Погрузка еврофурой или манипулятором со складов в день оплаты</p>
+      </div>
+
+      <div class="p-6 text-center flex flex-col items-center">
+        <div class="w-10 h-10 rounded-xl bg-[#F6F7F9] text-[#111316] flex items-center justify-center mb-3.5">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-[14px] text-[#111316]">Полный пакет УПД</h3>
+        <p class="text-[12px] text-[#6B7280] leading-snug mt-1.5 max-w-[190px]">Работаем с НДС 20%, ЭДО Диадок и сертификатами происхождения</p>
+      </div>
+    </section>
+
+    <!-- PRECISION, VOLUME & LIVE STOCKS + DARK CONTRAST SPEC BLOCK -->
+    <section id="specs" class="bg-white rounded-[24px] border border-[#E6E8EC] p-6 sm:p-8 lg:p-10 shadow-[0_12px_36px_rgba(17,19,22,0.03)]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <!-- Left 5 Columns: 6 Key Metrics -->
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <h2 class="font-display font-bold text-3xl sm:text-[34px] leading-[1.1] tracking-[-0.025em] text-[#111316]">
+              Точность, объём<br>и живые остатки
+            </h2>
+            <p class="mt-4 text-[14px] leading-relaxed text-[#5E6470]">
+              Производим фасадную термодревесину промышленными партиями без пересорта по оттенку и геометрии. Складская матрица обновляется в реальном времени по трём логистическим хабам.
+            </p>
+
+            <!-- 6 Metrics Grid (Orange Top Row + Black Bottom Row) -->
+            <div class="mt-8 grid grid-cols-3 gap-x-4 gap-y-6 pt-6 border-t border-[#ECEEF2]">
+              <div>
+                <div class="font-display font-extrabold text-2xl sm:text-[26px] text-[#F2711C] tracking-tight">±0.3 <span class="text-sm font-bold">мм</span></div>
+                <div class="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#848B97] mt-1">Допуск профиля</div>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-2xl sm:text-[26px] text-[#F2711C] tracking-tight">215 <span class="text-sm font-bold">°C</span></div>
+                <div class="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#848B97] mt-1">Термокамера</div>
+              </div>
+              <div>
+                <div class="font-display font-extrabold text-2xl sm:text-[26px] text-[#F2711C] tracking-tight">8 650 <span class="text-sm font-bold">м²</span></div>
+                <div class="text-[10px] font-semibold uppercase tracking-[0.12em] text-[#848B97] mt-1">На 3 складах</div>
+              </div>
+              <div class="pt-4 border-t border-[#F0F2F5]">
+                <div class="text-[10px] font-medium text-[#848B97]">Влажность</div>
+                <div class="font-display font-extrabold text-lg sm:text-xl text-[#111316] mt-0.5">4–6%</div>
+              </div>
+              <div class="pt-4 border-t border-[#F0F2F5]">
+                <div class="text-[10px] font-medium text-[#848B97]">Плотность</div>
+                <div class="font-display font-extrabold text-lg sm:text-xl text-[#111316] mt-0.5">640 кг/м³</div>
+              </div>
+              <div class="pt-4 border-t border-[#F0F2F5]">
+                <div class="text-[10px] font-medium text-[#848B97]">Резерв партии</div>
+                <div class="font-display font-extrabold text-lg sm:text-xl text-[#111316] mt-0.5">48 часов</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-4">
+            <a href="#calculator" class="inline-flex items-center gap-2 text-[13px] font-semibold text-[#F2711C] hover:text-[#D95F10] transition-colors">
+              <span>Перейти к расчёту и прайсу</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 7 Columns: Deep Charcoal Contrast Spec Card -->
+        <div class="lg:col-span-7 bg-[#111316] text-white rounded-[20px] p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <!-- Interactive Spec Tabs -->
+          <div class="relative z-10 flex flex-wrap items-center justify-center gap-6 text-[11px] font-semibold uppercase tracking-[0.14em] border-b border-white/10 pb-4">
+            <button type="button" data-spec-tab="profile" class="spec-tab-btn text-[#F2711C] border-b-2 border-[#F2711C] pb-2 -mb-[17px] transition-colors cursor-pointer">
+              Сечение профиля
+            </button>
+            <button type="button" data-spec-tab="passport" class="spec-tab-btn text-white/50 hover:text-white pb-2 -mb-[17px] border-b-2 border-transparent transition-colors cursor-pointer">
+              Техпаспорт
+            </button>
+            <button type="button" data-spec-tab="logistics" class="spec-tab-btn text-white/50 hover:text-white pb-2 -mb-[17px] border-b-2 border-transparent transition-colors cursor-pointer">
+              Упаковка и логистика
+            </button>
+          </div>
+
+          <!-- Center Spec Visual + 4 Callouts -->
+          <div class="relative z-10 my-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <!-- Left 2 Callouts -->
+            <div class="md:col-span-3 space-y-6 order-2 md:order-1">
+              <div class="border-l-2 border-[#F2711C] pl-3">
+                <div id="spec-c1-title" class="font-display font-bold text-[12.5px] text-white">Сквозная карамелизация</div>
+                <p id="spec-c1-desc" class="text-[11px] text-white/60 leading-relaxed mt-1">Единый янтарно-шоколадный оттенок по всей глубине сечения 20 мм.</p>
+              </div>
+              <div class="border-l-2 border-white/25 pl-3">
+                <div id="spec-c2-title" class="font-display font-bold text-[12.5px] text-white">Стабильность в климате РФ</div>
+                <p id="spec-c2-desc" class="text-[11px] text-white/60 leading-relaxed mt-1">Выдерживает циклы от −45 °C до +60 °C без растрескивания и выкручивания.</p>
+              </div>
+            </div>
+
+            <!-- Center Dark Macro Photo (seamless blend into #111316) -->
+            <div class="md:col-span-6 order-1 md:order-2 flex items-center justify-center">
+              <div class="w-full aspect-[10/7] overflow-hidden bg-[#111316]">
+                <img
+                  src="./img/spec-dark.webp"
+                  alt="Крупный план сечения и текстуры термоясеня NORDWOOD"
+                  class="w-full h-full object-cover object-center"
+                >
+              </div>
+            </div>
+
+            <!-- Right 2 Callouts -->
+            <div class="md:col-span-3 space-y-6 order-3">
+              <div class="border-l-2 md:border-l-0 md:border-r-2 border-[#F2711C] pl-3 md:pl-0 md:pr-3 md:text-right">
+                <div id="spec-c3-title" class="font-display font-bold text-[12.5px] text-white">Скошенная фаска 45°</div>
+                <p id="spec-c3-desc" class="text-[11px] text-white/60 leading-relaxed mt-1">Защищает вентзазор от осадков и создаёт чистую архитектурную тень.</p>
+              </div>
+              <div class="border-l-2 md:border-l-0 md:border-r-2 border-white/25 pl-3 md:pl-0 md:pr-3 md:text-right">
+                <div id="spec-c4-title" class="font-display font-bold text-[12.5px] text-white">Сорт Экстра без сучков</div>
+                <p id="spec-c4-desc" class="text-[11px] text-white/60 leading-relaxed mt-1">Отборный массив ясеня, готовый к скрытому крепежу и финишному маслу.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Dark Status Strip -->
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10 text-[11px] text-white/55">
+            <span>Стандарт качества: ГОСТ 8242 · EN 350 · Термокласс Thermo-D</span>
+            <span class="text-[#F2711C] font-semibold">Контроль влажности каждой паллеты</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENTO SECTION: B2B CALCULATOR (LEFT) + 3 LIGHT APPLICATION CARDS (RIGHT) -->
+    <section id="calculator" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Left 6 Columns: Interactive B2B Calculator & INN Invoice Generator -->
+      <div class="lg:col-span-6 bg-white rounded-[24px] border border-[#E6E8EC] p-6 sm:p-8 shadow-[0_12px_36px_rgba(17,19,22,0.03)] flex flex-col justify-between">
         <div>
-          <span class="text-[10.5px] font-mono uppercase tracking-[0.16em] text-[#8E4F27]">Оптовый расчёт · Отгрузка в день оплаты</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1E2621] mt-0.5">Калькулятор партии и счёт по ИНН</h2>
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#F2711C]">
+                Расчёт партии · Оптовые колонки · Резерв
+              </div>
+              <h2 class="font-display font-bold text-2xl sm:text-[28px] leading-tight text-[#111316] mt-1">
+                B2B-калькулятор и счёт по ИНН
+              </h2>
+            </div>
+            <span id="nw-tier-pill" class="px-3 py-1.5 rounded-full bg-[#FFF4EC] text-[#D95F10] border border-[#F2711C]/25 text-[11px] font-bold whitespace-nowrap">
+              Опт 50+ м² (−8%)
+            </span>
+          </div>
+
+          <!-- Step 1: Profile Selection -->
+          <div class="mt-6">
+            <div class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B7280] mb-2.5">1. Выберите профиль термоясеня</div>
+            <div id="nw-profile-tabs" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <button type="button" data-sku="NW-ASH-PLANK-BEVEL" class="nw-sku-btn text-left p-3 rounded-2xl border-2 border-[#F2711C] bg-[#FFF8F3] transition-all cursor-pointer">
+                <div class="font-display font-bold text-[12.5px] text-[#111316]">Планкен скошенный</div>
+                <div class="text-[11px] text-[#6B7280] mt-0.5">20×140 мм · 4 450 ₽/м²</div>
+              </button>
+              <button type="button" data-sku="NW-ASH-PLANK-STRAIGHT" class="nw-sku-btn text-left p-3 rounded-2xl border border-[#E2E5EB] bg-[#F8F9FB] hover:border-[#C7CDD8] transition-all cursor-pointer">
+                <div class="font-display font-bold text-[12.5px] text-[#111316]">Планкен прямой</div>
+                <div class="text-[11px] text-[#6B7280] mt-0.5">20×140 мм · 4 200 ₽/м²</div>
+              </button>
+              <button type="button" data-sku="NW-ASH-DECK-26" class="nw-sku-btn text-left p-3 rounded-2xl border border-[#E2E5EB] bg-[#F8F9FB] hover:border-[#C7CDD8] transition-all cursor-pointer">
+                <div class="font-display font-bold text-[12.5px] text-[#111316]">Террасная доска</div>
+                <div class="text-[11px] text-[#6B7280] mt-0.5">26×140 мм · 5 150 ₽/м²</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Warehouse Selection with Live m² Stock -->
+          <div id="nw-wh-bar" class="mt-5">
+            <div class="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B7280] mb-2.5">
+              <span>2. Склад отгрузки и живые остатки</span>
+              <span class="text-emerald-600 font-semibold normal-case tracking-normal flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                В наличии сегодня
+              </span>
+            </div>
+            <div id="nw-wh-tabs" class="grid grid-cols-3 gap-2.5">
+              <button type="button" data-wh="MSK" class="nw-wh-btn text-left p-3 rounded-2xl border-2 border-[#111316] bg-[#111316] text-white transition-all cursor-pointer">
+                <div class="text-[11px] opacity-70">Москва</div>
+                <div id="stock-MSK" class="font-display font-extrabold text-[15px] mt-0.5">1 840 м²</div>
+              </button>
+              <button type="button" data-wh="SPB" class="nw-wh-btn text-left p-3 rounded-2xl border border-[#E2E5EB] bg-[#F8F9FB] text-[#111316] hover:border-[#C7CDD8] transition-all cursor-pointer">
+                <div class="text-[11px] text-[#6B7280]">Санкт-Петербург</div>
+                <div id="stock-SPB" class="font-display font-extrabold text-[15px] mt-0.5">920 м²</div>
+              </button>
+              <button type="button" data-wh="EKB" class="nw-wh-btn text-left p-3 rounded-2xl border border-[#E2E5EB] bg-[#F8F9FB] text-[#111316] hover:border-[#C7CDD8] transition-all cursor-pointer">
+                <div class="text-[11px] text-[#6B7280]">Екатеринбург</div>
+                <div id="stock-EKB" class="font-display font-extrabold text-[15px] mt-0.5">680 м²</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 3: Volume Slider (20 - 500 m²) & Wholesale Price Tiers -->
+          <div class="mt-6 bg-[#F6F7F9] rounded-2xl p-4 border border-[#EAEDF2]">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-[12px] font-medium text-[#5E6470]">Объём партии:</span>
+              <span id="nw-vol-display" class="font-display font-extrabold text-xl text-[#111316]">120 м²</span>
+            </div>
+
+            <input id="nw-vol-slider" type="range" min="20" max="500" step="5" value="120" class="nw-slider w-full">
+
+            <div class="mt-3 grid grid-cols-3 gap-2 text-center text-[11px]">
+              <div id="tier-card-retail" class="rounded-xl py-1.5 px-2 border border-transparent text-[#6B7280] bg-white">
+                <div class="font-semibold">Розница</div>
+                <div class="text-[10px] opacity-80">20–49 м²</div>
+              </div>
+              <div id="tier-card-opt50" class="rounded-xl py-1.5 px-2 border border-[#F2711C] bg-[#FFF4EC] text-[#D95F10]">
+                <div class="font-bold">Опт 50+ м²</div>
+                <div class="text-[10px]">Скидка −8%</div>
+              </div>
+              <div id="tier-card-bulk200" class="rounded-xl py-1.5 px-2 border border-transparent text-[#6B7280] bg-white">
+                <div class="font-semibold">Крупный опт</div>
+                <div class="text-[10px] opacity-80">200+ м² (−15%)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Numbers -->
+          <div class="mt-5 grid grid-cols-3 gap-3 p-4 rounded-2xl bg-[#111316] text-white">
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.1em] text-white/55">Цена за м²</div>
+              <div id="nw-unit-price" class="font-display font-extrabold text-lg sm:text-xl mt-0.5">4 094 ₽</div>
+              <div id="nw-packs-meta" class="text-[10px] text-white/50 mt-0.5">54 пачки · 1 656 кг</div>
+            </div>
+            <div>
+              <div class="text-[10px] uppercase tracking-[0.1em] text-white/55">В т.ч. НДС 20%</div>
+              <div id="nw-vat-amount" class="font-display font-bold text-lg sm:text-xl text-white/85 mt-0.5">81 880 ₽</div>
+              <div id="nw-savings-meta" class="text-[10px] text-emerald-400 mt-0.5">Экономия 42 720 ₽</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase tracking-[0.1em] text-[#F2711C]">Итого по счёту</div>
+              <div id="nw-total-amount" class="font-display font-extrabold text-lg sm:text-xl text-[#F2711C] mt-0.5">491 280 ₽</div>
+              <div class="text-[10px] text-white/55 mt-0.5">Резерв 48 ч</div>
+            </div>
+          </div>
         </div>
-        <span id="tier-badge" class="px-3 py-1 rounded-full bg-[#1E2621] text-[#F4F0E8] text-xs font-mono">Скидка: Опт 50+ (−8%)</span>
+
+        <!-- Step 4: INN Input + Generate Reserve/Invoice -->
+        <div class="mt-5 pt-4 border-t border-[#ECEEF2]">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="nw-inn-input"
+              type="text"
+              inputmode="numeric"
+              maxlength="12"
+              value="7708412950"
+              placeholder="ИНН организации (10 или 12 цифр)"
+              class="flex-1 rounded-full bg-[#F6F7F9] border border-[#DCE0E8] focus:border-[#F2711C] focus:bg-white outline-none px-4 py-3 text-[13px] font-medium text-[#111316] transition-colors"
+            >
+            <button
+              id="nw-submit-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#F2711C] hover:bg-[#D95F10] text-white text-[13px] font-semibold transition-colors cursor-pointer whitespace-nowrap shadow-[0_8px_20px_rgba(242,113,28,0.25)]"
+            >
+              <span>Выставить счёт и резерв</span>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <div id="nw-invoice-result" class="hidden mt-3.5 p-4 rounded-2xl bg-[#F2FBF6] border border-emerald-200 text-[#0F5132] text-[12.5px] leading-relaxed"></div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-        <div>
-          <label class="block font-mono uppercase text-[10px] text-[#5B645D] mb-1.5">Порода и профиль</label>
-          <select id="nw-sku" class="w-full bg-white border border-[#1E2621]/15 rounded-xl px-3.5 py-2.5 font-medium">
-            <option value="4200|1420|NW-ASH-20">Термоясень планкен 20×140 · 4 200 ₽/м²</option>
-            <option value="3650|980|NW-PIN-20">Термососна фасадная 20×120 · 3 650 ₽/м²</option>
-            <option value="4900|640|NW-CED-24">Канадский кедр сорт А · 4 900 ₽/м²</option>
-          </select>
-        </div>
-        <div>
-          <label class="block font-mono uppercase text-[10px] text-[#5B645D] mb-1.5">Склад отгрузки</label>
-          <select id="nw-wh" class="w-full bg-white border border-[#1E2621]/15 rounded-xl px-3.5 py-2.5 font-medium">
-            <option>Склад Москва-Север (в наличии)</option>
-            <option>Склад Санкт-Петербург (в наличии)</option>
-            <option>Склад Екатеринбург (в наличии)</option>
-          </select>
+      <!-- Right 6 Columns: 3 Light Product / Application Cards (Aurel Robotics Bento Grid) -->
+      <div id="applications" class="lg:col-span-6 flex flex-col gap-6">
+        <!-- Top Wide Light Card -->
+        <article class="bg-white rounded-[24px] border border-[#E6E8EC] overflow-hidden shadow-[0_12px_36px_rgba(17,19,22,0.03)] grid grid-cols-1 sm:grid-cols-12 items-center flex-1">
+          <div class="sm:col-span-6 p-6 sm:p-7 flex flex-col justify-between h-full">
+            <div>
+              <h3 class="font-display font-bold text-xl sm:text-[22px] leading-tight text-[#111316]">
+                Доведено до<br>идеала
+              </h3>
+              <p class="mt-3 text-[13px] leading-relaxed text-[#5E6470]">
+                Чистая заводская фрезеровка, идеальная геометрия фаски и равномерная бархатистая поверхность — доска полностью готова к монтажу из упаковки.
+              </p>
+            </div>
+            <button type="button" onclick="selectProfileFromCard('NW-ASH-PLANK-BEVEL')" class="mt-5 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#111316] hover:text-[#F2711C] transition-colors cursor-pointer">
+              <span>Выбрать скошенный планкен</span>
+              <svg class="w-3.5 h-3.5 text-[#F2711C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </button>
+          </div>
+          <div class="sm:col-span-6 h-56 sm:h-full bg-[#F5F6F8]">
+            <img
+              src="./img/prod-detail.webp"
+              alt="Макро-деталь фрезеровки и фаски планкена из термоясеня"
+              class="w-full h-full object-cover object-center"
+            >
+          </div>
+        </article>
+
+        <!-- Bottom 2 Square-ish Light Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 flex-1">
+          <article class="bg-white rounded-[24px] border border-[#E6E8EC] overflow-hidden shadow-[0_12px_36px_rgba(17,19,22,0.03)] flex flex-col justify-between">
+            <div class="p-6 pb-4">
+              <h3 class="font-display font-bold text-[18px] leading-snug text-[#111316]">
+                Коммерческие фасады
+              </h3>
+              <p class="mt-2 text-[12.5px] leading-relaxed text-[#5E6470]">
+                Бизнес-парки, клубные дома, отели и современные шале с гарантией на геометрию фасада.
+              </p>
+              <button type="button" onclick="selectProfileFromCard('NW-ASH-PLANK-STRAIGHT')" class="mt-3.5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#111316] hover:text-[#F2711C] transition-colors cursor-pointer">
+                <span>Рассчитать фасад</span>
+                <svg class="w-3.5 h-3.5 text-[#F2711C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </button>
+            </div>
+            <div class="h-40 bg-[#ECEEF2] overflow-hidden">
+              <img
+                src="./img/facade-object.webp"
+                alt="Современный фасад бизнес-парка и шале из термоясеня NORDWOOD"
+                class="w-full h-full object-cover object-center"
+              >
+            </div>
+          </article>
+
+          <article class="bg-white rounded-[24px] border border-[#E6E8EC] overflow-hidden shadow-[0_12px_36px_rgba(17,19,22,0.03)] flex flex-col justify-between">
+            <div class="p-6 pb-4">
+              <h3 class="font-display font-bold text-[18px] leading-snug text-[#111316]">
+                Террасы и спа-зоны
+              </h3>
+              <p class="mt-2 text-[12.5px] leading-relaxed text-[#5E6470]">
+                Доска 26 мм не боится воды, морозов и прямого солнца — не оставляет заноз и не ведёт.
+              </p>
+              <button type="button" onclick="selectProfileFromCard('NW-ASH-DECK-26')" class="mt-3.5 inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#111316] hover:text-[#F2711C] transition-colors cursor-pointer">
+                <span>Подобрать террасу</span>
+                <svg class="w-3.5 h-3.5 text-[#F2711C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </button>
+            </div>
+            <div class="h-40 bg-[#111316] overflow-hidden relative">
+              <img
+                src="./img/spec-dark.webp"
+                alt="Текстура термоясеня для террас и влажных зон"
+                class="w-full h-full object-cover object-center opacity-95"
+              >
+              <div class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm text-[10px] font-semibold text-white tracking-wider uppercase">
+                Thermo-D · 26×140 мм
+              </div>
+            </div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div>
-        <div class="flex justify-between text-xs font-mono mb-1.5">
-          <span class="text-[#5B645D]">Объём партии: <strong id="nw-vol-label" class="text-[#1E2621]">120 м²</strong></span>
-          <span class="text-[#8E4F27]">От 50 м² (−8%) · От 200 м² (−15%)</span>
+    <!-- FINAL DARK CTA BANNER -->
+    <section id="cta" class="bg-[#111316] text-white rounded-[24px] px-7 py-9 sm:px-10 sm:py-10 shadow-[0_18px_48px_rgba(17,19,22,0.14)]">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5">
+          <div class="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-white/50">
+            Прямые заводские поставки
+          </div>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl leading-tight mt-2">
+            Готовы к отгрузке со склада?
+          </h2>
+          <div class="mt-5">
+            <a href="#calculator" class="inline-flex items-center gap-2.5 pl-5 pr-1.5 py-1.5 rounded-full bg-[#22262D] hover:bg-[#2C313A] border border-white/10 text-white text-xs font-semibold transition-colors">
+              <span>Запросить счёт с НДС</span>
+              <span class="w-7 h-7 rounded-full bg-[#F2711C] flex items-center justify-center text-white">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </span>
+            </a>
+          </div>
         </div>
-        <input id="nw-vol" type="range" min="15" max="400" step="5" value="120" class="w-full accent-[#8E4F27]">
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#F2711C] shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="font-display font-bold text-[13px] text-white">Сопровождение</div>
+              <p class="text-[11.5px] text-white/55 leading-relaxed mt-1">Персональный менеджер от образцов до выгрузки на стройке</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#F2711C] shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div>
+              <div class="font-display font-bold text-[13px] text-white">Отборные партии</div>
+              <p class="text-[11.5px] text-white/55 leading-relaxed mt-1">Единый тон и контроль влажности перед каждой отгрузкой</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#F2711C] shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-4 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8 8 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </div>
+            <div>
+              <div class="font-display font-bold text-[13px] text-white">Доставка по РФ</div>
+              <p class="text-[11.5px] text-white/55 leading-relaxed mt-1">Москва, Санкт-Петербург, Екатеринбург и регионы за 24–72 ч</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CLEAN INDUSTRIAL FOOTER -->
+  <footer class="border-t border-[#E2E5EB] bg-[#F2F3F5]">
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-10 py-7 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-col leading-none">
+        <span class="font-display font-extrabold text-base tracking-[0.14em] text-[#111316]">NORDWOOD</span>
+        <span class="text-[8.5px] font-semibold tracking-[0.32em] text-[#7D8490] mt-1">THERMO TIMBER</span>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-white rounded-xl p-4 border border-[#1E2621]/12 font-mono">
-        <div>
-          <div class="text-[10px] text-[#5B645D]">ЦЕНА ЗА м²</div>
-          <div id="nw-unit" class="text-lg font-bold text-[#1E2621] mt-0.5">3 864 ₽</div>
-        </div>
-        <div>
-          <div class="text-[10px] text-[#5B645D]">НДС 20% ВКЛЮЧЁН</div>
-          <div id="nw-nds" class="text-lg font-bold text-[#5B645D] mt-0.5">77 280 ₽</div>
-        </div>
-        <div>
-          <div class="text-[10px] text-[#8E4F27]">ИТОГО ПО СЧЁТУ</div>
-          <div id="nw-total" class="text-lg font-extrabold text-[#8E4F27] mt-0.5">463 680 ₽</div>
-        </div>
+      <div class="flex flex-wrap items-center gap-6 text-[12px] text-[#6B7280]">
+        <a href="#specs" class="hover:text-[#111316] transition-colors">Профили</a>
+        <a href="#calculator" class="hover:text-[#111316] transition-colors">Калькулятор</a>
+        <a href="#applications" class="hover:text-[#111316] transition-colors">Применение</a>
+        <a href="/portfolio/" class="text-[#111316] font-semibold hover:text-[#F2711C] transition-colors">← В портфолио</a>
       </div>
 
-      <div class="flex flex-col sm:flex-row gap-3">
-        <input id="nw-inn" type="text" value="7708412950" placeholder="ИНН организации (10 или 12 цифр)" class="flex-1 bg-white border border-[#1E2621]/15 rounded-xl px-4 py-3 text-xs font-mono">
-        <button id="nw-invoice-btn" type="button" class="px-6 py-3 rounded-xl bg-[#1E2621] hover:bg-[#8E4F27] text-[#F4F0E8] text-xs font-semibold tracking-wide cursor-pointer transition-colors">
-          Зарезервировать и выставить счёт →
-        </button>
+      <div class="flex items-center gap-3 text-[12px] text-[#848B97]">
+        <span>© 2026 NORDWOOD. Все права защищены.</span>
+        <span class="w-3.5 h-3.5 rounded-full bg-[#F2711C] inline-block"></span>
       </div>
-      <div id="nw-res" class="hidden p-4 rounded-xl bg-emerald-950 text-emerald-200 text-xs"></div>
-    </div>
-
-    <div class="lg:col-span-4 bg-[#1E2621] text-[#EAE4DA] rounded-2xl p-7 flex flex-col gap-5">
-      <div class="text-xs font-mono uppercase tracking-wider text-[#E6C39C]">Условия поставок</div>
-      <div class="space-y-4 text-xs leading-relaxed text-white/80">
-        <div><strong class="text-white block">Влажность 4–6%</strong>Камерная термообработка при 210 °C — доска не ведёт и не трескается.</div>
-        <div><strong class="text-white block">Работа с НДС 20%</strong>Автоматический резерв на складе на 48 часов сразу после выставления счёта.</div>
-        <div><strong class="text-white block">Доставка по всей РФ</strong>Отгрузка фурой или манипулятором со складов в Москве, СПб и Екатеринбурге.</div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="border-t border-[#1E2621]/12 py-8">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap justify-between gap-4 text-xs text-[#5B645D]">
-      <span>© 2026 NORDWOOD · Производство и оптовые поставки термодревесины</span>
-      <a href="/portfolio/" class="text-[#1E2621] underline underline-offset-4">← В портфолио</a>
     </div>
   </footer>
 
   <script>
-    function recalc() {
-      const [baseStr] = document.getElementById("nw-sku").value.split("|");
-      const base = Number(baseStr);
-      const vol = Number(document.getElementById("nw-vol").value);
-      let mult = 1, label = "Базовая (до 50 м²)";
-      if (vol >= 200) { mult = 0.85; label = "Крупный опт 200+ (−15%)"; }
-      else if (vol >= 50) { mult = 0.92; label = "Опт 50+ (−8%)"; }
-      const unit = Math.round(base * mult);
-      const total = unit * vol;
-      const nds = Math.round(total * 20 / 120);
-      document.getElementById("nw-vol-label").textContent = `${vol} м²`;
-      document.getElementById("tier-badge").textContent = `Скидка: ${label}`;
-      document.getElementById("nw-unit").textContent = `${unit.toLocaleString("ru-RU")} ₽`;
-      document.getElementById("nw-nds").textContent = `${nds.toLocaleString("ru-RU")} ₽`;
-      document.getElementById("nw-total").textContent = `${total.toLocaleString("ru-RU")} ₽`;
-    }
-    document.getElementById("nw-sku").onchange = recalc;
-    document.getElementById("nw-vol").oninput = recalc;
-    document.getElementById("nw-invoice-btn").onclick = () => {
-      const inn = document.getElementById("nw-inn").value.replace(/\D/g, "");
-      const out = document.getElementById("nw-res");
-      if (inn.length !== 10 && inn.length !== 12) {
-        out.textContent = "Введите корректный ИНН организации (10 или 12 цифр).";
-        out.classList.remove("hidden");
-        return;
+    (function () {
+      const PROFILES = {
+        "NW-ASH-PLANK-BEVEL": {
+          name: "Планкен скошенный 20×140 мм (Термоясень Экстра)",
+          basePrice: 4450,
+          packSqm: 2.24,
+          weightPerSqm: 13.8,
+          stocks: { MSK: 1840, SPB: 920, EKB: 680 }
+        },
+        "NW-ASH-PLANK-STRAIGHT": {
+          name: "Планкен прямой 20×140 мм (Термоясень Экстра)",
+          basePrice: 4200,
+          packSqm: 2.24,
+          weightPerSqm: 13.6,
+          stocks: { MSK: 1620, SPB: 790, EKB: 540 }
+        },
+        "NW-ASH-DECK-26": {
+          name: "Террасная доска 26×140 мм (Термоясень паз-гребень)",
+          basePrice: 5150,
+          packSqm: 1.68,
+          weightPerSqm: 17.4,
+          stocks: { MSK: 1360, SPB: 480, EKB: 420 }
+        }
+      };
+
+      const WAREHOUSES = {
+        MSK: "Склад Москва-Север",
+        SPB: "Склад Санкт-Петербург",
+        EKB: "Склад Екатеринбург"
+      };
+
+      const SPEC_TABS = {
+        profile: [
+          ["Сквозная карамелизация", "Единый янтарно-шоколадный оттенок по всей глубине сечения 20 мм."],
+          ["Стабильность в климате РФ", "Выдерживает циклы от −45 °C до +60 °C без растрескивания и выкручивания."],
+          ["Скошенная фаска 45°", "Защищает вентзазор от осадков и создаёт чистую архитектурную тень."],
+          ["Сорт Экстра без сучков", "Отборный массив ясеня, готовый к скрытому крепежу и финишному маслу."]
+        ],
+        passport: [
+          ["Температура обработки", "Камерный цикл 215 °C в среде перегретого пара без химических добавок."],
+          ["Равновесная влажность", "Строго 4–6% на выходе из камеры — усушка и разбухание сведены к нулю."],
+          ["Плотность и вес", "640 кг/м³ (13,8 кг/м² для 20 мм) — низкая нагрузка на фасадную подсистему."],
+          ["Класс биостойкости", "Класс 1 (EN 350) — не гниёт, не поражается грибком и насекомыми."]
+        ],
+        logistics: [
+          ["Заводская термоупаковка", "Пачки по 2,24 м² в УФ-плёнке с защитой торцов от влаги при перевозке."],
+          ["Паллетирование под фуру", "Формирование транспортных пакетов с маркировкой партии и оттенка."],
+          ["Резерв на 48 часов", "Автоматическая блокировка выбранного объёма на складе после счёта."],
+          ["Документы и ЭДО", "Счёт с НДС 20%, УПД, товарно-транспортная накладная и паспорт качества."]
+        ]
+      };
+
+      let state = {
+        sku: "NW-ASH-PLANK-BEVEL",
+        wh: "MSK",
+        vol: 120
+      };
+
+      const fmt = (n) => Math.round(n).toLocaleString("ru-RU");
+
+      function updateSpecTab(key) {
+        const items = SPEC_TABS[key];
+        if (!items) return;
+        document.getElementById("spec-c1-title").textContent = items[0][0];
+        document.getElementById("spec-c1-desc").textContent = items[0][1];
+        document.getElementById("spec-c2-title").textContent = items[1][0];
+        document.getElementById("spec-c2-desc").textContent = items[1][1];
+        document.getElementById("spec-c3-title").textContent = items[2][0];
+        document.getElementById("spec-c3-desc").textContent = items[2][1];
+        document.getElementById("spec-c4-title").textContent = items[3][0];
+        document.getElementById("spec-c4-desc").textContent = items[3][1];
+
+        document.querySelectorAll(".spec-tab-btn").forEach((btn) => {
+          const active = btn.dataset.specTab === key;
+          btn.classList.toggle("text-[#F2711C]", active);
+          btn.classList.toggle("border-[#F2711C]", active);
+          btn.classList.toggle("text-white/50", !active);
+          btn.classList.toggle("border-transparent", !active);
+        });
       }
-      const num = "NW-" + Math.floor(4100 + Math.random() * 800);
-      out.textContent = `✓ Счёт №${num} для ИНН ${inn} сформирован. Партия зарезервирована на выбранном складе на 48 часов.`;
-      out.classList.remove("hidden");
-    };
-    recalc();
+
+      function renderCalc() {
+        const prof = PROFILES[state.sku];
+        const vol = state.vol;
+
+        // Update warehouse stock numbers for current profile
+        ["MSK", "SPB", "EKB"].forEach((code) => {
+          document.getElementById("stock-" + code).textContent = fmt(prof.stocks[code]) + " м²";
+        });
+
+        let mult = 1;
+        let tierKey = "retail";
+        let tierLabel = "Розница (20–49 м²)";
+        if (vol >= 200) {
+          mult = 0.85;
+          tierKey = "bulk200";
+          tierLabel = "Крупный опт 200+ м² (−15%)";
+        } else if (vol >= 50) {
+          mult = 0.92;
+          tierKey = "opt50";
+          tierLabel = "Опт 50+ м² (−8%)";
+        }
+
+        const unit = Math.round(prof.basePrice * mult);
+        const total = unit * vol;
+        const vat = Math.round((total * 20) / 120);
+        const savings = prof.basePrice * vol - total;
+        const packs = Math.max(1, Math.ceil(vol / prof.packSqm));
+        const weight = Math.round(vol * prof.weightPerSqm);
+
+        document.getElementById("nw-vol-display").textContent = fmt(vol) + " м²";
+        document.getElementById("nw-tier-pill").textContent = tierLabel;
+        document.getElementById("nw-unit-price").textContent = fmt(unit) + " ₽";
+        document.getElementById("nw-vat-amount").textContent = fmt(vat) + " ₽";
+        document.getElementById("nw-total-amount").textContent = fmt(total) + " ₽";
+        document.getElementById("nw-packs-meta").textContent = packs + " пачек · " + fmt(weight) + " кг";
+        document.getElementById("nw-savings-meta").textContent =
+          savings > 0 ? "Экономия " + fmt(savings) + " ₽" : "Базовая колонка";
+
+        // Highlight active tier badge
+        [
+          ["retail", "tier-card-retail"],
+          ["opt50", "tier-card-opt50"],
+          ["bulk200", "tier-card-bulk200"]
+        ].forEach(([k, id]) => {
+          const el = document.getElementById(id);
+          const active = k === tierKey;
+          el.className = active
+            ? "rounded-xl py-1.5 px-2 border border-[#F2711C] bg-[#FFF4EC] text-[#D95F10] font-bold transition-colors"
+            : "rounded-xl py-1.5 px-2 border border-transparent text-[#6B7280] bg-white transition-colors";
+        });
+
+        // Highlight profile buttons
+        document.querySelectorAll(".nw-sku-btn").forEach((btn) => {
+          const active = btn.dataset.sku === state.sku;
+          btn.className = active
+            ? "nw-sku-btn text-left p-3 rounded-2xl border-2 border-[#F2711C] bg-[#FFF8F3] transition-all cursor-pointer"
+            : "nw-sku-btn text-left p-3 rounded-2xl border border-[#E2E5EB] bg-[#F8F9FB] hover:border-[#C7CDD8] transition-all cursor-pointer";
+        });
+
+        // Highlight warehouse buttons
+        document.querySelectorAll(".nw-wh-btn").forEach((btn) => {
+          const active = btn.dataset.wh === state.wh;
+          btn.className = active
+            ? "nw-wh-btn text-left p-3 rounded-2xl border-2 border-[#111316] bg-[#111316] text-white transition-all cursor-pointer"
+            : "nw-wh-btn text-left p-3 rounded-2xl border border-[#E2E5EB] bg-[#F8F9FB] text-[#111316] hover:border-[#C7CDD8] transition-all cursor-pointer";
+          const cityLabel = btn.querySelector("div:first-child");
+          if (cityLabel) {
+            cityLabel.className = active ? "text-[11px] text-white/65" : "text-[11px] text-[#6B7280]";
+          }
+        });
+      }
+
+      document.querySelectorAll(".spec-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => updateSpecTab(btn.dataset.specTab));
+      });
+
+      document.querySelectorAll(".nw-sku-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.sku = btn.dataset.sku;
+          renderCalc();
+        });
+      });
+
+      document.querySelectorAll(".nw-wh-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.wh = btn.dataset.wh;
+          renderCalc();
+        });
+      });
+
+      document.getElementById("nw-vol-slider").addEventListener("input", (e) => {
+        state.vol = Number(e.target.value);
+        renderCalc();
+      });
+
+      document.getElementById("nw-submit-btn").addEventListener("click", () => {
+        const innRaw = document.getElementById("nw-inn-input").value || "";
+        const inn = innRaw.replace(/\D/g, "");
+        const box = document.getElementById("nw-invoice-result");
+        if (inn.length !== 10 && inn.length !== 12) {
+          box.className = "mt-3.5 p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-[12.5px] leading-relaxed";
+          box.textContent = "Укажите корректный ИНН юридического лица (10 цифр) или ИП (12 цифр) для формирования счёта.";
+          return;
+        }
+        const prof = PROFILES[state.sku];
+        const totalTxt = document.getElementById("nw-total-amount").textContent;
+        const vatTxt = document.getElementById("nw-vat-amount").textContent;
+        const invNum = "NW-" + Math.floor(4200 + Math.random() * 5700);
+        box.className = "mt-3.5 p-4 rounded-2xl bg-[#F2FBF6] border border-emerald-200 text-[#0F5132] text-[12.5px] leading-relaxed";
+        box.innerHTML =
+          "<strong>Счёт №" + invNum + " для ИНН " + inn + " сформирован.</strong><br>" +
+          prof.name + " · " + state.vol + " м² · " + WAREHOUSES[state.wh] + ". " +
+          "Сумма " + totalTxt + " (в т.ч. НДС 20% — " + vatTxt + "). Партия зарезервирована на 48 часов.";
+      });
+
+      window.selectProfileFromCard = function (sku) {
+        state.sku = sku;
+        renderCalc();
+        document.getElementById("calculator").scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+
+      updateSpecTab("profile");
+      renderCalc();
+    })();
   </script>
 </body>
 </html>
