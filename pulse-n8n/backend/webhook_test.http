@@ -1,0 +1,68 @@
+### PULSE EVENTS — Тестовые HTTP-запросы для n8n Webhook
+### Совместимо с VS Code REST Client, JetBrains HTTP Client и curl
+
+@baseUrl = https://n8n.pulse-events.example/webhook
+@localUrl = http://localhost:5678/webhook-test
+
+### 1. Регистрация VIP-участника на Бизнес-форум
+POST {{localUrl}}/pulse-events/register
+Content-Type: application/json
+
+{
+  "name": "Александра Волкова",
+  "phone": "+7 (925) 740-18-90",
+  "format": "Бизнес-форум",
+  "tier": "VIP · 35 000 ₽",
+  "comment": "Прошу подготовить пропуск в VIP-лаунж и парковку",
+  "utm_source": "telegram_ads"
+}
+
+### 2. Регистрация гостя на Гала-ужин
+POST {{localUrl}}/pulse-events/register
+Content-Type: application/json
+
+{
+  "name": "Дмитрий Крылов",
+  "phone": "8 916 302 44 11",
+  "format": "Гала-ужин",
+  "tier": "Business · 18 000 ₽",
+  "comment": "Столик у главной сцены, 2 гостя",
+  "utm_source": "website_hero"
+}
+
+### 3. Регистрация корпоративного клиента
+POST {{localUrl}}/pulse-events/register
+Content-Type: application/json
+
+{
+  "name": "Елена Морозова",
+  "phone": "+7 903 555 21 09",
+  "format": "Корпоратив",
+  "tier": "Standard · 9 500 ₽",
+  "comment": "Летний выездной корпоратив на 350 человек",
+  "utm_source": "referral"
+}
+
+### 4. Негативный тест: некорректный номер телефона (ожидается ошибка валидации)
+POST {{localUrl}}/pulse-events/register
+Content-Type: application/json
+
+{
+  "name": "Тест",
+  "phone": "12345",
+  "format": "Бизнес-форум",
+  "tier": "Online · 4 500 ₽"
+}
+
+### 5. Продакшен-эндпоинт (проверка с Telegram chat_id)
+POST {{baseUrl}}/pulse-events/register
+Content-Type: application/json
+
+{
+  "name": "Максим Соколов",
+  "phone": "+7 (912) 440-19-20",
+  "format": "Бизнес-форум",
+  "tier": "VIP · 35 000 ₽",
+  "telegram_chat_id": "194827361",
+  "utm_source": "partner_link"
+}
