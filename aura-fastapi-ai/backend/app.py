@@ -1,95 +1,96 @@
 """
-AURA AUTO — FastAPI + AI-агент подбора премиум-авто под ключ (Pydantic v2 + точный калькулятор таможни и утильсбора РФ)
+AURA — FastAPI-сервис импорта автомобилей из Китая под ключ.
+Включает каталог моделей, калькулятор таможни ЕАЭС/РФ, AI-консьерж подбора и приём заявок.
 """
 
 from __future__ import annotations
 
-from datetime import datetime
+import secrets
 from decimal import Decimal
-from typing import Literal
 
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="Aura Auto AI Concierge API", version="2.4.0")
+from ai_concierge import run_ai_concierge
+from customs_engine import CHINA_CATALOG, calculate_china_import
+from schemas import (
+    AIConciergeQuery,
+    AIConciergeResponse,
+    CatalogCar,
+    CustomsBreakdown,
+    CustomsCalcRequest,
+    DeliveryCity,
+    LeadCreatedResponse,
+    LeadCreateRequest,
+    PowertrainType,
+)
 
-EUR_TO_RUB = Decimal("102.50")
+app = FastAPI(
+    title="AURA China Auto Import API",
+    description="FastAPI + Pydantic v2 бэкенд каталога, калькулятора таможни РФ и AI-подбора автомобилей из Китая.",
+    version="3.0.0",
+)
 
-
-class CustomsCalcRequest(BaseModel):
-    brand_model: str = Field(..., min_length=2, max_length=120)
-    price_eur: Decimal = Field(..., gt=5000, le=500000)
-    engine_cc: int = Field(..., ge=900, le=6800)
-    year: int = Field(..., ge=2018, le=2026)
-    origin: Literal["DE", "KR", "AE", "CN"] = "DE"
-    buyer_type: Literal["personal", "commercial"] = "personal"
-
-
-class CustomsBreakdown(BaseModel):
-    car_price_rub: int
-    customs_duty_rub: int
-    utilization_fee_rub: int
-    logistics_and_broker_rub: int
-    total_turnkey_rub: int
-    delivery_days: str
-    ai_verdict: str
-
-
-def calculate_rf_customs(req: CustomsCalcRequest) -> CustomsBreakdown:
-    """Расчёт пошлины ЕТТ ЕАЭС (3–5 лет по объёму ДВС, до 3 лет по стоимости) + утильсбор + логистика."""
-    age = datetime.now().year - req.year
-    car_rub = req.price_eur * EUR_TO_RUB
-
-    if age < 3:
-        # Новые авто до 3 лет: 48% от стоимости (упрощённо, минимум 5.5–20 EUR/см³)
-        duty_eur = max(req.price_eur * Decimal("0.48"), Decimal(req.engine_cc) * Decimal("7.5"))
-    elif age <= 5:
-        # Проходные авто 3–5 лет: ставка строго по объёму двигателя (EUR/см³)
-        if req.engine_cc <= 1800:
-            rate = Decimal("2.5")
-        elif req.engine_cc <= 2300:
-            rate = Decimal("2.7")
-        elif req.engine_cc <= 3000:
-            rate = Decimal("3.0")
-        else:
-            rate = Decimal("3.6")
-        duty_eur = Decimal(req.engine_cc) * rate
-    else:
-        duty_eur = Decimal(req.engine_cc) * Decimal("5.7")
-
-    duty_rub = int((duty_eur * EUR_TO_RUB).quantize(Decimal("1")))
-
-    # Утильсбор (льготный для физлица до 3.0л / коммерческий для >3.0л или юрлиц)
-    if req.buyer_type == "personal" and req.engine_cc <= 3000:
-        util_rub = 5200 if age >= 3 else 3400
-    else:
-        util_rub = 1_279_000 if req.engine_cc <= 3000 else 1_650_000
-
-    logistics_map = {"DE": 420_000, "KR": 310_000, "AE": 380_000, "CN": 290_000}
-    days_map = {"DE": "24–32 дня", "KR": "28–35 дней", "AE": "21–28 дней", "CN": "18–25 дней"}
-    logistics_rub = logistics_map[req.origin]
-
-    total = int(car_rub) + duty_rub + util_rub + logistics_rub
-    verdict = (
-        f"{req.brand_model} ({req.year}, {req.engine_cc} см³): оптимальный проходной сценарий 3–5 лет с льготным утильсбором."
-        if (3 <= age <= 5 and req.engine_cc <= 3000 and req.buyer_type == "personal")
-        else f"{req.brand_model} ({req.year}, {req.engine_cc} см³): расчёт выполнен с учётом полной ставки таможни и утильсбора РФ."
-    )
-
-    return CustomsBreakdown(
-        car_price_rub=int(car_rub),
-        customs_duty_rub=duty_rub,
-        utilization_fee_rub=util_rub,
-        logistics_and_broker_rub=logistics_rub,
-        total_turnkey_rub=total,
-        delivery_days=days_map[req.origin],
-        ai_verdict=verdict,
-    )
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://danil-butorov.ru", "http://127.0.0.1:8000"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 
 
-@app.post("/api/v1/ai-concierge/estimate", response_model=CustomsBreakdown)
+@app.get("/api/v1/health")
+async def healthcheck() -> dict[str, str]:
+    return {"status": "ok", "service": "aura-china-import"}
+
+
+@app.get("/api/v1/catalog", response_model=list[CatalogCar])
+async def list_catalog(
+    powertrain: PowertrainType | None = Query(default=None),
+    max_price_rub: int | None = Query(default=None, ge=1_000_000),
+    city: DeliveryCity = Query(default=DeliveryCity.MOSCOW),
+) -> list[CatalogCar]:
+    items = list(CHINA_CATALOG)
+    if powertrain:
+        items = [c for c in items if c.powertrain == powertrain]
+    if max_price_rub:
+        filtered: list[CatalogCar] = []
+        for car in items:
+            est = calculate_china_import(
+                CustomsCalcRequest(
+                    brand_model=f"{car.brand} {car.model}",
+                    price_cny=Decimal(car.price_cny),
+                    engine_cc=car.engine_cc,
+                    year=car.year,
+                    powertrain=car.powertrain,
+                    delivery_city=city,
+                    rf_dealer_price_rub=car.rf_dealer_price_rub,
+                )
+            )
+            if est.total_turnkey_rub <= max_price_rub:
+                filtered.append(car)
+        items = filtered
+    return items
+
+
+@app.post("/api/v1/estimate", response_model=CustomsBreakdown)
 async def estimate_turnkey_import(req: CustomsCalcRequest) -> CustomsBreakdown:
     try:
-        return calculate_rf_customs(req)
+        return calculate_china_import(req)
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.post("/api/v1/ai-concierge/match", response_model=AIConciergeResponse)
+async def match_car_with_ai(query: AIConciergeQuery) -> AIConciergeResponse:
+    return await run_ai_concierge(query)
+
+
+@app.post("/api/v1/leads", response_model=LeadCreatedResponse, status_code=201)
+async def create_import_lead(req: LeadCreateRequest) -> LeadCreatedResponse:
+    lead_id = f"AURA-{secrets.token_hex(3).upper()}"
+    # В продакшене: сохранение в PostgreSQL + отправка уведомления менеджеру в Telegram / CRM
+    return LeadCreatedResponse(
+        lead_id=lead_id,
+        message=f"Заявка {lead_id} принята. Менеджер свяжется по {req.phone} и подготовит расчёт на {req.car_interest}.",
+    )
