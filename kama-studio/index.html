@@ -1,194 +1,983 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KAMA STUDIO — Архитектурное бюро и проектирование частных домов</title>
+  <title>KAMA STUDIO — Архитектурное бюро частных резиденций</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Jost', 'system-ui', 'sans-serif'],
+            sans: ['Manrope', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            bronze: '#8B6240',
+            ink: '#171513',
+            stoneSoft: '#F6F4F0',
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root { --paper: #F2EDE4; --ink: #191816; --muted: #6C665E; --bronze: #8A5D3B; --line: rgba(25,24,22,0.12); }
-    body { font-family: 'Inter', system-ui, sans-serif; background: var(--paper); color: var(--ink); }
-    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .font-mono { font-family: 'JetBrains Mono', monospace; }
-    .hairline { border-color: var(--line); }
+    body {
+      font-family: 'Manrope', system-ui, sans-serif;
+      background-color: #FFFFFF;
+      color: #171513;
+    }
+    .font-display {
+      font-family: 'Jost', system-ui, sans-serif;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 4px;
+      border-radius: 9999px;
+      background: #E2DDD6;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      margin-top: -8px;
+      border-radius: 9999px;
+      background: #171513;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-[#8A5D3B] selection:text-white">
-  <!-- FULL-BLEED PINTEREST EDITORIAL HERO -->
-  <section class="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#181614] text-[#F5F1EA]">
-    <img src="./img/hero.webp" alt="KAMA STUDIO — частная резиденция из бетона и травертина" class="absolute inset-0 w-full h-full object-cover object-center">
-    <div class="absolute inset-0 bg-gradient-to-b from-[#161412]/55 via-[#161412]/15 to-[#161412]/80"></div>
+<body class="bg-white text-ink antialiased selection:bg-bronze selection:text-white">
 
-    <!-- Weightless Transparent Header -->
-    <header class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-6 pb-4 flex items-center justify-between text-white/90">
-      <div class="flex items-center gap-4">
-        <span class="text-sm font-semibold tracking-[0.26em] uppercase text-white">KAMA</span>
-        <span class="hidden sm:inline text-[11px] text-white/55">Архитектурное бюро</span>
-      </div>
-      <nav class="hidden md:flex items-center gap-9 text-xs tracking-wide text-white/80">
-        <a href="#projects" class="hover:text-white transition-colors">Проекты</a>
-        <a href="#studio-process" class="hover:text-white transition-colors">О бюро</a>
-        <a href="#brief" class="hover:text-white transition-colors">Контакты</a>
-      </nav>
-      <div class="flex items-center gap-3">
-        <a href="/portfolio/" class="text-[11px] text-white/60 hover:text-white transition-colors">← Портфолио</a>
-        <a href="#projects" class="px-5 py-2 rounded-full bg-white/15 hover:bg-white hover:text-[#161412] backdrop-blur-md border border-white/25 text-xs font-medium transition-all">
-          Обсудить проект
-        </a>
-      </div>
-    </header>
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="bg-white p-2.5 sm:p-4">
+    <div class="relative w-full max-w-[1440px] mx-auto rounded-[24px] sm:rounded-[30px] lg:rounded-[34px] overflow-hidden min-h-[680px] h-[calc(100svh-32px)] max-h-[820px] flex flex-col justify-between bg-[#1D1916] shadow-[0_24px_60px_-24px_rgba(23,21,19,0.28)]">
+      <!-- Background Hero Villa Photo -->
+      <img
+        src="./img/hero.webp"
+        alt="Скульптурная резиденция KAMA STUDIO из архитектурного бетона и травертина на закате"
+        class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+      >
+      <!-- Subtle Cinematic Readability Scrims -->
+      <div class="absolute inset-0 bg-gradient-to-b from-[#171411]/45 via-transparent to-[#151210]/85 pointer-events-none"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#171411]/35 via-transparent to-[#171411]/20 pointer-events-none"></div>
 
-    <!-- Monumental Subtle Brand Wordmark -->
-    <div class="relative z-10 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pt-4 select-none pointer-events-none">
-      <div class="font-serif text-[13vw] lg:text-[138px] leading-[0.82] tracking-[-0.02em] text-white/20 uppercase">
-        KAMA STUDIO
+      <!-- Top Transparent Navigation -->
+      <header class="relative z-20 w-full px-5 sm:px-8 lg:px-11 pt-5 sm:pt-7 flex items-center justify-between gap-4 text-white">
+        <div class="flex items-center gap-4 sm:gap-5">
+          <a href="#top" class="flex items-center gap-2.5 group">
+            <span class="w-8 h-8 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M4 20V11a8 8 0 0 1 16 0v9" stroke-linecap="round"/>
+                <path d="M2 20h20" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="font-display text-sm sm:text-[15px] font-medium tracking-[0.22em] uppercase text-white">KAMA STUDIO</span>
+          </a>
+          <a href="/portfolio/" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white hover:text-ink backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-medium text-white/90 transition-all">
+            <span>← Портфолио</span>
+          </a>
+        </div>
+
+        <nav class="hidden lg:flex items-center gap-8 text-[13px] font-normal text-white/85">
+          <a href="#about" class="hover:text-white transition-colors">О бюро</a>
+          <a href="#interiors" class="hover:text-white transition-colors">Интерьеры</a>
+          <a href="#panorama" class="hover:text-white transition-colors">Видео-тур</a>
+          <a href="#catalog" class="hover:text-white transition-colors">Резиденции</a>
+          <a href="#calculator" class="hover:text-white transition-colors">Расчёт</a>
+          <a href="#contact" class="hover:text-white transition-colors">Контакты</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="tel:+74958142938" class="hidden sm:inline-block text-xs lg:text-[13px] tracking-wide text-white/90 hover:text-white transition-colors">
+            +7 (495) 814-29-38
+          </a>
+          <button id="mobile-menu-btn" type="button" aria-label="Открыть меню" class="lg:hidden w-9 h-9 rounded-full bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-white">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden relative z-30 mx-5 mt-2 p-4 rounded-2xl bg-[#171513]/95 backdrop-blur-xl border border-white/15 text-white flex flex-col gap-3 text-sm">
+        <a href="#about" class="mobile-link py-1 text-white/85 hover:text-white">О бюро</a>
+        <a href="#interiors" class="mobile-link py-1 text-white/85 hover:text-white">Интерьеры</a>
+        <a href="#panorama" class="mobile-link py-1 text-white/85 hover:text-white">Видео-тур</a>
+        <a href="#catalog" class="mobile-link py-1 text-white/85 hover:text-white">Резиденции</a>
+        <a href="#calculator" class="mobile-link py-1 text-white/85 hover:text-white">Расчёт стоимости</a>
+        <a href="#contact" class="mobile-link py-1 text-white/85 hover:text-white">Контакты</a>
+      </div>
+
+      <!-- Monumental Architectural Headline -->
+      <div class="relative z-10 w-full px-5 sm:px-8 lg:px-11 pt-2 sm:pt-3 pointer-events-none select-none">
+        <h1 class="font-display font-light uppercase text-white tracking-[-0.02em] leading-[0.88] text-[48px] sm:text-[78px] md:text-[98px] lg:text-[116px] xl:text-[128px] drop-shadow-[0_6px_28px_rgba(0,0,0,0.22)]">
+          <span class="block">ВЫШЕ</span>
+          <span class="block sm:pl-12 lg:pl-20">ПРИВЫЧНОГО</span>
+        </h1>
+      </div>
+
+      <!-- Bottom Editorial Bar: Statement + CTA | 500+ Residents | Preview Stack + 94+ Badge -->
+      <div class="relative z-20 w-full px-5 sm:px-8 lg:px-11 pb-5 sm:pb-7 lg:pb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <!-- Left Statement & Primary CTA -->
+        <div class="max-w-[460px]">
+          <div class="flex items-start gap-3">
+            <span class="text-[11px] uppercase tracking-[0.14em] text-white/65 pt-1.5 shrink-0">С 2014</span>
+            <p class="font-display text-xl sm:text-[25px] lg:text-[27px] font-normal uppercase leading-[1.12] tracking-[0.01em] text-white">
+              Создаём дома, которые говорят сами за себя
+            </p>
+          </div>
+          <p class="text-xs sm:text-[13px] text-white/75 leading-relaxed mt-2.5 max-w-[360px]">
+            Для тех, кто не согласен на обыденность: каждая линия, фактура камня и световой сценарий подчинены приватности и масштабу.
+          </p>
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <a href="#catalog" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-ink hover:bg-[#F3ECE4] text-xs sm:text-[13px] font-semibold tracking-wide transition-colors shadow-lg">
+              <span>Смотреть резиденции</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <button type="button" onclick="openProjectModal('stepnoy-kray')" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white text-xs sm:text-[13px] font-medium transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span>Обзор виллы</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Center Social Proof: 500+ Residents -->
+        <div class="flex items-center gap-3.5 lg:pb-2">
+          <div class="flex -space-x-2.5">
+            <span class="w-9 h-9 rounded-full border-2 border-white/90 bg-gradient-to-br from-[#D8C5B0] to-[#8B6240] text-white text-[11px] font-semibold flex items-center justify-center shadow">АВ</span>
+            <span class="w-9 h-9 rounded-full border-2 border-white/90 bg-gradient-to-br from-[#59524C] to-[#26221F] text-white text-[11px] font-semibold flex items-center justify-center shadow">МК</span>
+            <span class="w-9 h-9 rounded-full border-2 border-white/90 bg-gradient-to-br from-[#B89B7A] to-[#6E4F34] text-white text-[11px] font-semibold flex items-center justify-center shadow">ЕС</span>
+          </div>
+          <div class="text-white">
+            <div class="font-display text-2xl sm:text-[26px] font-medium leading-none tracking-tight">500+</div>
+            <div class="text-[11px] text-white/75 mt-1">Счастливых жителей</div>
+          </div>
+        </div>
+
+        <!-- Right Mini Previews & White 94+ Badge Card -->
+        <div class="flex sm:flex-row lg:flex-col items-stretch sm:items-end gap-2.5 shrink-0">
+          <!-- Stacked Mini Previews -->
+          <div class="hidden sm:flex lg:flex-col gap-2 bg-white/10 backdrop-blur-md p-1.5 rounded-[18px] border border-white/20">
+            <button type="button" onclick="openProjectModal('stepnoy-kray')" class="relative w-[136px] h-[64px] rounded-[12px] overflow-hidden group cursor-pointer block text-left">
+              <img src="./img/villa-panorama.webp" alt="Превью панорамной резиденции" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute bottom-1.5 left-2 text-[9px] font-medium text-white bg-black/45 backdrop-blur-sm px-2 py-0.5 rounded-full">Степной Край</span>
+            </button>
+            <button type="button" onclick="openProjectModal('nikolina-gora')" class="relative w-[136px] h-[64px] rounded-[12px] overflow-hidden group cursor-pointer block text-left">
+              <img src="./img/int-living.webp" alt="Превью гостиной резиденции" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute bottom-1.5 left-2 text-[9px] font-medium text-white bg-black/45 backdrop-blur-sm px-2 py-0.5 rounded-full">Николина Гора</span>
+            </button>
+          </div>
+
+          <!-- White 94+ Residences Badge -->
+          <div class="bg-white text-ink rounded-[18px] px-4 py-3.5 w-full sm:w-[156px] shadow-[0_14px_30px_rgba(0,0,0,0.22)]">
+            <div class="font-display text-2xl sm:text-[28px] font-medium leading-none tracking-tight text-ink">94+</div>
+            <p class="text-[11px] leading-[1.35] text-[#6B655E] mt-1.5">
+              Реализованных резиденций для тех, кто требует большего
+            </p>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- Bottom Editorial Story & Single Clear CTA -->
-    <div class="relative z-20 max-w-[1400px] w-full mx-auto px-6 lg:px-12 pb-10 lg:pb-14 pt-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-      <div class="max-w-xl">
-        <h1 id="hero-title" class="font-serif text-4xl sm:text-6xl lg:text-[64px] leading-[0.98] font-normal text-white">
-          Частные дома и интерьеры под ключ
-        </h1>
-        <p id="hero-sub" class="text-sm sm:text-[15px] text-white/80 leading-relaxed mt-4 max-w-md font-light">
-          Проектируем и строим загородные резиденции из натурального камня, бетона и дерева в Москве и Санкт-Петербурге.
-        </p>
+  <!-- ==================== ABOUT / MANIFESTO SECTION ==================== -->
+  <section id="about" class="bg-white py-16 sm:py-20 lg:py-24">
+    <div class="max-w-[1360px] mx-auto px-6 sm:px-8 lg:px-12">
+      <!-- Top Row: Label + Bold Architectural Manifesto -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+        <div class="lg:col-span-4 pt-2">
+          <span class="inline-flex items-center gap-2 text-xs sm:text-[13px] font-medium tracking-wide text-[#78716C]">
+            <span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>
+            О бюро
+          </span>
+        </div>
+        <div class="lg:col-span-8">
+          <h2 class="font-display text-[26px] sm:text-[36px] lg:text-[42px] font-normal uppercase leading-[1.15] tracking-[-0.01em] text-ink">
+            Каждый дом, который мы создаём, — это диалог между
+            <span class="text-bronze">смелой архитектурой</span>,
+            точностью пропорций и человеком, который готов владеть большим.
+          </h2>
+        </div>
       </div>
 
-      <div class="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-4">
-        <div class="text-left lg:text-right">
-          <div class="text-[11px] uppercase tracking-[0.18em] text-[#E6D5BE]">Реализованный объект</div>
-          <div id="hero-caption" class="font-serif text-2xl text-white mt-0.5">Николина Гора · 480 м²</div>
+      <!-- Bottom Row: 12+ / 100% Metrics + Description + Outline Pill CTA -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end mt-12 lg:mt-16 pt-8 border-t border-[#EEEAE4]">
+        <div class="lg:col-span-4 flex items-center gap-12 sm:gap-16">
+          <div>
+            <div class="font-display text-3xl sm:text-4xl font-medium text-ink leading-none">12+</div>
+            <div class="text-xs text-[#78716C] mt-2">Лет опыта бюро</div>
+          </div>
+          <div>
+            <div class="font-display text-3xl sm:text-4xl font-medium text-ink leading-none">100%</div>
+            <div class="text-xs text-[#78716C] mt-2">Авторские проекты</div>
+          </div>
         </div>
-        <div class="flex items-center gap-3">
-          <a href="#projects" class="px-7 py-3.5 rounded-full bg-[#F5F1EA] text-[#161412] hover:bg-white text-xs font-semibold tracking-wide transition-colors">
-            Смотреть 42 проекта →
+
+        <div class="lg:col-span-5">
+          <p class="text-sm text-[#57534E] leading-relaxed">
+            Каждый объект KAMA STUDIO — не просто здание, а пространственное высказывание. Мы соединяем скульптурную пластику бетона и травертина, естественную инсоляцию и инженерную точность, чтобы дом оставался актуальным десятилетиями.
+          </p>
+        </div>
+
+        <div class="lg:col-span-3 flex lg:justify-end">
+          <a href="#catalog" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full border border-ink text-ink hover:bg-ink hover:text-white text-xs sm:text-[13px] font-medium transition-colors">
+            Смотреть резиденции
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Projects Archive -->
-  <section id="projects" class="border-t hairline bg-[#ECE6DB]/70 py-16">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-col gap-8">
-      <div class="flex flex-wrap items-end justify-between gap-4">
+  <!-- ==================== 3 INTERIORS GALLERY SECTION ==================== -->
+  <section id="interiors" class="bg-white pb-16 sm:pb-20 lg:pb-24">
+    <div class="max-w-[1360px] mx-auto px-6 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 items-start">
+        <!-- Card 1: Private Library -->
+        <article onclick="openInteriorModal(0)" class="group cursor-pointer">
+          <div class="rounded-[24px] overflow-hidden bg-stoneSoft aspect-[4/3]">
+            <img
+              src="./img/int-library.webp"
+              alt="Частная библиотека с отделкой из натурального дуба и панорамным окном"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            >
+          </div>
+          <div class="mt-4 pr-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15px] font-semibold text-ink group-hover:text-bronze transition-colors">Частная библиотека</h3>
+              <span class="text-[11px] text-[#8C857D]">64 м²</span>
+            </div>
+            <p class="text-xs text-[#78716C] mt-1 leading-relaxed">
+              Тихое пространство из копчёного дуба и травертина, где знания и архитектура существуют в гармонии.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 2: Home Cinema (Featured Slightly Taller Center Card like Reference) -->
+        <article onclick="openInteriorModal(1)" class="group cursor-pointer">
+          <div class="rounded-[24px] overflow-hidden bg-stoneSoft aspect-[4/3] md:aspect-[4/3.55]">
+            <img
+              src="./img/int-cinema.webp"
+              alt="Тёплый минималистичный домашний кинозал с мягким контурным светом"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            >
+          </div>
+          <div class="mt-4 pr-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15px] font-semibold text-ink group-hover:text-bronze transition-colors">Домашний кинозал</h3>
+              <span class="text-[11px] text-[#8C857D]">52 м²</span>
+            </div>
+            <p class="text-xs text-[#78716C] mt-1 leading-relaxed">
+              Ваш собственный мир. Акустический шпон, скрытая подсветка и абсолютный комфорт в любое время суток.
+            </p>
+          </div>
+        </article>
+
+        <!-- Card 3: The Living Room -->
+        <article onclick="openInteriorModal(2)" class="group cursor-pointer">
+          <div class="rounded-[24px] overflow-hidden bg-stoneSoft aspect-[4/3]">
+            <img
+              src="./img/int-living.webp"
+              alt="Просторная гостиная с панорамным остеклением и видом на природу"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+            >
+          </div>
+          <div class="mt-4 pr-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-[15px] font-semibold text-ink group-hover:text-bronze transition-colors">Просторная гостиная</h3>
+              <span class="text-[11px] text-[#8C857D]">118 м²</span>
+            </div>
+            <p class="text-xs text-[#78716C] mt-1 leading-relaxed">
+              Спроектирована, чтобы впечатлять. Построена так, чтобы каждый вечер ощущать тепло дома.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WIDE VILLA PANORAMA + VIDEO TOUR MODAL TRIGGER ==================== -->
+  <section id="panorama" class="bg-white pb-20 lg:pb-24">
+    <div class="max-w-[1360px] mx-auto px-6 sm:px-8 lg:px-12">
+      <div
+        onclick="openProjectModal('stepnoy-kray')"
+        role="button"
+        tabindex="0"
+        onkeydown="if(event.key==='Enter'||event.key===' ')openProjectModal('stepnoy-kray')"
+        aria-label="Открыть интерактивный обзор виллы Степной Край"
+        class="relative rounded-[26px] sm:rounded-[32px] overflow-hidden aspect-[16/9] sm:aspect-[2/1] max-h-[600px] bg-[#1C1815] group cursor-pointer shadow-[0_24px_60px_-28px_rgba(23,21,19,0.35)]"
+      >
+        <img
+          src="./img/villa-panorama.webp"
+          alt="Панорама загородной резиденции KAMA STUDIO среди холмов на закате"
+          class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+        >
+        <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent group-hover:via-black/20 transition-colors"></div>
+
+        <!-- Centered White Play Button -->
+        <div class="absolute inset-0 flex items-center justify-center">
+          <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white text-ink flex items-center justify-center shadow-[0_14px_40px_rgba(0,0,0,0.35)] group-hover:scale-110 transition-transform duration-300">
+            <svg class="w-6 h-6 sm:w-7 sm:h-7 ml-1 fill-current" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Subtle Tag Top-Left -->
+        <div class="absolute top-5 left-5 sm:top-7 sm:left-7 px-3.5 py-1.5 rounded-full bg-black/35 backdrop-blur-md border border-white/20 text-[11px] text-white/90 tracking-wide">
+          Интерактивный обзор проекта · 640 м²
+        </div>
+      </div>
+
+      <!-- Editorial Footer Bar Under Panorama (BUILDING HOMES FOR THE FEW) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start mt-7 pt-2">
+        <div class="md:col-span-4">
+          <div class="font-display text-2xl sm:text-[28px] font-normal uppercase leading-[1.08] text-ink">
+            Создаём дома<br>
+            <span class="text-bronze">для избранных</span>
+          </div>
+        </div>
+        <div class="md:col-span-5">
+          <p class="text-xs sm:text-[13px] text-[#6B655E] leading-relaxed max-w-md">
+            KAMA STUDIO — бюро частной архитектуры для заказчиков, которые ценят скульптурную форму, безупречную посадку дома на рельеф и реализацию под ключ без компромиссов.
+          </p>
+        </div>
+        <div class="md:col-span-3 flex flex-col md:items-end justify-between text-xs">
+          <span class="font-medium text-ink">Вилла «Степной Край» · 2026</span>
+          <button type="button" onclick="openProjectModal('stepnoy-kray')" class="mt-1 text-bronze hover:text-ink underline underline-offset-4 transition-colors cursor-pointer">
+            Смотреть историю проекта →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE RESIDENCES CATALOG ==================== -->
+  <section id="catalog" class="bg-stoneSoft py-16 sm:py-20 lg:py-24 border-t border-[#EAE5DE]">
+    <div class="max-w-[1360px] mx-auto px-6 sm:px-8 lg:px-12">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 lg:mb-12">
         <div>
-          <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8A5D3B]">Избранные работы · 2024–2026</span>
-          <h2 class="font-serif text-4xl sm:text-5xl font-medium mt-1">Архив проектов бюро</h2>
+          <span class="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-bronze uppercase">
+            Избранное портфолио · 2024–2026
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-[44px] font-normal uppercase tracking-[-0.01em] text-ink mt-2 leading-[1.08]">
+            Каталог резиденций
+          </h2>
         </div>
-        <div class="flex flex-wrap gap-2" id="wp-filters">
-          <button data-cat="all" class="wp-f px-4 py-2 text-[11px] font-mono uppercase tracking-[0.12em] bg-[#191816] text-[#F2EDE4] cursor-pointer">Все объекты</button>
-          <button data-cat="residential" class="wp-f px-4 py-2 text-[11px] font-mono uppercase tracking-[0.12em] border border-[#191816]/20 hover:border-[#191816] cursor-pointer">Резиденции</button>
-          <button data-cat="interior" class="wp-f px-4 py-2 text-[11px] font-mono uppercase tracking-[0.12em] border border-[#191816]/20 hover:border-[#191816] cursor-pointer">Интерьеры</button>
-          <button data-cat="public" class="wp-f px-4 py-2 text-[11px] font-mono uppercase tracking-[0.12em] border border-[#191816]/20 hover:border-[#191816] cursor-pointer">Галереи</button>
+
+        <!-- Category Filters -->
+        <div id="catalog-filters" class="flex flex-wrap gap-2">
+          <button type="button" data-cat="all" class="cat-btn px-5 py-2.5 rounded-full text-xs font-medium bg-ink text-white transition-all cursor-pointer">
+            Все <span class="opacity-65 ml-1">6</span>
+          </button>
+          <button type="button" data-cat="residences" class="cat-btn px-5 py-2.5 rounded-full text-xs font-medium bg-white text-ink border border-[#DFD9D0] hover:border-ink transition-all cursor-pointer">
+            Резиденции
+          </button>
+          <button type="button" data-cat="interiors" class="cat-btn px-5 py-2.5 rounded-full text-xs font-medium bg-white text-ink border border-[#DFD9D0] hover:border-ink transition-all cursor-pointer">
+            Интерьеры
+          </button>
+          <button type="button" data-cat="pavilions" class="cat-btn px-5 py-2.5 rounded-full text-xs font-medium bg-white text-ink border border-[#DFD9D0] hover:border-ink transition-all cursor-pointer">
+            Павильоны
+          </button>
         </div>
       </div>
 
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+      <!-- Dynamic Projects Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"></div>
     </div>
   </section>
 
-  <!-- Studio Approach & Consultation Request -->
-  <section id="studio-process" class="border-t hairline py-16">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-      <div class="lg:col-span-6 flex flex-col gap-6">
-        <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8A5D3B]">Подход бюро</span>
-        <h2 class="font-serif text-4xl font-medium text-[#191816] leading-tight">От первой идеи до авторского надзора на стройке</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-          <div class="p-5 bg-white/70 border hairline">
-            <div class="font-serif text-3xl text-[#8A5D3B]">01</div>
-            <div class="text-sm font-semibold mt-2">Концепция</div>
-            <p class="text-xs text-[#6C665E] mt-1 leading-relaxed">Анализ участка, инсоляции, сценариев жизни и планировок.</p>
-          </div>
-          <div class="p-5 bg-white/70 border hairline">
-            <div class="font-serif text-3xl text-[#8A5D3B]">02</div>
-            <div class="text-sm font-semibold mt-2">Рабочий проект</div>
-            <p class="text-xs text-[#6C665E] mt-1 leading-relaxed">Полный комплект чертежей, узлов, инженерии и сметы.</p>
-          </div>
-          <div class="p-5 bg-white/70 border hairline">
-            <div class="font-serif text-3xl text-[#8A5D3B]">03</div>
-            <div class="text-sm font-semibold mt-2">Реализация</div>
-            <p class="text-xs text-[#6C665E] mt-1 leading-relaxed">Комплектация натуральным камнем, деревом и авторский надзор.</p>
-          </div>
-        </div>
-      </div>
+  <!-- ==================== AREA CALCULATOR & ARCHITECT INQUIRY ==================== -->
+  <section id="calculator" class="bg-white py-20 lg:py-24 border-t border-[#EEEAE4]">
+    <div class="max-w-[1360px] mx-auto px-6 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
 
-      <div class="lg:col-span-6 bg-white/80 border hairline p-7 flex flex-col gap-4">
-        <div class="border-b hairline pb-3">
-          <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[#8A5D3B]">Обсудить объект</span>
-          <h3 class="font-serif text-3xl font-medium mt-1">Запрос на проектирование</h3>
+        <!-- Left: Interactive Design Cost Calculator -->
+        <div class="lg:col-span-7 bg-stoneSoft rounded-[28px] p-6 sm:p-9 lg:p-10 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-medium uppercase tracking-[0.14em] text-bronze">Калькулятор проектирования</span>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-[34px] font-normal uppercase text-ink mt-2 leading-tight">
+              Оцените бюджет и сроки проекта
+            </h2>
+            <p class="text-xs sm:text-sm text-[#6B655E] mt-2 leading-relaxed">
+              Укажите ориентировочную площадь будущего дома и формат сопровождения — расчёт обновится мгновенно.
+            </p>
+
+            <!-- Area Slider & Numeric Input -->
+            <div class="mt-8">
+              <div class="flex items-center justify-between gap-4 mb-3">
+                <label for="calc-area-range" class="text-xs font-semibold uppercase tracking-wide text-[#57534E]">
+                  Общая площадь объекта
+                </label>
+                <div class="flex items-center gap-1.5 bg-white border border-[#DFD9D0] rounded-full px-3.5 py-1.5">
+                  <input
+                    id="calc-area-input"
+                    type="number"
+                    min="80"
+                    max="1500"
+                    step="10"
+                    value="420"
+                    class="w-16 text-right font-display text-lg font-medium text-ink focus:outline-none bg-transparent"
+                  >
+                  <span class="text-xs text-[#78716C]">м²</span>
+                </div>
+              </div>
+              <input id="calc-area-range" type="range" min="80" max="1500" step="10" value="420" class="w-full">
+              <div class="flex justify-between text-[11px] text-[#8C857D] mt-1.5">
+                <span>80 м²</span>
+                <span>450 м²</span>
+                <span>900 м²</span>
+                <span>1 500 м²</span>
+              </div>
+            </div>
+
+            <!-- Package Selector -->
+            <div class="mt-7">
+              <div class="text-xs font-semibold uppercase tracking-wide text-[#57534E] mb-3">Формат проектирования</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="calc-packages">
+                <button type="button" data-pkg="concept" class="pkg-btn text-left p-3.5 rounded-2xl border border-[#DFD9D0] bg-white hover:border-ink transition-all cursor-pointer">
+                  <div class="text-xs font-semibold text-ink">Концепция</div>
+                  <div class="text-[11px] text-[#78716C] mt-0.5">6 500 ₽ / м²</div>
+                </button>
+                <button type="button" data-pkg="full" class="pkg-btn text-left p-3.5 rounded-2xl border border-ink bg-ink text-white transition-all cursor-pointer">
+                  <div class="text-xs font-semibold">Полный проект</div>
+                  <div class="text-[11px] text-white/75 mt-0.5">11 500 ₽ / м²</div>
+                </button>
+                <button type="button" data-pkg="turnkey" class="pkg-btn text-left p-3.5 rounded-2xl border border-[#DFD9D0] bg-white hover:border-ink transition-all cursor-pointer">
+                  <div class="text-xs font-semibold text-ink">С надзором</div>
+                  <div class="text-[11px] text-[#78716C] mt-0.5">16 500 ₽ / м²</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interior Addon Checkbox -->
+            <label class="mt-5 flex items-center justify-between gap-4 p-4 rounded-2xl bg-white border border-[#E6E0D8] cursor-pointer select-none">
+              <div>
+                <div class="text-xs sm:text-[13px] font-semibold text-ink">Включить дизайн интерьеров и комплектацию</div>
+                <div class="text-[11px] text-[#78716C] mt-0.5">+ 4 200 ₽ / м² · 3D-визуализация, свет, мебель и натуральный камень</div>
+              </div>
+              <input id="calc-interior" type="checkbox" checked class="w-5 h-5 accent-[#171513] rounded cursor-pointer">
+            </label>
+          </div>
+
+          <!-- Live Calculation Summary -->
+          <div class="mt-8 pt-6 border-t border-[#E2DDD6] grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-[#78716C]">Ориентир стоимости</div>
+              <div id="calc-total" class="font-display text-2xl sm:text-3xl font-medium text-ink mt-1">6 594 000 ₽</div>
+            </div>
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-[#78716C]">Ставка за м²</div>
+              <div id="calc-rate" class="font-display text-xl font-medium text-bronze mt-1">15 700 ₽ / м²</div>
+            </div>
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-[#78716C]">Срок разработки</div>
+              <div id="calc-timeline" class="font-display text-xl font-medium text-ink mt-1">4 месяца</div>
+            </div>
+          </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input id="brief-name" type="text" placeholder="Ваше имя" class="w-full px-3.5 py-2.5 bg-[#F2EDE4] border hairline text-sm">
-          <input id="brief-area" type="number" value="340" placeholder="Площадь, м²" class="w-full px-3.5 py-2.5 bg-[#F2EDE4] border hairline text-sm font-mono">
+
+        <!-- Right: Clean Architect Inquiry Form -->
+        <div id="contact" class="lg:col-span-5 bg-[#171513] text-white rounded-[28px] p-6 sm:p-9 lg:p-10 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-medium uppercase tracking-[0.14em] text-[#C8A686]">Персональная встреча</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-normal uppercase text-white mt-2 leading-tight">
+              Обсудите проект с главным архитектором
+            </h3>
+            <p class="text-xs sm:text-sm text-white/70 mt-2.5 leading-relaxed">
+              Подготовим предварительный разбор участка, варианты посадки дома и график работ на первой консультации в студии на Пречистенке или онлайн.
+            </p>
+
+            <form id="lead-form" class="mt-7 flex flex-col gap-3.5" novalidate>
+              <div>
+                <label for="lead-name" class="block text-[11px] uppercase tracking-wider text-white/60 mb-1.5">Ваше имя</label>
+                <input
+                  id="lead-name"
+                  type="text"
+                  required
+                  placeholder="Александр Волков"
+                  class="w-full px-4 py-3 rounded-xl bg-white/[0.08] border border-white/15 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#C8A686] transition-colors"
+                >
+              </div>
+              <div>
+                <label for="lead-phone" class="block text-[11px] uppercase tracking-wider text-white/60 mb-1.5">Телефон или Telegram</label>
+                <input
+                  id="lead-phone"
+                  type="tel"
+                  required
+                  placeholder="+7 (999) 123-45-67"
+                  class="w-full px-4 py-3 rounded-xl bg-white/[0.08] border border-white/15 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#C8A686] transition-colors"
+                >
+              </div>
+              <div>
+                <label for="lead-comment" class="block text-[11px] uppercase tracking-wider text-white/60 mb-1.5">Локация участка и пожелания</label>
+                <textarea
+                  id="lead-comment"
+                  rows="3"
+                  placeholder="Участок 25 соток с соснами, планируем резиденцию с панорамной гостиной и SPA-зоной..."
+                  class="w-full px-4 py-3 rounded-xl bg-white/[0.08] border border-white/15 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#C8A686] transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-white/60 bg-white/[0.05] border border-white/10 rounded-xl px-3.5 py-2.5">
+                <span>Прикреплён расчёт:</span>
+                <span id="form-calc-badge" class="text-[#E0C3A4] font-medium">420 м² · Полный проект</span>
+              </div>
+
+              <button
+                type="submit"
+                class="mt-1 w-full py-3.5 px-6 rounded-full bg-white text-ink hover:bg-[#EFE6DC] text-xs sm:text-[13px] font-semibold tracking-wide transition-colors cursor-pointer"
+              >
+                Отправить заявку архитектору
+              </button>
+
+              <div id="lead-status" class="hidden text-xs leading-relaxed p-3.5 rounded-xl"></div>
+            </form>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px] text-white/55">
+            <span>Москва · ул. Пречистенка, 17</span>
+            <span>studio@kama-arch.ru</span>
+          </div>
         </div>
-        <input id="brief-phone" type="tel" placeholder="+7 (999) 000-00-00" class="w-full px-3.5 py-2.5 bg-[#F2EDE4] border hairline text-sm">
-        <button id="brief-submit-btn" type="button" class="w-full py-3 bg-[#191816] hover:bg-[#8A5D3B] text-[#F2EDE4] text-[11px] font-mono uppercase tracking-[0.16em] transition-colors cursor-pointer">
-          Отправить заявку архитектору →
-        </button>
-        <div id="brief-status" class="text-xs text-[#8A5D3B] hidden"></div>
       </div>
     </div>
   </section>
 
-  <!-- Brief CTA -->
-  <footer id="brief" class="border-t hairline py-10">
-    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap items-center justify-between gap-4 text-xs text-[#6C665E]">
-      <span>© 2026 KAMA STUDIO · Архитектура и интерьеры · Москва</span>
-      <a href="/portfolio/" class="text-[#191816] underline underline-offset-4 hover:text-[#8A5D3B]">← Вернуться в портфолио</a>
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-[#EEEAE4] py-10">
+    <div class="max-w-[1360px] mx-auto px-6 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <span class="font-display text-sm font-medium tracking-[0.22em] uppercase text-ink">KAMA STUDIO</span>
+        <span class="text-xs text-[#8C857D]">© 2026 · Частная архитектура и интерьеры</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-xs text-[#6B655E]">
+        <a href="#about" class="hover:text-ink transition-colors">О бюро</a>
+        <a href="#catalog" class="hover:text-ink transition-colors">Резиденции</a>
+        <a href="#calculator" class="hover:text-ink transition-colors">Калькулятор</a>
+        <a href="/portfolio/" class="font-medium text-ink hover:text-bronze underline underline-offset-4 transition-colors">
+          ← Вернуться в портфолио
+        </a>
+      </div>
     </div>
   </footer>
 
-  <script>
-    const wpProjects = [
-      { id: 101, cat: "residential", catLabel: "Резиденция", title: "Дом на Николиной Горе", area: 480, year: 2026, location: "Подмосковье", materials: "Монолитный бетон, травертин" },
-      { id: 102, cat: "interior", catLabel: "Интерьер", title: "Пентхаус в Хамовниках", area: 245, year: 2026, location: "Москва", materials: "Копчёный дуб, латунь, известняк" },
-      { id: 103, cat: "public", catLabel: "Галерея", title: "Павильон современного искусства", area: 1120, year: 2025, location: "Санкт-Петербург", materials: "Архитектурный бетон, стекло" },
-      { id: 104, cat: "residential", catLabel: "Резиденция", title: "Вилла у Финского залива", area: 390, year: 2025, location: "Репино", materials: "Лиственница, сланец" },
-      { id: 105, cat: "interior", catLabel: "Интерьер", title: "Апартаменты на Патриарших", area: 168, year: 2026, location: "Москва", materials: "Травертин, шпон ореха" },
-      { id: 106, cat: "public", catLabel: "Галерея", title: "Бутик-отель «Северный берег»", area: 1840, year: 2026, location: "Карелия", materials: "Гранит, термоясень" }
-    ];
-    let activeCat = "all";
+  <!-- ==================== PROJECT & VIRTUAL TOUR MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm">
+    <div class="relative w-full max-w-[920px] bg-white rounded-[28px] overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <button
+        type="button"
+        onclick="closeProjectModal()"
+        aria-label="Закрыть окно"
+        class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-ink shadow-md flex items-center justify-center transition-transform hover:scale-105 cursor-pointer"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/>
+        </svg>
+      </button>
 
-    function renderGrid() {
-      const list = activeCat === "all" ? wpProjects : wpProjects.filter(p => p.cat === activeCat);
-      document.getElementById("projects-grid").innerHTML = list.map((p, i) => `
-        <article class="bg-[#F2EDE4] border hairline p-6 flex flex-col justify-between gap-6 hover:border-[#8A5D3B] transition-colors">
+      <!-- Modal Visual Stage -->
+      <div class="relative aspect-[16/9] max-h-[420px] bg-[#171513] overflow-hidden shrink-0">
+        <img id="modal-img" src="./img/villa-panorama.webp" alt="" class="w-full h-full object-cover">
+        <div class="absolute bottom-3 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+          <span id="modal-tag" class="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-[11px] text-white font-medium"></span>
+          <div id="modal-thumbs" class="flex items-center gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Modal Details -->
+      <div class="p-6 sm:p-8 overflow-y-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.16em] text-[#6C665E] pb-4 border-b hairline">
-              <span>0${i + 1} / ${p.catLabel}</span>
-              <span>${p.year} · ${p.area} м²</span>
-            </div>
-            <h3 class="font-serif text-2xl font-medium text-[#191816] mt-4 leading-snug">${p.title}</h3>
-            <p class="text-xs text-[#6C665E] mt-2">${p.materials}</p>
+            <div id="modal-meta" class="text-xs uppercase tracking-wider text-bronze font-medium"></div>
+            <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-normal uppercase text-ink mt-1"></h3>
           </div>
-          <div class="flex items-center justify-between text-[11px] font-mono text-[#57524B] pt-3 border-t hairline">
-            <span>${p.location}</span>
-            <span class="text-[#8A5D3B]">Реализован</span>
+          <button
+            id="modal-calc-btn"
+            type="button"
+            class="px-6 py-3 rounded-full bg-ink hover:bg-bronze text-white text-xs font-medium transition-colors shrink-0 cursor-pointer"
+          >
+            Рассчитать похожий проект →
+          </button>
+        </div>
+
+        <p id="modal-desc" class="text-sm text-[#57534E] leading-relaxed mt-4"></p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-[#EEEAE4]">
+          <div class="p-3 rounded-2xl bg-stoneSoft">
+            <div class="text-[10px] uppercase tracking-wider text-[#78716C]">Площадь</div>
+            <div id="modal-area" class="font-display text-lg font-medium text-ink mt-0.5"></div>
+          </div>
+          <div class="p-3 rounded-2xl bg-stoneSoft">
+            <div class="text-[10px] uppercase tracking-wider text-[#78716C]">Локация</div>
+            <div id="modal-location" class="text-xs font-semibold text-ink mt-1.5"></div>
+          </div>
+          <div class="p-3 rounded-2xl bg-stoneSoft">
+            <div class="text-[10px] uppercase tracking-wider text-[#78716C]">Материалы</div>
+            <div id="modal-materials" class="text-xs font-semibold text-ink mt-1.5"></div>
+          </div>
+          <div class="p-3 rounded-2xl bg-stoneSoft">
+            <div class="text-[10px] uppercase tracking-wider text-[#78716C]">Статус</div>
+            <div id="modal-status" class="text-xs font-semibold text-bronze mt-1.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const KAMA_PROJECTS = [
+      {
+        slug: 'stepnoy-kray',
+        category: 'residences',
+        categoryLabel: 'Резиденция',
+        title: 'Вилла «Степной Край»',
+        location: 'Крым · Южные холмы',
+        area: 640,
+        year: 2026,
+        status: 'Реализован',
+        materials: 'Монолитный бетон, травертин, панорамное стекло',
+        cover: './img/villa-panorama.webp',
+        gallery: [
+          { label: 'Панорама', src: './img/villa-panorama.webp' },
+          { label: 'Главный фасад', src: './img/hero.webp' },
+          { label: 'Гостиная', src: './img/int-living.webp' },
+          { label: 'Кинозал', src: './img/int-cinema.webp' }
+        ],
+        desc: 'Скульптурная резиденция, вписанная в естественный рельеф прибрежных холмов. Криволинейная бетонная кровля формирует глубокую террасу и защищает панорамную гостиную от полуденного солнца, сохраняя открытый вид на закат.'
+      },
+      {
+        slug: 'nikolina-gora',
+        category: 'residences',
+        categoryLabel: 'Резиденция',
+        title: 'Резиденция на Николиной Горе',
+        location: 'Подмосковье',
+        area: 480,
+        year: 2026,
+        status: 'Реализован',
+        materials: 'Архитектурный бетон, известняк, дуб',
+        cover: './img/hero.webp',
+        gallery: [
+          { label: 'Фасад', src: './img/hero.webp' },
+          { label: 'Библиотека', src: './img/int-library.webp' },
+          { label: 'Гостиная', src: './img/int-living.webp' }
+        ],
+        desc: 'Двухэтажный загородный дом с мягкой пластикой консолей и вторым светом в центральной зоне. Внутри объединены каминная гостиная, приватная библиотека и выход на ландшафтный двор с зеркальным водоёмом.'
+      },
+      {
+        slug: 'khamovniki-library',
+        category: 'interiors',
+        categoryLabel: 'Интерьер',
+        title: 'Библиотека и кабинет в Хамовниках',
+        location: 'Москва',
+        area: 245,
+        year: 2026,
+        status: 'Реализован',
+        materials: 'Копчёный дуб, травертин, латунь',
+        cover: './img/int-library.webp',
+        gallery: [
+          { label: 'Библиотека', src: './img/int-library.webp' },
+          { label: 'Гостиная', src: './img/int-living.webp' }
+        ],
+        desc: 'Камерный интерьер с двухсветными стеллажами из массива дуба, монолитным порталом из неполированного травертина и деликатным архитектурным освещением без видимых светильников.'
+      },
+      {
+        slug: 'private-cinema-suite',
+        category: 'interiors',
+        categoryLabel: 'Интерьер',
+        title: 'Приватный медиа-лаунж и кинозал',
+        location: 'Москва · Патриаршие',
+        area: 190,
+        year: 2025,
+        status: 'Реализован',
+        materials: 'Акустическая штукатурка, букле, шпон ореха',
+        cover: './img/int-cinema.webp',
+        gallery: [
+          { label: 'Кинозал', src: './img/int-cinema.webp' },
+          { label: 'Библиотека', src: './img/int-library.webp' }
+        ],
+        desc: 'Скрытая акустическая система премиального класса, интегрированная в бесшовные тёплые стены песочного оттенка. Индивидуальные модульные диваны и сценарии мягкого вечернего света.'
+      },
+      {
+        slug: 'repino-living',
+        category: 'residences',
+        categoryLabel: 'Резиденция',
+        title: 'Вилла у Финского залива',
+        location: 'Репино',
+        area: 530,
+        year: 2025,
+        status: 'Реализован',
+        materials: 'Тёплый бетон, светлый камень, стекло',
+        cover: './img/int-living.webp',
+        gallery: [
+          { label: 'Гостиная', src: './img/int-living.webp' },
+          { label: 'Панорама', src: './img/villa-panorama.webp' }
+        ],
+        desc: 'Светлая резиденция с раздвижными стеклянными витражами высотой 4,2 метра, стирающими границу между гостиной, террасой и северным прибрежным пейзажем.'
+      },
+      {
+        slug: 'karelia-pavilion',
+        category: 'pavilions',
+        categoryLabel: 'Павильон',
+        title: 'Видовой павильон и SPA на склоне',
+        location: 'Карелия · Ладога',
+        area: 310,
+        year: 2026,
+        status: 'Строительство',
+        materials: 'Архитектурный бетон, гранит, термоясень',
+        cover: './img/pavilion-gallery.webp',
+        gallery: [
+          { label: 'Павильон', src: './img/pavilion-gallery.webp' },
+          { label: 'Панорама', src: './img/villa-panorama.webp' },
+          { label: 'Фасад', src: './img/hero.webp' }
+        ],
+        desc: 'Гостевой и рекреационный павильон с консольным навесом, открытым камином, термальным бассейном и панорамным видом на закатный горизонт.'
+      }
+    ];
+
+    const INTERIORS_MODAL_MAP = ['khamovniki-library', 'private-cinema-suite', 'repino-living'];
+
+    let activeCategory = 'all';
+    let currentModalProject = null;
+
+    function renderCatalog() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = activeCategory === 'all'
+        ? KAMA_PROJECTS
+        : KAMA_PROJECTS.filter(p => p.category === activeCategory);
+
+      grid.innerHTML = filtered.map(p => `
+        <article
+          onclick="openProjectModal('${p.slug}')"
+          class="group bg-white rounded-[24px] overflow-hidden border border-[#EAE5DE] hover:border-bronze/50 hover:shadow-[0_20px_45px_-24px_rgba(23,21,19,0.22)] transition-all duration-300 flex flex-col cursor-pointer"
+        >
+          <div class="relative aspect-[16/10] overflow-hidden bg-stoneSoft">
+            <img src="${p.cover}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-medium text-ink">
+              ${p.categoryLabel}
+            </span>
+            <span class="absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-ink/75 backdrop-blur-sm text-[11px] text-white">
+              ${p.area} м²
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-[11px] uppercase tracking-wider text-bronze font-medium">${p.location} · ${p.year}</div>
+              <h3 class="font-display text-xl font-medium text-ink mt-1 group-hover:text-bronze transition-colors">${p.title}</h3>
+              <p class="text-xs text-[#6B655E] mt-2 leading-relaxed">${p.materials}</p>
+            </div>
+            <div class="pt-4 border-t border-[#F0ECE6] flex items-center justify-between text-xs">
+              <span class="text-[#78716C]">${p.status}</span>
+              <span class="font-medium text-ink group-hover:text-bronze transition-colors">Подробнее →</span>
+            </div>
           </div>
         </article>
-      `).join("");
+      `).join('');
     }
 
-    document.querySelectorAll(".wp-f").forEach(btn => btn.onclick = () => {
-      activeCat = btn.dataset.cat;
-      document.querySelectorAll(".wp-f").forEach(b => b.className = "wp-f px-4 py-2 text-[11px] font-mono uppercase tracking-[0.12em] border border-[#191816]/20 hover:border-[#191816] cursor-pointer");
-      btn.className = "wp-f px-4 py-2 text-[11px] font-mono uppercase tracking-[0.12em] bg-[#191816] text-[#F2EDE4] cursor-pointer";
-      renderGrid();
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = 'cat-btn px-5 py-2.5 rounded-full text-xs font-medium bg-white text-ink border border-[#DFD9D0] hover:border-ink transition-all cursor-pointer';
+        });
+        btn.className = 'cat-btn px-5 py-2.5 rounded-full text-xs font-medium bg-ink text-white transition-all cursor-pointer';
+        renderCatalog();
+      });
     });
 
-    document.getElementById("brief-submit-btn").onclick = () => {
-      const name = document.getElementById("brief-name").value.trim() || "Клиент";
-      const area = Number(document.getElementById("brief-area").value) || 340;
-      const st = document.getElementById("brief-status");
-      st.textContent = `Спасибо, ${name}! Заявка на проект (${area} м²) принята — ведущий архитектор свяжется с вами в течение дня.`;
-      st.classList.remove("hidden");
+    // ==================== MODAL LOGIC ====================
+    function openInteriorModal(idx) {
+      openProjectModal(INTERIORS_MODAL_MAP[idx] || 'stepnoy-kray');
+    }
+
+    function openProjectModal(slug) {
+      const proj = KAMA_PROJECTS.find(p => p.slug === slug) || KAMA_PROJECTS[0];
+      currentModalProject = proj;
+
+      document.getElementById('modal-img').src = proj.cover;
+      document.getElementById('modal-img').alt = proj.title;
+      document.getElementById('modal-tag').textContent = `${proj.categoryLabel} · ${proj.year}`;
+      document.getElementById('modal-meta').textContent = `${proj.location} · ${proj.categoryLabel}`;
+      document.getElementById('modal-title').textContent = proj.title;
+      document.getElementById('modal-desc').textContent = proj.desc;
+      document.getElementById('modal-area').textContent = `${proj.area} м²`;
+      document.getElementById('modal-location').textContent = proj.location;
+      document.getElementById('modal-materials').textContent = proj.materials;
+      document.getElementById('modal-status').textContent = proj.status;
+
+      const thumbsEl = document.getElementById('modal-thumbs');
+      thumbsEl.innerHTML = proj.gallery.map((item, index) => `
+        <button
+          type="button"
+          onclick="switchModalImage('${item.src}', '${item.label}', this)"
+          class="modal-thumb px-3 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${index === 0 ? 'bg-white text-ink' : 'bg-black/55 text-white hover:bg-white/25 backdrop-blur-md'}"
+        >
+          ${item.label}
+        </button>
+      `).join('');
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function switchModalImage(src, label, btnEl) {
+      document.getElementById('modal-img').src = src;
+      document.getElementById('modal-tag').textContent = `${currentModalProject.categoryLabel} · ${label}`;
+      document.querySelectorAll('.modal-thumb').forEach(b => {
+        b.className = 'modal-thumb px-3 py-1 rounded-full text-[11px] font-medium bg-black/55 text-white hover:bg-white/25 backdrop-blur-md transition-colors cursor-pointer';
+      });
+      btnEl.className = 'modal-thumb px-3 py-1 rounded-full text-[11px] font-medium bg-white text-ink transition-colors cursor-pointer';
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    document.getElementById('modal-calc-btn').addEventListener('click', () => {
+      if (currentModalProject) {
+        setCalculatorArea(currentModalProject.area);
+      }
+      closeProjectModal();
+      document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // ==================== CALCULATOR LOGIC ====================
+    const RATES = {
+      concept: { label: 'Концепция', rate: 6500 },
+      full: { label: 'Полный проект', rate: 11500 },
+      turnkey: { label: 'С надзором', rate: 16500 }
     };
 
-    renderGrid();
+    let selectedPkg = 'full';
+
+    const rangeEl = document.getElementById('calc-area-range');
+    const inputEl = document.getElementById('calc-area-input');
+    const interiorEl = document.getElementById('calc-interior');
+
+    function formatRub(num) {
+      return new Intl.NumberFormat('ru-RU').format(Math.round(num / 1000) * 1000) + ' ₽';
+    }
+
+    function updateCalculator() {
+      const area = Math.min(1500, Math.max(80, Number(inputEl.value) || 420));
+      const baseRate = RATES[selectedPkg].rate;
+      const withInterior = interiorEl.checked;
+      const effectiveRate = baseRate + (withInterior ? 4200 : 0);
+      const scaleDiscount = area >= 600 ? 0.92 : 1;
+      const total = area * effectiveRate * scaleDiscount;
+
+      let months = 4;
+      if (selectedPkg === 'concept') months = 2;
+      else if (selectedPkg === 'full') months = area > 500 ? 5 : 4;
+      else months = area > 500 ? 8 : 6;
+
+      document.getElementById('calc-total').textContent = formatRub(total);
+      document.getElementById('calc-rate').textContent = `${new Intl.NumberFormat('ru-RU').format(Math.round(effectiveRate * scaleDiscount))} ₽ / м²`;
+      document.getElementById('calc-timeline').textContent = `${months} ${months < 5 ? 'месяца' : 'месяцев'}`;
+      document.getElementById('form-calc-badge').textContent = `${area} м² · ${RATES[selectedPkg].label}${withInterior ? ' + интерьер' : ''}`;
+    }
+
+    function setCalculatorArea(val) {
+      const clamped = Math.min(1500, Math.max(80, Number(val) || 420));
+      rangeEl.value = clamped;
+      inputEl.value = clamped;
+      updateCalculator();
+    }
+
+    rangeEl.addEventListener('input', () => {
+      inputEl.value = rangeEl.value;
+      updateCalculator();
+    });
+
+    inputEl.addEventListener('input', () => {
+      const v = Number(inputEl.value);
+      if (v >= 80 && v <= 1500) {
+        rangeEl.value = v;
+        updateCalculator();
+      }
+    });
+
+    inputEl.addEventListener('blur', () => setCalculatorArea(inputEl.value));
+    interiorEl.addEventListener('change', updateCalculator);
+
+    document.querySelectorAll('.pkg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedPkg = btn.dataset.pkg;
+        document.querySelectorAll('.pkg-btn').forEach(b => {
+          b.className = 'pkg-btn text-left p-3.5 rounded-2xl border border-[#DFD9D0] bg-white hover:border-ink transition-all cursor-pointer';
+          b.querySelector('div:first-child').className = 'text-xs font-semibold text-ink';
+          b.querySelector('div:last-child').className = 'text-[11px] text-[#78716C] mt-0.5';
+        });
+        btn.className = 'pkg-btn text-left p-3.5 rounded-2xl border border-ink bg-ink text-white transition-all cursor-pointer';
+        btn.querySelector('div:first-child').className = 'text-xs font-semibold text-white';
+        btn.querySelector('div:last-child').className = 'text-[11px] text-white/75 mt-0.5';
+        updateCalculator();
+      });
+    });
+
+    // ==================== LEAD FORM ====================
+    document.getElementById('lead-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('lead-name').value.trim();
+      const phone = document.getElementById('lead-phone').value.trim();
+      const statusEl = document.getElementById('lead-status');
+
+      if (name.length < 2 || phone.length < 6) {
+        statusEl.textContent = 'Пожалуйста, укажите имя и контактный телефон или Telegram.';
+        statusEl.className = 'text-xs leading-relaxed p-3.5 rounded-xl bg-red-500/15 border border-red-400/30 text-red-200';
+        return;
+      }
+
+      const area = inputEl.value;
+      const pkg = RATES[selectedPkg].label;
+      statusEl.textContent = `Спасибо, ${name}! Заявка на проект (${area} м², «${pkg}») принята — ведущий архитектор KAMA STUDIO свяжется с вами в течение дня.`;
+      statusEl.className = 'text-xs leading-relaxed p-3.5 rounded-xl bg-[#8B6240]/25 border border-[#C8A686]/40 text-[#F5E6D6]';
+      e.target.reset();
+    });
+
+    // ==================== MOBILE MENU ====================
+    const mobileMenu = document.getElementById('mobile-menu');
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    renderCatalog();
+    updateCalculator();
   </script>
 </body>
 </html>
