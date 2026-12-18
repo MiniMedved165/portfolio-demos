@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAMA STUDIO — Архитектурное бюро · Кастомная тема WordPress + ACF Pro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #F2EDE4; --ink: #191816; --muted: #6C665E; --bronze: #8A5D3B; --line: rgba(25,24,22,0.12); }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+    .font-serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .hairline { border-color: var(--line); }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#8A5D3B] selection:text-white">
+  <!-- Editorial Top Navigation -->
+  <header class="sticky top-0 z-40 bg-[#F2EDE4]/90 backdrop-blur-md border-b hairline">
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-5">
+        <a href="/portfolio/" class="text-[11px] font-mono uppercase tracking-[0.14em] text-[#6C665E] hover:text-[#191816] transition-colors">← Портфолио</a>
+        <span class="h-3.5 w-[1px] bg-[#191816]/15"></span>
+        <span class="text-sm font-semibold tracking-[0.22em] uppercase">KAMA STUDIO</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-8 text-[11px] font-mono uppercase tracking-[0.16em] text-[#57524B]">
+        <a href="#projects" class="hover:text-[#191816] transition-colors">Проекты</a>
+        <a href="#wp-studio" class="hover:text-[#191816] transition-colors">WordPress + ACF</a>
+        <a href="#brief" class="hover:text-[#191816] transition-colors">Консультация</a>
+      </nav>
+      <button id="toggle-wp-bar" type="button" class="px-4 py-1.5 rounded-full border border-[#191816]/25 hover:bg-[#191816] hover:text-[#F2EDE4] text-[11px] font-mono uppercase tracking-[0.12em] transition-all cursor-pointer">
+        WP Редактор · ACF
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO: Swiss Architectural Editorial (100% fits 1280x740 viewport) -->
+  <section class="max-w-[1360px] mx-auto px-6 lg:px-12 pt-8 pb-12 lg:pt-10 lg:pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+      <!-- Left Typographic Manifesto -->
+      <div class="lg:col-span-5 flex flex-col justify-between py-2 border-t hairline pt-6">
+        <div class="flex flex-col gap-6">
+          <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.18em] text-[#6C665E]">
+            <span>Москва · Цюрих</span>
+            <span>№ 01 / 2026</span>
+          </div>
+
+          <h1 id="hero-title" class="font-serif text-[52px] sm:text-[64px] lg:text-[68px] leading-[0.94] tracking-[-0.02em] font-medium text-[#191816]">
+            Архитектура <br><em class="italic font-normal text-[#8A5D3B]">тишины</em> и света
+          </h1>
+
+          <p id="hero-sub" class="text-[14px] leading-[1.68] text-[#57524B] max-w-md font-light">
+            Проектируем частные резиденции из монолитного бетона, травертина и копчёного дуба. Сайт работает на кастомной теме WordPress + ACF Pro без тяжёлых конструкторов.
+          </p>
+        </div>
+
+        <div class="pt-8 mt-8 border-t hairline flex flex-col gap-6">
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#projects" class="px-6 py-3 bg-[#191816] text-[#F2EDE4] hover:bg-[#8A5D3B] text-[11px] font-mono uppercase tracking-[0.16em] transition-colors">
+              Каталог объектов →
+            </a>
+            <button id="open-wp-inline" type="button" class="px-5 py-3 border border-[#191816]/25 hover:border-[#191816] text-[11px] font-mono uppercase tracking-[0.14em] transition-colors cursor-pointer">
+              Изменить контент (WP)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 pt-2">
+            <div>
+              <div class="font-serif text-3xl leading-none text-[#191816]">42</div>
+              <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#6C665E] mt-1.5">Реализовано</div>
+            </div>
+            <div>
+              <div class="font-serif text-3xl leading-none text-[#191816]">99<span class="text-lg">/100</span></div>
+              <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#6C665E] mt-1.5">PageSpeed WP</div>
+            </div>
+            <div>
+              <div class="font-serif text-3xl leading-none text-[#8A5D3B]">0.2s</div>
+              <div class="text-[10px] font-mono uppercase tracking-[0.14em] text-[#6C665E] mt-1.5">REST Кэш</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Editorial Full-Height Photograph -->
+      <div class="lg:col-span-7 relative flex flex-col">
+        <div class="relative overflow-hidden bg-[#DDD5C7] aspect-[16/10] lg:aspect-auto lg:h-[560px]">
+          <img src="./img/hero.webp" alt="KAMA STUDIO — минималистичный интерьер резиденции из бетона и травертина" class="w-full h-full object-cover">
+          <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-[#141311]/90 via-[#141311]/45 to-transparent text-[#F2EDE4] flex items-end justify-between gap-4">
+            <div>
+              <div class="text-[10px] font-mono uppercase tracking-[0.18em] text-[#E6D5BE]">Избранный объект · CPT kama_project</div>
+              <div id="hero-caption" class="font-serif text-2xl sm:text-[26px] leading-tight mt-0.5 whitespace-nowrap">Резиденция «Николина Гора» · 480 м²</div>
+            </div>
+            <span class="hidden sm:inline-block text-[10px] font-mono uppercase tracking-[0.16em] px-3 py-1 border border-white/30 bg-[#141311]/40 backdrop-blur-sm whitespace-nowrap shrink-0">Травертин · Бетон</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live WordPress + ACF Pro Interactive Catalog & Editor -->
+  <section id="projects" class="border-t hairline bg-[#ECE6DB]/70 py-14">
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-col gap-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8A5D3B]">GET /wp-json/kama/v1/projects</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-medium mt-1">Архив проектов бюро</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="wp-filters">
+          <button data-cat="all" class="wp-f px-4 py-2 text-[11px] font-mono uppercase tracking-[0.12em] bg-[#191816] text-[#F2EDE4] cursor-pointer">Все объекты</button>
+          <button data-cat="residential" class="wp-f px-4 py-2 text-[11px] font-mono uppercase tracking-[0.12em] border border-[#191816]/20 hover:border-[#191816] cursor-pointer">Резиденции</button>
+          <button data-cat="interior" class="wp-f px-4 py-2 text-[11px] font-mono uppercase tracking-[0.12em] border border-[#191816]/20 hover:border-[#191816] cursor-pointer">Интерьеры</button>
+          <button data-cat="public" class="wp-f px-4 py-2 text-[11px] font-mono uppercase tracking-[0.12em] border border-[#191816]/20 hover:border-[#191816] cursor-pointer">Галереи</button>
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- WordPress Admin / ACF Live Sandbox -->
+  <section id="wp-studio" class="border-t hairline py-14">
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5 bg-white/75 border hairline p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between border-b hairline pb-3">
+          <span class="text-[11px] font-mono uppercase tracking-[0.16em] text-[#8A5D3B]">✦ Живая панель ACF Pro</span>
+          <span class="text-[10px] font-mono text-[#6C665E]">Transient Cache: Auto-purge</span>
+        </div>
+        <div>
+          <label class="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#6C665E] mb-1">Заголовок первого экрана (ACF Field)</label>
+          <input id="acf-hero-input" type="text" value="Архитектура тишины и света" class="w-full px-3.5 py-2.5 bg-[#F2EDE4] border hairline text-sm focus:outline-none focus:border-[#8A5D3B]">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#6C665E] mb-1">Новый проект (Title)</label>
+            <input id="acf-new-title" type="text" placeholder="Вилла на Истре" class="w-full px-3 py-2 bg-[#F2EDE4] border hairline text-sm">
+          </div>
+          <div>
+            <label class="block text-[10px] font-mono uppercase tracking-[0.14em] text-[#6C665E] mb-1">Площадь, м²</label>
+            <input id="acf-new-area" type="number" value="340" class="w-full px-3 py-2 bg-[#F2EDE4] border hairline text-sm font-mono">
+          </div>
+        </div>
+        <button id="acf-add-btn" type="button" class="w-full py-3 bg-[#191816] hover:bg-[#8A5D3B] text-[#F2EDE4] text-[11px] font-mono uppercase tracking-[0.16em] transition-colors cursor-pointer">
+          Опубликовать в WordPress (CPT + сброс кэша)
+        </button>
+        <div id="acf-status" class="text-[11px] font-mono text-[#8A5D3B] hidden"></div>
+      </div>
+
+      <div class="lg:col-span-7 bg-[#191816] text-[#E6DFD5] p-6 font-mono text-xs overflow-x-auto">
+        <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4 text-[11px]">
+          <span class="text-[#D4A97E]">backend/functions.php · Custom Post Type + WP REST API</span>
+          <span class="text-white/50">PHP 8.3 · WordPress 6.7</span>
+        </div>
+<pre class="text-[11px] leading-relaxed text-[#D8CFC3]"><code>register_rest_route('kama/v1', '/projects', [
+  'methods'             => WP_REST_Server::READABLE,
+  'permission_callback' => '__return_true',
+  'callback'            => function (WP_REST_Request $req): WP_REST_Response {
+      $cacheKey = 'kama_proj_' . md5($req->get_param('typology'));
+      if (($cached = get_transient($cacheKey)) !== false) {
+          return new WP_REST_Response($cached, 200, ['X-Kama-Cache' => 'HIT']);
+      }
+      // WP_Query по CPT kama_project + поля ACF Pro (area_sqm, materials)
+      set_transient($cacheKey, $items, 10 * MINUTE_IN_SECONDS);
+      return new WP_REST_Response($items, 200, ['X-Kama-Cache' => 'MISS']);
+  }
+]);</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brief CTA -->
+  <footer id="brief" class="border-t hairline py-10">
+    <div class="max-w-[1360px] mx-auto px-6 lg:px-12 flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[#6C665E]">
+      <span>© 2026 KAMA STUDIO · Демонстрация кастомной темы WordPress + ACF Pro</span>
+      <a href="/portfolio/" class="text-[#191816] underline underline-offset-4 hover:text-[#8A5D3B]">Вернуться в портфолио Данила Буторова →</a>
+    </div>
+  </footer>
+
+  <script>
+    const wpProjects = [
+      { id: 101, cat: "residential", catLabel: "Резиденция", title: "Дом на Николиной Горе", area: 480, year: 2026, location: "Подмосковье", materials: "Монолитный бетон, травертин" },
+      { id: 102, cat: "interior", catLabel: "Интерьер", title: "Пентхаус в Хамовниках", area: 245, year: 2026, location: "Москва", materials: "Копчёный дуб, латунь, известняк" },
+      { id: 103, cat: "public", catLabel: "Галерея", title: "Павильон современного искусства", area: 1120, year: 2025, location: "Санкт-Петербург", materials: "Архитектурный бетон, стекло" },
+      { id: 104, cat: "residential", catLabel: "Резиденция", title: "Вилла у Финского залива", area: 390, year: 2025, location: "Репино", materials: "Лиственница, сланец" },
+      { id: 105, cat: "interior", catLabel: "Интерьер", title: "Апартаменты на Патриарших", area: 168, year: 2026, location: "Москва", materials: "Травертин, шпон ореха" },
+      { id: 106, cat: "public", catLabel: "Галерея", title: "Бутик-отель «Северный берег»", area: 1840, year: 2026, location: "Карелия", materials: "Гранит, термоясень" }
+    ];
+    let activeCat = "all";
+
+    function renderGrid() {
+      const list = activeCat === "all" ? wpProjects : wpProjects.filter(p => p.cat === activeCat);
+      document.getElementById("projects-grid").innerHTML = list.map((p, i) => `
+        <article class="bg-[#F2EDE4] border hairline p-6 flex flex-col justify-between gap-6 hover:border-[#8A5D3B] transition-colors">
+          <div>
+            <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.16em] text-[#6C665E] pb-4 border-b hairline">
+              <span>0${i + 1} / ${p.catLabel}</span>
+              <span>${p.year} · ${p.area} м²</span>
+            </div>
+            <h3 class="font-serif text-2xl font-medium text-[#191816] mt-4 leading-snug">${p.title}</h3>
+            <p class="text-xs text-[#6C665E] mt-2">${p.materials}</p>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-mono text-[#57524B] pt-3 border-t hairline">
+            <span>${p.location}</span>
+            <span class="text-[#8A5D3B]">ACF ID #${p.id}</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".wp-f").forEach(btn => btn.onclick = () => {
+      activeCat = btn.dataset.cat;
+      document.querySelectorAll(".wp-f").forEach(b => b.className = "wp-f px-4 py-2 text-[11px] font-mono uppercase tracking-[0.12em] border border-[#191816]/20 hover:border-[#191816] cursor-pointer");
+      btn.className = "wp-f px-4 py-2 text-[11px] font-mono uppercase tracking-[0.12em] bg-[#191816] text-[#F2EDE4] cursor-pointer";
+      renderGrid();
+    });
+
+    const scrollEditor = () => document.getElementById("wp-studio").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("toggle-wp-bar").onclick = scrollEditor;
+    document.getElementById("open-wp-inline").onclick = scrollEditor;
+
+    document.getElementById("acf-hero-input").oninput = (e) => {
+      const val = e.target.value.trim() || "Архитектура тишины и света";
+      document.getElementById("hero-title").textContent = val;
+    };
+
+    document.getElementById("acf-add-btn").onclick = () => {
+      const title = document.getElementById("acf-new-title").value.trim() || "Резиденция «Лесной склон»";
+      const area = Number(document.getElementById("acf-new-area").value) || 340;
+      wpProjects.unshift({ id: 100 + wpProjects.length + 1, cat: "residential", catLabel: "Резиденция", title, area, year: 2026, location: "Москва", materials: "Травертин, дуб (добавлено через ACF)" });
+      document.getElementById("hero-caption").textContent = `${title}, ${area} м²`;
+      const st = document.getElementById("acf-status");
+      st.textContent = `✓ Опубликовано в CPT kama_project · Transient-кэш /wp-json/kama/v1/projects сброшен`;
+      st.classList.remove("hidden");
+      renderGrid();
+    };
+
+    renderGrid();
+  </script>
+</body>
+</html>
